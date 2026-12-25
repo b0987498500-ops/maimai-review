@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>社會 第五冊第 5 課（歷史・地理・公民）｜互動複習微課（試讀版）</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-2: #f0f2f8;
+      --text: #1e2433;
+      --text-muted: #5c667d;
+      --border: #e2e6f0;
+      --accent: #3b66f5;
+      --accent-soft: #eef2ff;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --warn: #d97706;
+      --warn-soft: #fef3c7;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(18, 28, 56, 0.05);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #10131c;
+        --surface: #181d2b;
+        --surface-2: #21283b;
+        --text: #eef1f8;
+        --text-muted: #9aa5be;
+        --border: #2c354c;
+        --accent: #6b8cff;
+        --accent-soft: #1e2a4a;
+        --success: #4ade80;
+        --success-soft: #143322;
+        --danger: #f87171;
+        --danger-soft: #450a0a;
+        --warn: #fbbf24;
+        --warn-soft: #362912;
+        --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 20px 16px 70px;
+    }
+
+    .container { max-width: 920px; margin: 0 auto; }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .pill {
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    header.hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    h1 { margin: 0 0 6px; font-size: 1.4rem; }
+    .hero p { margin: 0; color: var(--text-muted); font-size: 0.94rem; }
+
+    .unit-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .unit-nav a {
+      text-decoration: none;
+      padding: 6px 13px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+    }
+
+    .unit-nav a:hover { border-color: var(--accent); color: var(--accent); }
+
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+
+    .sec-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 14px;
+      font-size: 1.15rem;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+    .b-hist { background: #fef3c7; color: #92400e; }
+    .b-geo  { background: #ccfbf1; color: #115e59; }
+    .b-civ  { background: #f3e8ff; color: #6b21a8; }
+    .b-quiz { background: var(--accent); color: #fff; }
+
+    .key-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .key-box {
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 13px 15px;
+      font-size: 0.92rem;
+    }
+
+    .key-box strong { display: block; margin-bottom: 4px; color: var(--accent); }
+
+    .cloze {
+      display: inline-block;
+      min-width: 68px;
+      padding: 1px 10px;
+      margin: 0 2px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      border: 1px dashed var(--accent);
+      color: transparent;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .cloze::before { content: "點我看答案"; color: var(--accent); font-size: 0.76rem; }
+    .cloze.revealed { color: var(--success); background: var(--success-soft); border-style: solid; border-color: var(--success); }
+    .cloze.revealed::before { content: ""; }
+
+    .widget {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    .widget-title { font-size: 0.92rem; font-weight: 700; margin: 0 0 10px; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+
+    button.btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button.btn.active, button.btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .detail-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.92rem;
+    }
+
+    table.cmp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin-top: 8px;
+    }
+
+    table.cmp-table th, table.cmp-table td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    table.cmp-table th { color: var(--text-muted); font-size: 0.8rem; }
+
+    svg.diagram {
+      width: 100%;
+      max-width: 360px;
+      display: block;
+      margin: 10px auto 0;
+      background: var(--surface);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .quiz-item {
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      margin-bottom: 14px;
+    }
+
+    .quiz-q { font-weight: 700; margin-bottom: 10px; }
+    .quiz-opts { display: grid; gap: 8px; }
+
+    .opt-btn {
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .opt-btn:hover { border-color: var(--accent); }
+    .opt-btn.correct { background: var(--success-soft); border-color: var(--success); color: var(--success); font-weight: 700; }
+    .opt-btn.wrong { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+
+    .quiz-exp {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--surface);
+      font-size: 0.88rem;
+      border-left: 4px solid var(--accent);
+    }
+    .quiz-exp.show { display: block; }
+
+    .hanlin-box {
+      background: var(--warn-soft);
+      border: 1px solid var(--warn);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .hanlin-box h2 { margin: 0 0 8px; font-size: 1.08rem; color: var(--warn); }
+    .hanlin-box ul { margin: 8px 0 0; padding-left: 20px; }
+    .hanlin-box li { margin-bottom: 5px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <a class="back-link" href="./index.html">← 回到複習進度總控台</a>
+      <span class="pill">試讀微課・社會（歷/地/公）第五冊第 5 課</span>
+    </div>
+
+    <header class="hero">
+      <h1>社會 第五冊第 5 課核心複習（歷史・地理・公民）</h1>
+      <p>依九上（第五冊）核心課綱整理，用互動因果鏈、區域比較與動態供需曲線幫你 15 分鐘抓穩重點，做完 3 題檢測即可接軌翰林刷題。（各版本第 5 課細目若有微調，核心考點皆已涵蓋）</p>
+      <nav class="unit-nav">
+        <a href="#hist">📜 歷史：近代世界變革</a>
+        <a href="#geo">🌍 地理：歐洲與美洲核心</a>
+        <a href="#civ">⚖️ 公民：市場供需與經濟</a>
+        <a href="#quiz">✅ 3 題觀念檢測</a>
+        <a href="#hanlin">🎯 翰林刷題指引</a>
+      </nav>
+    </header>
+
+    <!-- 歷史 -->
+    <section class="card" id="hist">
+      <h2 class="sec-title"><span class="badge b-hist">歷史 第五冊第 5 課</span> 近代世界的變革：工業革命、19 世紀思潮與帝國主義</h2>
+      <div class="key-grid">
+        <div class="key-box">
+          <strong>1. 工業革命（18 世紀中葉起於英國）</strong>
+          核心動力：<span class="cloze" onclick="reveal(this)">瓦特改良蒸氣機</span>。<br>
+          影響：生產工廠化、都市化加速，也造成勞資對立與貧富差距，進而催生 <span class="cloze" onclick="reveal(this)">社會主義</span>（如馬克思主張廢除私有財產）。
+        </div>
+        <div class="key-box">
+          <strong>2. 19 世紀兩大思潮：自由 vs. 民族</strong>
+          • <strong>自由主義</strong>：追求憲法、議會與基本人權。<br>
+          • <strong>民族主義</strong>：同文同種建立統一國家，例如 1871 年統一的 <span class="cloze" onclick="reveal(this)">義大利、德意志（德國）</span>。
+        </div>
+      </div>
+
+      <div class="widget">
+        <div class="widget-title">互動因果鏈：點選階段看「為什麼會接下一階段」</div>
+        <div class="btn-row" id="histTabs">
+          <button class="btn active" type="button" onclick="showHist(0, this)">① 工業革命</button>
+          <button class="btn" type="button" onclick="showHist(1, this)">② 資本與社會主義</button>
+          <button class="btn" type="button" onclick="showHist(2, this)">③ 新帝國主義擴張</button>
+        </div>
+        <div class="detail-box" id="histDetail"></div>
+      </div>
+    </section>
+
+    <!-- 地理 -->
+    <section class="card" id="geo">
+      <h2 class="sec-title"><span class="badge b-geo">地理 第五冊第 5 課</span> 歐洲、俄羅斯與美洲核心區位</h2>
+      <div class="key-grid">
+        <div class="key-box">
+          <strong>1. 歐洲為何比同緯度地區溫暖？</strong>
+          受 <span class="cloze" onclick="reveal(this)">北大西洋暖流</span> 與終年吹拂的 <span class="cloze" onclick="reveal(this)">盛行西風</span> 影響，加上平原東西向開闊、沒有南北向高山阻擋，暖溼氣流可深入內陸。
+        </div>
+        <div class="key-box">
+          <strong>2. 美洲地形與氣候口訣</strong>
+          北美洲西岸受 <span class="cloze" onclick="reveal(this)">洛磯山脈</span> 阻擋西風；中南美洲則以亞馬孫盆地（熱帶雨林）與安地斯山脈（垂直氣候）為考點。
+        </div>
+      </div>
+
+      <div class="widget">
+        <div class="widget-title">互動比較卡：點選區域秒分歐洲四大氣候與產業</div>
+        <div class="btn-row">
+          <button class="btn active" type="button" onclick="showGeo('west', this)">西歐</button>
+          <button class="btn" type="button" onclick="showGeo('south', this)">南歐</button>
+          <button class="btn" type="button" onclick="showGeo('north', this)">北歐</button>
+          <button class="btn" type="button" onclick="showGeo('east', this)">東歐與俄羅斯</button>
+        </div>
+        <div class="detail-box" id="geoDetail"></div>
+      </div>
+    </section>
+
+    <!-- 公民 -->
+    <section class="card" id="civ">
+      <h2 class="sec-title"><span class="badge b-civ">公民 第五冊第 5 課</span> 市場機能：需求、供給與價格決定</h2>
+      <div class="key-grid">
+        <div class="key-box">
+          <strong>1. 需求法則 vs. 供給法則</strong>
+          • <strong>需求法則（消費者）</strong>：價格越高，想買的量越 <span class="cloze" onclick="reveal(this)">少</span>（負相關、線往右下斜）。<br>
+          • <strong>供給法則（生產者）</strong>：價格越高，願意賣的量越 <span class="cloze" onclick="reveal(this)">多</span>（正相關、線往右上斜）。
+        </div>
+        <div class="key-box">
+          <strong>2. 必考陷阱：「點移動」vs「整條線移動」</strong>
+          • <strong>商品本身價格改變</strong> → 只會沿著原本的線移動（需求量/供給量變）。<br>
+          • <strong>所得、喜好、成本、天氣改變</strong> → <span class="cloze" onclick="reveal(this)">整條曲線</span> 向右（增加）或向左（減少）移動！
+        </div>
+      </div>
+
+      <div class="widget">
+        <div class="widget-title">互動供需圖：點選情境，看均衡價格 (P*) 與均衡數量 (Q*) 怎麼變！</div>
+        <div class="btn-row">
+          <button class="btn active" type="button" onclick="drawSD(0, 0, '原始市場均衡', this)">原始均衡</button>
+          <button class="btn" type="button" onclick="drawSD(1, 0, '天氣變熱 → 飲料需求增加（D 右移）：P* 上升、Q* 增加', this)">需求增加 (D 右移)</button>
+          <button class="btn" type="button" onclick="drawSD(-1, 0, '產品過氣 → 需求減少（D 左移）：P* 下降、Q* 減少', this)">需求減少 (D 左移)</button>
+          <button class="btn" type="button" onclick="drawSD(0, -1, '原料漲價 → 供給減少（S 左移）：P* 上升、Q* 減少', this)">供給減少 (S 左移)</button>
+          <button class="btn" type="button" onclick="drawSD(0, 1, '技術進步 → 供給增加（S 右移）：P* 下降、Q* 增加', this)">供給增加 (S 右移)</button>
+        </div>
+        <div id="sdStatus" style="font-size:0.88rem;font-weight:700;color:var(--accent);margin-bottom:6px;">目前情境：原始市場均衡</div>
+        <svg class="diagram" viewBox="0 0 320 230" id="sdSvg"></svg>
+      </div>
+    </section>
+
+    <!-- 3 題檢測 -->
+    <section class="card" id="quiz">
+      <h2 class="sec-title"><span class="badge b-quiz">觀念檢測</span> 3 題核心快篩（歷史・地理・公民各 1 題）</h2>
+
+      <div class="quiz-item" data-ans="B">
+        <div class="quiz-q">1.（歷史）19 世紀末歐洲列強積極在亞洲與非洲搶占殖民地，這股「新帝國主義」風潮最主要的經濟動機為何？</div>
+        <div class="quiz-opts">
+          <button class="opt-btn" onclick="checkQuiz(this, 'A')">(A) 尋找新航路以繞過鄂圖曼帝國</button>
+          <button class="opt-btn" onclick="checkQuiz(this, 'B')">(B) 工業革命後需要大量原料產地與商品銷售市場</button>
+          <button class="opt-btn" onclick="checkQuiz(this, 'C')">(C) 為了傳播文藝復興時期的藝術文化</button>
+          <button class="opt-btn" onclick="checkQuiz(this, 'D')">(D) 受美國門羅宣言鼓勵前往美洲殖民</button>
+        </div>
+        <div class="quiz-exp"><strong>解析：</strong>(A) 是 15～16 世紀地理大發現的動機；19 世紀末的新帝國主義是因為工業革命產量大增，急需<strong>原料、市場與投資場所</strong>（選 B）。</div>
+      </div>
+
+      <div class="quiz-item" data-ans="C">
+        <div class="quiz-q">2.（地理）義大利與希臘夏季晴朗少雨、冬季溫暖多雨，當地常見耐旱的橄欖與葡萄。該地區屬於下列哪一種氣候？</div>
+        <div class="quiz-opts">
+          <button class="opt-btn" onclick="checkQuiz(this, 'A')">(A) 溫帶海洋性氣候</button>
+          <button class="opt-btn" onclick="checkQuiz(this, 'B')">(B) 溫帶大陸性氣候</button>
+          <button class="opt-btn" onclick="checkQuiz(this, 'C')">(C) 溫帶地中海型氣候</button>
+          <button class="opt-btn" onclick="checkQuiz(this, 'D')">(D) 副極地氣候</button>
+        </div>
+        <div class="quiz-exp"><strong>解析：</strong>「夏乾冬雨」＋「橄欖、葡萄」是南歐<strong>溫帶地中海型氣候</strong>的標準考點（選 C）。</div>
+      </div>
+
+      <div class="quiz-item" data-ans="A">
+        <div class="quiz-q">3.（公民）今年因颱風重創菜園，導致高麗菜的生產量大幅下滑，在需求不變的情況下，市場均衡價格 (P*) 與均衡數量 (Q*) 會如何變化？</div>
+        <div class="quiz-opts">
+          <button class="opt-btn" onclick="checkQuiz(this, 'A')">(A) 供給曲線左移，P* 上升、Q* 減少</button>
+          <button class="opt-btn" onclick="checkQuiz(this, 'B')">(B) 供給曲線右移，P* 下降、Q* 增加</button>
+          <button class="opt-btn" onclick="checkQuiz(this, 'C')">(C) 需求曲線左移，P* 下降、Q* 減少</button>
+          <button class="opt-btn" onclick="checkQuiz(this, 'D')">(D) 需求曲線右移，P* 上升、Q* 增加</button>
+        </div>
+        <div class="quiz-exp"><strong>解析：</strong>颱風破壞生產屬於「供給減少」（供給曲線 S 左移），物以稀為貴，因此<strong>價格 P* 上升、交易量 Q* 減少</strong>（選 A）。</div>
+      </div>
+    </section>
+
+    <!-- 翰林指引 -->
+    <section class="hanlin-box" id="hanlin">
+      <h2>🎯 下一步：前往「翰林雲端學院」勾選對應章節刷題</h2>
+      <ul>
+        <li><strong>歷史</strong>：勾選 <strong>第 5 回 世界史（上）</strong>（<em>第 6 回世界史下為第 6 冊，2/18 前先不勾</em>）</li>
+        <li><strong>地理</strong>：勾選 <strong>第 5 回 世界地理（下）</strong> 中的「歐洲與俄羅斯、北美、中南美」（<em>大洋洲/兩極與第 6 回先不勾</em>）</li>
+        <li><strong>公民</strong>：勾選 <strong>第 5 回 經濟生活</strong> 前段「選擇、市場機能與貨幣」（<em>後段全球化與第 6 回先不勾</em>）</li>
+      </ul>
+    </section>
+  </div>
+
+  <script>
+    function reveal(el) { el.classList.toggle("revealed"); }
+
+    const HIST_DATA = [
+      "<strong>① 工業革命（18 世紀中～19 世紀）</strong>：從英國紡織業開始，瓦特改良蒸氣機後進入「機器取代人力」時代，鐵路與輪船大幅縮短運輸時間。",
+      "<strong>② 資本主義 vs. 社會主義</strong>：工廠主累積大量資本，但工人長工時、低薪資且童工問題嚴重，促使馬克思等人提出「社會主義」主張保障勞工與分配正義。",
+      "<strong>③ 新帝國主義（19 世紀末）</strong>：工業大國為了搶原料（橡膠、棉花、礦產）與傾銷商品，加上「白種人的負擔」等民族優越感，開始大規模瓜分非洲與亞洲。"
+    ];
+    function showHist(idx, btn) {
+      document.querySelectorAll("#histTabs .btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("histDetail").innerHTML = HIST_DATA[idx];
+    }
+    document.getElementById("histDetail").innerHTML = HIST_DATA[0];
+
+    const GEO_DATA = {
+      west: "<strong>西歐（英、法、德、荷比盧）</strong><br>• 氣候：<strong>溫帶海洋性氣候</strong>（終年有雨、冬暖夏涼）。<br>• 產業：以酪農業為主，工業與金融業高度發達（萊因河航運重要）。",
+      south: "<strong>南歐（義、西、葡、希）</strong><br>• 氣候：<strong>溫帶地中海型氣候</strong>（夏乾冬雨）。<br>• 產業：耐旱的橄欖、葡萄、柑橘；古蹟陽光多，觀光業發達。",
+      north: "<strong>北歐（挪、瑞、芬、丹、冰）</strong><br>• 地形：冰河地形（峽灣、冰蝕湖）。<br>• 產業：高福利國家；地熱（冰島）、林業（芬蘭）、漁業與海運發達。",
+      east: "<strong>東歐與俄羅斯</strong><br>• 氣候：<strong>溫帶大陸性／寒帶氣候</strong>（年溫差大、雨量較少）。<br>• 資源：俄羅斯石油、天然氣極豐富，但多數港口冬季結冰（僅摩爾曼斯克受暖流影響終年不凍）。"
+    };
+    function showGeo(key, btn) {
+      btn.parentElement.querySelectorAll(".btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("geoDetail").innerHTML = GEO_DATA[key];
+    }
+    document.getElementById("geoDetail").innerHTML = GEO_DATA.west;
+
+    // Supply & Demand SVG
+    function drawSD(dShift, sShift, label, btn) {
+      if (btn) {
+        btn.parentElement.querySelectorAll(".btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      }
+      document.getElementById("sdStatus").textContent = "目前情境：" + label;
+      const svg = document.getElementById("sdSvg");
+      // Base lines in Q (0..10), P (0..10):
+      // D: P = 10 - Q + 2*dShift
+      // S: P = Q - 2*sShift
+      const toX = q => 45 + q * 24;
+      const toY = p => 195 - p * 17;
+
+      const qStar = 5 + dShift + sShift;
+      const pStar = 5 + dShift - sShift;
+      const [ex, ey] = [toX(qStar), toY(pStar)];
+
+      const dPts = [toX(1), toY(9 + 2 * dShift), toX(9), toY(1 + 2 * dShift)];
+      const sPts = [toX(1), toY(1 - 2 * sShift), toX(9), toY(9 - 2 * sShift)];
+
+      svg.innerHTML = `
+        <line x1="45" y1="20" x2="45" y2="195" stroke="#64748b" stroke-width="2"/>
+        <line x1="45" y1="195" x2="295" y2="195" stroke="#64748b" stroke-width="2"/>
+        <text x="32" y="25" font-size="12" font-weight="bold" fill="#64748b">P</text>
+        <text x="292" y="212" font-size="12" font-weight="bold" fill="#64748b">Q</text>
+
+        <!-- Original dashed reference -->
+        <line x1="${toX(1)}" y1="${toY(9)}" x2="${toX(9)}" y2="${toY(1)}" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <line x1="${toX(1)}" y1="${toY(1)}" x2="${toX(9)}" y2="${toY(9)}" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+        <!-- Active D & S -->
+        <line x1="${dPts[0]}" y1="${dPts[1]}" x2="${dPts[2]}" y2="${dPts[3]}" stroke="#ef4444" stroke-width="2.6"/>
+        <text x="${dPts[2] + 4}" y="${dPts[3]}" font-size="12" font-weight="bold" fill="#ef4444">D</text>
+
+        <line x1="${sPts[0]}" y1="${sPts[1]}" x2="${sPts[2]}" y2="${sPts[3]}" stroke="#3b66f5" stroke-width="2.6"/>
+        <text x="${sPts[2] + 4}" y="${sPts[3]}" font-size="12" font-weight="bold" fill="#3b66f5">S</text>
+
+        <!-- Equilibrium -->
+        <line x1="45" y1="${ey}" x2="${ex}" y2="${ey}" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <line x1="${ex}" y1="${ey}" x2="${ex}" y2="195" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <circle cx="${ex}" cy="${ey}" r="5.5" fill="#16a34a"/>
+        <text x="16" y="${ey + 4}" font-size="11" font-weight="bold" fill="#16a34a">P*</text>
+        <text x="${ex - 6}" y="212" font-size="11" font-weight="bold" fill="#16a34a">Q*</text>
+      `;
+    }
+    drawSD(0, 0, "原始市場均衡", null);
+
+    function checkQuiz(btn, choice) {
+      const item = btn.closest(".quiz-item");
+      const ans = item.dataset.ans;
+      item.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("correct", "wrong"));
+      btn.classList.add(choice === ans ? "correct" : "wrong");
+      item.querySelector(".quiz-exp").classList.add("show");
+    }
+  </script>
+</body>
+</html>

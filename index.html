@@ -1,0 +1,1012 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>麥麥三模複習｜1～5 冊複習進度總控台</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-2: #f0f2f8;
+      --text: #1e2433;
+      --text-muted: #5c667d;
+      --border: #e2e6f0;
+      --accent: #3b66f5;
+      --accent-soft: #eef2ff;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --warn: #d97706;
+      --warn-soft: #fef3c7;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(18, 28, 56, 0.05);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #10131c;
+        --surface: #181d2b;
+        --surface-2: #21283b;
+        --text: #eef1f8;
+        --text-muted: #9aa5be;
+        --border: #2c354c;
+        --accent: #6b8cff;
+        --accent-soft: #1e2a4a;
+        --success: #4ade80;
+        --success-soft: #143322;
+        --warn: #fbbf24;
+        --warn-soft: #362912;
+        --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #10131c;
+      --surface: #181d2b;
+      --surface-2: #21283b;
+      --text: #eef1f8;
+      --text-muted: #9aa5be;
+      --border: #2c354c;
+      --accent: #6b8cff;
+      --accent-soft: #1e2a4a;
+      --success: #4ade80;
+      --success-soft: #143322;
+      --warn: #fbbf24;
+      --warn-soft: #362912;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 20px 16px 60px;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    /* Header & Dashboard */
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .subtitle {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button.btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    button.btn:hover { background: var(--border); }
+    button.btn:active { transform: scale(0.98); }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+    }
+
+    .stat-card {
+      background: var(--surface-2);
+      border-radius: 11px;
+      padding: 12px 14px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .progress-bar-wrap {
+      margin-top: 8px;
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--success));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(59, 102, 245, 0.28);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Filters */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: var(--radius);
+    }
+
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* Section Card & Tables */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .card-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--surface-2);
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .card-badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      background: var(--surface);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    tr.done-row {
+      opacity: 0.58;
+    }
+
+    tr.done-row .unit-text {
+      text-decoration: line-through;
+    }
+
+    .date-cell {
+      white-space: nowrap;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .check-cell {
+      width: 44px;
+      text-align: center;
+    }
+
+    input[type="checkbox"].day-check {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--success);
+      cursor: pointer;
+    }
+
+    /* Subject Badges */
+    .subj-tag {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-right: 6px;
+      white-space: nowrap;
+    }
+
+    .s-生物, .s-地科 { background: #dcfce7; color: #166534; }
+    .s-理化 { background: #dbeafe; color: #1e40af; }
+    .s-數學 { background: #e0e7ff; color: #3730a3; }
+    .s-英文 { background: #ffedd5; color: #9a3412; }
+    .s-國文 { background: #fee2e2; color: #991b1b; }
+    .s-歷史 { background: #fef3c7; color: #92400e; }
+    .s-地理 { background: #ccfbf1; color: #115e59; }
+    .s-公民 { background: #f3e8ff; color: #6b21a8; }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .s-生物, :root:not([data-theme="light"]) .s-地科 { background: #143322; color: #86efac; }
+      :root:not([data-theme="light"]) .s-理化 { background: #172554; color: #93c5fd; }
+      :root:not([data-theme="light"]) .s-數學 { background: #1e1b4b; color: #a5b4fc; }
+      :root:not([data-theme="light"]) .s-英文 { background: #431407; color: #fdba74; }
+      :root:not([data-theme="light"]) .s-國文 { background: #450a0a; color: #fca5a5; }
+      :root:not([data-theme="light"]) .s-歷史 { background: #422006; color: #fde68a; }
+      :root:not([data-theme="light"]) .s-地理 { background: #042f2e; color: #5eead4; }
+      :root:not([data-theme="light"]) .s-公民 { background: #3b0764; color: #d8b4fe; }
+    }
+
+    :root[data-theme="dark"] .s-生物, :root[data-theme="dark"] .s-地科 { background: #143322; color: #86efac; }
+    :root[data-theme="dark"] .s-理化 { background: #172554; color: #93c5fd; }
+    :root[data-theme="dark"] .s-數學 { background: #1e1b4b; color: #a5b4fc; }
+    :root[data-theme="dark"] .s-英文 { background: #431407; color: #fdba74; }
+    :root[data-theme="dark"] .s-國文 { background: #450a0a; color: #fca5a5; }
+    :root[data-theme="dark"] .s-歷史 { background: #422006; color: #fde68a; }
+    :root[data-theme="dark"] .s-地理 { background: #042f2e; color: #5eead4; }
+    :root[data-theme="dark"] .s-公民 { background: #3b0764; color: #d8b4fe; }
+
+    .hanlin-hint {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .lesson-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: 8px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      vertical-align: middle;
+    }
+
+    .lesson-link:hover {
+      opacity: 0.9;
+    }
+
+    .topics-hint {
+      display: none;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 5px;
+      padding: 6px 10px;
+      background: var(--surface-2);
+      border-radius: 7px;
+      line-height: 1.5;
+    }
+
+    body.show-topics .topics-hint {
+      display: block;
+    }
+
+    .milestone-banner {
+      padding: 12px 18px;
+      background: var(--warn-soft);
+      color: var(--warn);
+      font-weight: 700;
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Weekly Calendar Grid (Tab 2) */
+    .cal-table th {
+      text-align: center;
+      width: 20%;
+    }
+
+    .cal-table td {
+      vertical-align: top;
+      padding: 10px;
+      border-right: 1px solid var(--border);
+    }
+
+    .cal-table td:last-child { border-right: none; }
+
+    .cal-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-height: 74px;
+      padding: 8px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .cal-cell:hover { border-color: var(--accent); }
+
+    .cal-cell.is-done {
+      background: var(--success-soft);
+      border-color: var(--success);
+    }
+
+    .cal-cell.is-exam {
+      background: var(--warn-soft);
+      cursor: default;
+    }
+
+    .cal-date {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .cal-cell.is-done .cal-date { color: var(--success); }
+
+    .cal-subjs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    /* Notes & Reference */
+    .note-box {
+      padding: 16px 18px;
+    }
+
+    .note-form {
+      display: grid;
+      grid-template-columns: 140px 1fr auto;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .note-form { grid-template-columns: 1fr; }
+    }
+
+    select, input[type="text"], textarea {
+      font-family: inherit;
+      font-size: 0.9rem;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .note-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .note-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--surface-2);
+      border-radius: 9px;
+      font-size: 0.88rem;
+    }
+
+    .note-del {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+
+    .note-del:hover { color: #ef4444; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-top">
+        <div>
+          <h1>麥麥三模複習｜1～5 冊進度總控台</h1>
+          <div class="subtitle">12/28 開跑・僅排週一至週五・六日留白・九上三段進度自理</div>
+        </div>
+        <div class="header-actions">
+          <a class="btn" href="./lesson-soc-b5l5.html" style="text-decoration:none;background:var(--accent);color:#fff;border-color:var(--accent);">📖 試讀：社會第五冊第5課</a>
+          <a class="btn" href="./lesson-1228-math.html" style="text-decoration:none;">📐 試讀：數學 1～5 單元</a>
+          <button class="btn" id="themeToggle" type="button">切換深/淺色</button>
+          <button class="btn" id="resetProgress" type="button">重置打勾紀錄</button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">距離 1/18 第三次段考</div>
+          <div class="stat-value" id="cdExam1">-- 天</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">距離 2/18 第三次複習考</div>
+          <div class="stat-value" id="cdExam2">-- 天</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">複習進度完成率</div>
+          <div class="stat-value" id="progressText">0 / 36 天 (0%)</div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" id="progressFill"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="複習檢視切換">
+      <button class="tab-btn" role="tab" aria-selected="true" data-tab="detail">📋 表一：詳細進度表</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="weekly">📅 表二：週曆精簡版</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="hanlin">🎯 翰林對照 & 錯題備忘</button>
+    </nav>
+
+    <!-- Tab 1: 詳細版 -->
+    <section class="panel active" id="panel-detail" role="tabpanel">
+      <div class="toolbar">
+        <div class="filter-chips" id="subjectFilters">
+          <button class="chip active" data-subj="all">全部科目</button>
+          <button class="chip" data-subj="生物">生物</button>
+          <button class="chip" data-subj="理化">理化</button>
+          <button class="chip" data-subj="數學">數學</button>
+          <button class="chip" data-subj="英文">英文</button>
+          <button class="chip" data-subj="國文">國文</button>
+          <button class="chip" data-subj="歷史">歷史</button>
+          <button class="chip" data-subj="地理">地理</button>
+          <button class="chip" data-subj="公民">公民</button>
+        </div>
+        <div style="display:flex; gap:14px; flex-wrap:wrap;">
+          <label class="toggle-label">
+            <input type="checkbox" id="toggleTopics" />
+            顯示小節細項
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" id="hideDone" />
+            隱藏已完成日期
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">第一階段：三段前複習（12/28 ～ 1/15）</h2>
+          <span class="card-badge">一天 1 科・僅 1～4 冊</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="check-cell">完成</th>
+                <th>日期</th>
+                <th>複習科目與單元（含翰林參考）</th>
+              </tr>
+            </thead>
+            <tbody id="phase1Body"></tbody>
+          </table>
+        </div>
+        <div class="milestone-banner">📌 1/18 (一) ～ 1/19 (二)：第三次段考（這兩天不排複習進度）</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">第二階段：寒假總複習（1/20 ～ 2/17）</h2>
+          <span class="card-badge">一天 2 科・完整 1～5 冊</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="check-cell">完成</th>
+                <th>日期</th>
+                <th>科目一</th>
+                <th>科目二</th>
+              </tr>
+            </thead>
+            <tbody id="phase2Body"></tbody>
+          </table>
+        </div>
+        <div class="milestone-banner">🏁 2/18 (四) ～ 2/19 (五)：第三次複習考（第 1～5 冊全科）</div>
+      </div>
+    </section>
+
+    <!-- Tab 2: 週曆精簡版 -->
+    <section class="panel" id="panel-weekly" role="tabpanel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">週曆精簡版（點擊每日方塊可直接打勾，與表一同步）</h2>
+          <span class="card-badge">週一至週五</span>
+        </div>
+        <div class="table-wrap">
+          <table class="cal-table">
+            <thead>
+              <tr>
+                <th>週一</th>
+                <th>週二</th>
+                <th>週三</th>
+                <th>週四</th>
+                <th>週五</th>
+              </tr>
+            </thead>
+            <tbody id="weeklyBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: 翰林對照與錯題備忘 -->
+    <section class="panel" id="panel-hanlin" role="tabpanel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">社會科：講義單元 ⇄ 翰林雲端學院回次對照</h2>
+          <span class="card-badge">貼合度 90%～95%</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>科目</th>
+                <th>講義單元</th>
+                <th>對應翰林雲端學院回次與勾選提醒</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="subj-tag s-地理">地理</span></td><td>第 1～3 單元</td><td>第 1 回 地理概論（上）</td></tr>
+              <tr><td><span class="subj-tag s-地理">地理</span></td><td>第 4～6 單元</td><td>第 2 回 地理概論（下）</td></tr>
+              <tr><td><span class="subj-tag s-地理">地理</span></td><td>第 7 單元</td><td>第 3 回 中國區域地理（勾選中國部分）</td></tr>
+              <tr><td><span class="subj-tag s-地理">地理</span></td><td>第 8～10 單元</td><td>第 3 回（東北亞）＋ 第 4 回 世界地理（上）</td></tr>
+              <tr><td><span class="subj-tag s-地理">地理</span></td><td>第 11～12 單元</td><td>第 5 回 世界地理（下）（勾選歐俄、北美、中南美；大洋洲/兩極與第 6 回先不勾）</td></tr>
+              <tr><td><span class="subj-tag s-歷史">歷史</span></td><td>第 1～2 單元</td><td>第 1 回 臺灣史（上）</td></tr>
+              <tr><td><span class="subj-tag s-歷史">歷史</span></td><td>第 3～4 單元</td><td>第 2 回 臺灣史（下）</td></tr>
+              <tr><td><span class="subj-tag s-歷史">歷史</span></td><td>第 5～6 單元</td><td>第 3 回 古代中國與東亞</td></tr>
+              <tr><td><span class="subj-tag s-歷史">歷史</span></td><td>第 7～8 單元</td><td>第 4 回 現代中國與東亞</td></tr>
+              <tr><td><span class="subj-tag s-歷史">歷史</span></td><td>第 9～10 單元</td><td>第 5 回 世界史（上）（第 6 回世界史下先不勾）</td></tr>
+              <tr><td><span class="subj-tag s-公民">公民</span></td><td>第 1～4 單元</td><td>第 1 回 公民身分及社群參與 ＋ 第 2 回 社會參與</td></tr>
+              <tr><td><span class="subj-tag s-公民">公民</span></td><td>第 5～7 單元</td><td>第 3 回 現代國家</td></tr>
+              <tr><td><span class="subj-tag s-公民">公民</span></td><td>第 8～10 單元</td><td>第 4 回 法律規範</td></tr>
+              <tr><td><span class="subj-tag s-公民">公民</span></td><td>第 11～12 單元</td><td>第 5 回 經濟生活（勾選前段經濟基礎；後段與第 6 回先不勾）</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">每日卡關／錯題備忘錄（自動儲存在本機瀏覽器）</h2>
+          <span class="card-badge">待補生物/理化/數/英/國目錄</span>
+        </div>
+        <div class="note-box">
+          <form class="note-form" id="noteForm">
+            <select id="noteSubj">
+              <option value="生物">生物</option>
+              <option value="理化">理化</option>
+              <option value="數學">數學</option>
+              <option value="英文">英文</option>
+              <option value="國文">國文</option>
+              <option value="歷史">歷史</option>
+              <option value="地理">地理</option>
+              <option value="公民">公民</option>
+            </select>
+            <input type="text" id="noteText" placeholder="記下今天寫翰林卡住的觀念或錯題（例：地理第5回北美氣候圖判讀）" required />
+            <button class="btn" type="submit">新增筆記</button>
+          </form>
+          <div class="note-list" id="noteList"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const PHASE_1 = [
+      { id: "12-28", date: "12/28 (一)", items: [{ subj: "數學", unit: "第 1～5 單元", lessonUrl: "./lesson-1228-math.html", hanlin: "翰林：整數運算與科學記號、因數倍數與分數運算、一元一次方程式、二元一次方程式、二元一次方程式的圖形", topics: "1：數線與絕對值、指數律與科學記號｜2：質因數分解、最大公因數與最小公倍數、分數四則｜3：一元一次方程式｜4：二元一次聯立方程式｜5：直角坐標與二元一次圖形" }] },
+      { id: "12-29", date: "12/29 (二)", items: [{ subj: "英文", unit: "第 1～4 單元", hanlin: "翰林 Level 1：文法單元 1～4（時態、名詞與代名詞、祈使句/存在句型、形容詞）＋ 會考必備單字", topics: "1：be動詞、現在簡單式、Wh-疑問句、祈使句、can｜2：時間介系詞、現在進行式、There is/are｜3：頻率副詞、倒裝句｜4：可數不可數名詞、How many/much、數量形容詞" }] },
+      { id: "12-30", date: "12/30 (三)", items: [{ subj: "生物", unit: "第 1～5 單元", hanlin: "翰林 生物第一冊：第 1～6 章", topics: "1：科學方法、細胞構造與層次｜2：養分、酵素、光合與消化｜3：植物運輸、心血管與淋巴防禦｜4：神經與內分泌、植物感應｜5：呼吸、血糖、排泄、水分與體溫恆定" }] },
+      { id: "12-31", date: "12/31 (四)", items: [{ subj: "歷史", unit: "第 1～3 單元", hanlin: "翰林 歷史：第 1～2 回", topics: "臺灣史前～清朝統治、日治時期、戰後臺灣民主與外交經濟、中國古代至晚清變遷" }] },
+      { id: "01-01", date: "1/1 (五)",  items: [{ subj: "國文", unit: "第 1～3 單元", hanlin: "翰林 語文常識：標點符號/工具書、漢字的結構與流變、詞句總說、句型", topics: "1：標點符號與閱讀策略｜2：造字法則與漢字演變｜3：語法（詞性、構詞、基本句型）" }] },
+      { id: "01-04", date: "1/4 (一)",  items: [{ subj: "數學", unit: "第 6～11 單元", hanlin: "翰林：比與比例式、一元一次不等式、線對稱與三視圖、統計圖表與統計數據＋統計資料處理、乘法公式與多項式、平方根與畢氏定理", topics: "6：比例式、正反比｜7：一元一次不等式｜8：扇形與對稱、三視圖｜9：統計圖表｜10：乘法公式與多項式｜11：平方根與畢氏定理" }] },
+      { id: "01-05", date: "1/5 (二)",  items: [{ subj: "英文", unit: "第 5～8 單元", hanlin: "翰林 Level 1 其他生活常用文法/題組 ＋ Level 2 單元 5（介系詞）＋ Level 3 單元 9（動名詞與不定詞）", topics: "5：過去式、because/so｜6：感官動詞、所有格代名詞、從屬連接詞｜7：過去進行式、不定詞與動名詞｜8：花費時間金錢、未來式" }] },
+      { id: "01-06", date: "1/6 (三)",  items: [{ subj: "生物", unit: "第 6～9 單元", hanlin: "翰林 生物第二冊：第 7～12 章", topics: "6：細胞分裂、無性與有性生殖｜7：孟德爾遺傳法則、基因與突變｜8：生物分類與五界、古生物｜9：生態系、交互作用、能量與物質循環" }] },
+      { id: "01-07", date: "1/7 (四)",  items: [{ subj: "地理", unit: "第 1～4 單元", hanlin: "翰林 地理：第 1～2 回（前段）", topics: "1：經緯度與等高線、臺灣位置｜2：臺灣地形與海域｜3：臺灣氣候與水文｜4：臺灣人口與文化" }] },
+      { id: "01-08", date: "1/8 (五)",  items: [{ subj: "國文", unit: "第 4～6 單元", hanlin: "翰林 語文常識：應用文 ＋ 文化常識：季節、時間與年齡", topics: "4：應用文（書信、柬帖、便條）｜5：應用文（題辭、對聯）｜6：文化常識（天干地支、節慶、稱謂）" }] },
+      { id: "01-11", date: "1/11 (一)", items: [{ subj: "數學", unit: "第 12～17 單元", hanlin: "翰林：因式分解、一元二次方程式、數列級數、線型函數、三角形的基本性質、平行與四邊形", topics: "12：因式分解｜13：一元二次方程式｜14：等差數列級數、等比數列｜15：線型函數｜16：角、尺規作圖、全等與邊角關係｜17：平行線與四邊形" }] },
+      { id: "01-12", date: "1/12 (二)", items: [{ subj: "英文", unit: "第 9～11 單元", hanlin: "翰林 Level 2 文法單元 6～8（副詞、比較級與最高級、情狀助動詞）＋ Level 3 單元 11～12（連接詞與名詞子句）", topics: "9：形容詞比較級/最高級｜10：情狀副詞、使役/感官動詞、反身代名詞｜11：if/although、附加問句、that 名詞子句" }] },
+      { id: "01-13", date: "1/13 (三)", items: [{ subj: "理化", unit: "第 1～4 單元", hanlin: "翰林 理化第三冊：第 1～4 章", topics: "1：基本測量與密度｜2：物質、水溶液與空氣｜3：波動與聲音｜4：光的傳播、反射與折射、透鏡" }] },
+      { id: "01-14", date: "1/14 (四)", items: [{ subj: "公民", unit: "第 1～4 單元", hanlin: "翰林 公民：第 1～2 回", topics: "1：公民身分、性別與人權｜2：家庭與部落｜3：志願結社與多元文化｜4：社會規範、公平正義與社會安全" }] },
+      { id: "01-15", date: "1/15 (五)", items: [{ subj: "國文", unit: "第 7～9 單元", hanlin: "翰林 文化常識：文學演變 ＋ 字的形音義：字音、字形", topics: "7：文學概說｜8：字音｜9：字形" }] }
+    ];
+
+    const PHASE_2 = [
+      { id: "01-20", date: "1/20 (三)", items: [{ subj: "理化", unit: "第 5～8 單元", hanlin: "翰林 理化三 第 5～6 章 ＋ 四 第 7～9 章", topics: "5：熱量與熱傳播｜6：原子分子與元素｜7：化學反應與氧化還原｜8：電解質與酸鹼鹽" }, { subj: "英文", unit: "第 12～13 單元", topics: "第五冊上第 1～2 課（現在完成式、情緒動詞、too...to/so...that）；第五冊中第 3～4 課（被動語態、間接問句、whether/if）" }] },
+      { id: "01-21", date: "1/21 (四)", items: [{ subj: "歷史", unit: "第 4～6 單元", hanlin: "翰林 歷史：第 2～3 回", topics: "現代中國與東亞、商周至宋元、明清時期" }, { subj: "國文", unit: "第 10～12 單元", topics: "字義、詞語應用、成語應用" }] },
+      { id: "01-22", date: "1/22 (五)", items: [{ subj: "數學", unit: "第 18～20 單元", topics: "18：連比與相似形｜19：圓｜20：推理證明與三角形的心" }, { subj: "理化", unit: "第 9～11 單元", hanlin: "翰林 理化第四冊：第 10～12 章", topics: "9：反應速率與平衡｜10：有機化合物與聚合物｜11：力與平衡、摩擦、壓力與浮力" }] },
+      { id: "01-25", date: "1/25 (一)", items: [{ subj: "地理", unit: "第 5～7 單元", hanlin: "翰林 地理：第 2～3 回（中國）", topics: "臺灣產業發展、交通與區域發展、中國區域地理" }, { subj: "英文", unit: "第 14 單元", topics: "第五冊下第 5～6 課（關係子句、分詞與介系詞片語）" }] },
+      { id: "01-26", date: "1/26 (二)", items: [{ subj: "公民", unit: "第 5～7 單元", hanlin: "翰林 公民：第 3 回", topics: "國家與憲法保障人權、權力分立與政府、公共意見與政治參與" }, { subj: "國文", unit: "第 13～16 單元", topics: "語氣/語病/名言佳句、詩詞判讀、文意理解策略、寫作表現" }] },
+      { id: "01-27", date: "1/27 (三)", items: [{ subj: "理化", unit: "第 12～13 單元", hanlin: "翰林 理化第五冊：第 13～14 章", topics: "12：直線運動（速率、速度、加速度）｜13：牛頓三大運動定律、萬有引力與圓周運動" }, { subj: "歷史", unit: "第 7～8 單元", hanlin: "翰林 歷史：第 4 回", topics: "現代國家的興起、當代東亞局勢" }] },
+      { id: "01-28", date: "1/28 (四)", items: [{ subj: "地理", unit: "第 8～10 單元", hanlin: "翰林 地理：第 3 回（東北亞）＋ 第 4 回", topics: "東北亞/東南亞/南亞、西亞與北非、漠南非洲" }, { subj: "數學", unit: "第 1～10 單元（回顧）", topics: "第 1～3 冊前段重點題型回顧" }] },
+      { id: "01-29", date: "1/29 (五)", items: [{ subj: "公民", unit: "第 8～10 單元", hanlin: "翰林 公民：第 4 回", topics: "民法/刑法/行政法、權利救濟、兒少權利保護" }, { subj: "國文", unit: "第 17～19 單元", topics: "白話閱讀題組、文言閱讀題組、多元文本比較閱讀" }] },
+      { id: "02-01", date: "2/1 (一)",  items: [{ subj: "理化", unit: "第 14～15 單元", hanlin: "翰林 理化第五冊：第 15～16 章", topics: "14：功與能、簡單機械｜15：靜電、電壓電流、電阻與歐姆定律（第17～19章先不勾）" }, { subj: "歷史", unit: "第 9～10 單元", hanlin: "翰林 歷史：第 5 回（第6回不勾）", topics: "古代文化遺產、近代世界變革" }] },
+      { id: "02-02", date: "2/2 (二)",  items: [{ subj: "地理", unit: "第 11～12 單元", hanlin: "翰林 地理：第 5 回（大洋洲/兩極不勾）", topics: "歐洲與俄羅斯、美洲" }, { subj: "數學", unit: "第 11～17 單元（回顧）", topics: "第 3～4 冊幾何與方程式重點回顧" }] },
+      { id: "02-03", date: "2/3 (三)",  items: [{ subj: "地科", unit: "第 5 冊全", hanlin: "翰林 地科第五冊：第 1～3 章（第4～5章不勾）", topics: "地球的環境、板塊運動與岩層、浩瀚的宇宙" }, { subj: "公民", unit: "第 11～12 單元", hanlin: "翰林 公民：第 5 回前段（第6回不勾）", topics: "選擇/誘因與資源分配、交易/專業分工與貨幣" }] },
+      { id: "02-04", date: "2/4 (四)",  items: [{ subj: "英文", unit: "第 1～11 單元（總複習）", topics: "第 1～4 冊核心文法總掃描" }, { subj: "生物", unit: "第 1～9 單元（總複習）", hanlin: "翰林 生物一～二冊：第 1～12 章", topics: "生物全冊重點與實驗回顧" }] },
+      { id: "02-05", date: "2/5 (五)",  items: [{ subj: "數學", unit: "第 18～20 單元（總複習）", topics: "相似形、圓與三心總強化" }, { subj: "國文", unit: "第 1～12 單元（總複習）", topics: "常識、字詞、應用文與文化常識總檢視" }] },
+      { id: "02-08", date: "2/8 (一)",  items: [{ subj: "理化", unit: "第 1～11 單元（總複習）", hanlin: "翰林 理化三～四冊：第 1～12 章", topics: "第 3～4 冊重點與化學計算回顧" }, { subj: "歷史", unit: "第 1～10 單元（總複習）", hanlin: "翰林 歷史：第 1～5 回", topics: "臺灣史、中國與世界史重點串聯" }] },
+      { id: "02-09", date: "2/9 (二)",  items: [{ subj: "英文", unit: "第 12～14 單元（總複習）", topics: "第 5 冊完成式、被動、間接問句與關係子句" }, { subj: "地理", unit: "第 1～12 單元（總複習）", hanlin: "翰林 地理：第 1～5 回", topics: "臺灣、中國與世界地理重點" }] },
+      { id: "02-10", date: "2/10 (三)", items: [{ subj: "理化", unit: "第 12～15 單元＋地科（總複習）", hanlin: "翰林 理化五 13～16 章 ＋ 地科五 1～3 章", topics: "力學、功與能、電學與地科全重點" }, { subj: "公民", unit: "第 1～12 單元（總複習）", hanlin: "翰林 公民：第 1～5 回前段", topics: "社會/政治/法律/經濟重點" }] },
+      { id: "02-11", date: "2/11 (四)", items: [{ subj: "數學", unit: "第 1～20 單元（錯題補強）", topics: "跨冊計算與幾何證明錯題" }, { subj: "國文", unit: "第 13～19 單元（總複習）", topics: "詩詞、白話與文言閱讀題組" }] },
+      { id: "02-12", date: "2/12 (五)", items: [{ subj: "生物", unit: "第 1～9 單元（錯題實驗）", hanlin: "翰林 生物：第 1～12 章", topics: "高頻實驗與圖表錯題" }, { subj: "英文", unit: "第 1～14 單元（易錯文法）", topics: "1～5 冊易錯文法與閱讀" }] },
+      { id: "02-15", date: "2/15 (一)", items: [{ subj: "數學", unit: "第 1～20 單元（考前收尾）", topics: "易錯公式與幾何題型最後掃描" }, { subj: "歷史", unit: "第 1～10 單元（錯題）", hanlin: "翰林 歷史：第 1～5 回", topics: "時間軸與重大事件因果" }] },
+      { id: "02-16", date: "2/16 (二)", items: [{ subj: "理化", unit: "第 1～15 單元＋地科（錯題）", hanlin: "翰林 理化 1～16 章 ＋ 地科 1～3 章", topics: "物理化學計算與地科圖表錯題" }, { subj: "地理", unit: "第 1～12 單元（錯題）", hanlin: "翰林 地理：第 1～5 回", topics: "氣候圖表與區位錯題" }] },
+      { id: "02-17", date: "2/17 (三)", items: [{ subj: "公民", unit: "第 1～12 單元（錯題）", hanlin: "翰林 公民：第 1～5 回前段", topics: "法條與經濟曲線最後確認" }, { subj: "國文", unit: "第 1～19 單元（考前總瀏覽）", topics: "字音字形與常識筆記最後掃描" }] }
+    ];
+
+    const ALL_DAYS = [...PHASE_1, ...PHASE_2];
+    const STORAGE_KEY = "maimai_review_done_v1";
+    const NOTE_KEY = "maimai_review_notes_v1";
+    const THEME_KEY = "maimai_theme_v1";
+
+    let doneMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    let notes = JSON.parse(localStorage.getItem(NOTE_KEY) || "[]");
+    let currentFilter = "all";
+    let hideDone = false;
+
+    function saveDone() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(doneMap));
+    }
+
+    function updateCountdown() {
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const targetYear = now.getMonth() >= 10 ? now.getFullYear() + 1 : now.getFullYear();
+      const exam1 = new Date(targetYear, 0, 18);
+      const exam2 = new Date(targetYear, 1, 18);
+      const diff1 = Math.ceil((exam1 - today) / 86400000);
+      const diff2 = Math.ceil((exam2 - today) / 86400000);
+      document.getElementById("cdExam1").textContent = diff1 > 0 ? `${diff1} 天` : (diff1 === 0 ? "就是今天！" : "已考完");
+      document.getElementById("cdExam2").textContent = diff2 > 0 ? `${diff2} 天` : (diff2 === 0 ? "就是今天！" : "已考完");
+    }
+
+    function updateProgress() {
+      const total = ALL_DAYS.length;
+      const completed = ALL_DAYS.filter(d => doneMap[d.id]).length;
+      const pct = Math.round((completed / total) * 100);
+      document.getElementById("progressText").textContent = `${completed} / ${total} 天 (${pct}%)`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+    }
+
+    function renderItemCell(item) {
+      const link = item.lessonUrl ? `<a class="lesson-link" href="${item.lessonUrl}">📖 進入互動微課</a>` : "";
+      const hanlin = item.hanlin ? `<span class="hanlin-hint">🎯 ${item.hanlin}</span>` : "";
+      const topics = item.topics ? `<span class="topics-hint">${item.topics}</span>` : "";
+      return `
+        <span class="subj-tag s-${item.subj}">${item.subj}</span>
+        <span class="unit-text">${item.unit}</span>${link}
+        ${hanlin}
+        ${topics}
+      `;
+    }
+
+    function matchesFilter(day) {
+      if (hideDone && doneMap[day.id]) return false;
+      if (currentFilter === "all") return true;
+      return day.items.some(i => i.subj === currentFilter);
+    }
+
+    function renderTables() {
+      const p1 = document.getElementById("phase1Body");
+      const p2 = document.getElementById("phase2Body");
+      p1.innerHTML = "";
+      p2.innerHTML = "";
+
+      PHASE_1.filter(matchesFilter).forEach(day => {
+        const tr = document.createElement("tr");
+        if (doneMap[day.id]) tr.classList.add("done-row");
+        tr.innerHTML = `
+          <td class="check-cell"><input type="checkbox" class="day-check" data-id="${day.id}" ${doneMap[day.id] ? "checked" : ""} aria-label="標記 ${day.date} 完成"></td>
+          <td class="date-cell">${day.date}</td>
+          <td>${renderItemCell(day.items[0])}</td>
+        `;
+        p1.appendChild(tr);
+      });
+
+      PHASE_2.filter(matchesFilter).forEach(day => {
+        const tr = document.createElement("tr");
+        if (doneMap[day.id]) tr.classList.add("done-row");
+        tr.innerHTML = `
+          <td class="check-cell"><input type="checkbox" class="day-check" data-id="${day.id}" ${doneMap[day.id] ? "checked" : ""} aria-label="標記 ${day.date} 完成"></td>
+          <td class="date-cell">${day.date}</td>
+          <td>${renderItemCell(day.items[0])}</td>
+          <td>${day.items[1] ? renderItemCell(day.items[1]) : "-"}</td>
+        `;
+        p2.appendChild(tr);
+      });
+
+      renderWeekly();
+      updateProgress();
+    }
+
+    const WEEKS = [
+      ["12-28", "12-29", "12-30", "12-31", "01-01"],
+      ["01-04", "01-05", "01-06", "01-07", "01-08"],
+      ["01-11", "01-12", "01-13", "01-14", "01-15"],
+      [{ exam: "1/18 三段" }, { exam: "1/19 三段" }, "01-20", "01-21", "01-22"],
+      ["01-25", "01-26", "01-27", "01-28", "01-29"],
+      ["02-01", "02-02", "02-03", "02-04", "02-05"],
+      ["02-08", "02-09", "02-10", "02-11", "02-12"],
+      ["02-15", "02-16", "02-17", { exam: "2/18 複習考" }, { exam: "2/19 複習考" }]
+    ];
+
+    function renderWeekly() {
+      const tbody = document.getElementById("weeklyBody");
+      tbody.innerHTML = "";
+      const dayMap = Object.fromEntries(ALL_DAYS.map(d => [d.id, d]));
+
+      WEEKS.forEach(week => {
+        const tr = document.createElement("tr");
+        week.forEach(slot => {
+          const td = document.createElement("td");
+          if (typeof slot === "object") {
+            td.innerHTML = `<div class="cal-cell is-exam"><div class="cal-date">${slot.exam}</div><div style="font-size:0.8rem;color:var(--warn);font-weight:600;">考試日</div></div>`;
+          } else {
+            const d = dayMap[slot];
+            const isDone = !!doneMap[d.id];
+            const shortDate = d.date.split(" ")[0];
+            const subjs = [...new Set(d.items.map(i => i.subj))];
+            td.innerHTML = `
+              <div class="cal-cell ${isDone ? "is-done" : ""}" data-id="${d.id}" role="button" tabindex="0">
+                <div class="cal-date">
+                  <span>${shortDate}</span>
+                  <span>${isDone ? "✓ 已完成" : ""}</span>
+                </div>
+                <div class="cal-subjs">
+                  ${subjs.map(s => `<span class="subj-tag s-${s}">${s}</span>`).join("")}
+                </div>
+              </div>
+            `;
+          }
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderNotes() {
+      const list = document.getElementById("noteList");
+      if (!notes.length) {
+        list.innerHTML = `<div style="color:var(--text-muted);font-size:0.86rem;">目前還沒有錯題備忘，開始刷題後可以把卡關的題目或單元記在這裡。</div>`;
+        return;
+      }
+      list.innerHTML = notes.map((n, idx) => `
+        <div class="note-item">
+          <div><span class="subj-tag s-${n.subj}">${n.subj}</span><span>${escapeHtml(n.text)}</span></div>
+          <button class="note-del" data-idx="${idx}" type="button">刪除</button>
+        </div>
+      `).join("");
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    // Event listeners
+    document.addEventListener("change", e => {
+      if (e.target.classList.contains("day-check")) {
+        doneMap[e.target.dataset.id] = e.target.checked;
+        saveDone();
+        renderTables();
+      }
+    });
+
+    document.getElementById("weeklyBody").addEventListener("click", e => {
+      const cell = e.target.closest(".cal-cell[data-id]");
+      if (!cell) return;
+      const id = cell.dataset.id;
+      doneMap[id] = !doneMap[id];
+      saveDone();
+      renderTables();
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.setAttribute("aria-selected", "false"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.setAttribute("aria-selected", "true");
+        document.getElementById(`panel-${btn.dataset.tab}`).classList.add("active");
+      });
+    });
+
+    document.getElementById("subjectFilters").addEventListener("click", e => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      chip.classList.add("active");
+      currentFilter = chip.dataset.subj;
+      renderTables();
+    });
+
+    document.getElementById("hideDone").addEventListener("change", e => {
+      hideDone = e.target.checked;
+      renderTables();
+    });
+
+    document.getElementById("toggleTopics").addEventListener("change", e => {
+      document.body.classList.toggle("show-topics", e.target.checked);
+    });
+
+    document.getElementById("noteForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const subj = document.getElementById("noteSubj").value;
+      const input = document.getElementById("noteText");
+      const text = input.value.trim();
+      if (!text) return;
+      notes.unshift({ subj, text });
+      localStorage.setItem(NOTE_KEY, JSON.stringify(notes));
+      input.value = "";
+      renderNotes();
+    });
+
+    document.getElementById("noteList").addEventListener("click", e => {
+      if (e.target.classList.contains("note-del")) {
+        notes.splice(Number(e.target.dataset.idx), 1);
+        localStorage.setItem(NOTE_KEY, JSON.stringify(notes));
+        renderNotes();
+      }
+    });
+
+    document.getElementById("resetProgress").addEventListener("click", () => {
+      if (confirm("確定要清除所有已完成的打勾紀錄嗎？")) {
+        doneMap = {};
+        saveDone();
+        renderTables();
+      }
+    });
+
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const root = document.documentElement;
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      localStorage.setItem(THEME_KEY, next);
+    });
+
+    const savedTheme = localStorage.getItem(THEME_KEY);
+    if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
+
+    updateCountdown();
+    renderTables();
+    renderNotes();
+  </script>
+</body>
+</html>
