@@ -169,9 +169,18 @@
     .sec-title {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
       margin: 0 0 14px;
       font-size: 1.15rem;
+      font-weight: 700;
+      flex-wrap: wrap;
+    }
+
+    .sec-title-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
@@ -200,23 +209,41 @@
 
     .key-box strong { display: block; margin-bottom: 4px; color: var(--accent); }
 
+    /* 重點名詞：平常顯示，進入該節翻牌背誦模式後才遮蔽 */
     .cloze {
       display: inline-block;
-      min-width: 68px;
-      padding: 1px 10px;
+      padding: 1px 8px;
       margin: 0 2px;
       border-radius: 6px;
       background: var(--accent-soft);
-      border: 1px dashed var(--accent);
-      color: transparent;
+      border: 1px solid transparent;
+      color: var(--accent);
       font-weight: 700;
-      cursor: pointer;
       user-select: none;
     }
 
-    .cloze::before { content: "點我看答案"; color: var(--accent); font-size: 0.76rem; }
-    .cloze.revealed { color: var(--success); background: var(--success-soft); border-style: solid; border-color: var(--success); }
-    .cloze.revealed::before { content: ""; }
+    .recite-on .cloze {
+      cursor: pointer;
+    }
+
+    .recite-on .cloze:not(.revealed) {
+      min-width: 68px;
+      border: 1px dashed var(--accent);
+      color: transparent;
+    }
+
+    .recite-on .cloze:not(.revealed)::before {
+      content: "🔒 翻牌";
+      color: var(--accent);
+      font-size: 0.76rem;
+    }
+
+    .recite-on .cloze.revealed {
+      color: var(--success);
+      background: var(--success-soft);
+      border-style: solid;
+      border-color: var(--success);
+    }
 
     .widget {
       margin-top: 14px;
@@ -254,6 +281,8 @@
 
     .fx-good { color: var(--success); font-weight: 700; }
     .fx-bad { color: var(--danger); font-weight: 700; }
+
+    .table-wrap { overflow-x: auto; }
 
     table.cmp-table {
       width: 100%;
@@ -381,14 +410,13 @@
       <a class="back-link" href="./index.html">← 回到複習進度總控台</a>
       <div class="topbar-right">
         <span class="pill">公民 第五冊第 5 課</span>
-        <button class="mask-mode-btn" id="reciteAllBtn" type="button">🧠 全部進度背誦模式</button>
         <button class="btn" id="themeToggle" type="button">切換深/淺色</button>
       </div>
     </div>
 
     <header class="hero">
       <h1>公民 第五冊第 5 課：貨幣與支付方式的演進</h1>
-      <p>100% 對齊課本 5-1～5-3 重點，先點開挖空與互動匯率模擬器把觀念弄懂，再做下方 3 題快篩檢測！</p>
+      <p>100% 對齊課本 5-1～5-3 重點！每個重點與表格旁邊都有「🎓 進入翻牌背誦模式」，讀熟後點一下就能遮蔽背誦、自己翻牌對答案。</p>
       <nav class="unit-nav">
         <a href="#s1">5-1 貨幣的出現</a>
         <a href="#s2">5-2 常見的支付方式</a>
@@ -400,7 +428,10 @@
 
     <!-- 5-1 -->
     <section class="card" id="s1">
-      <h2 class="sec-title"><span class="badge">5-1</span> 貨幣的出現（演進・價值・四大功能）</h2>
+      <div class="sec-title">
+        <div class="sec-title-left"><span class="badge">5-1</span> <span>貨幣的出現（演進・價值・四大功能）</span></div>
+        <button class="mask-mode-btn" type="button" onclick="toggleSectionRecite('s1', this)">🎓 進入翻牌背誦模式</button>
+      </div>
       <div class="key-grid">
         <div class="key-box">
           <strong>1. 貨幣的演進過程</strong>
@@ -417,45 +448,48 @@
       </div>
 
       <div class="widget">
-        <div class="widget-title">互動記憶卡：點選「貨幣四大功能」，秒分生活情境</div>
-        <div class="btn-row" id="funcTabs">
-          <button class="btn active" type="button" onclick="showFunc(0, this)">① 交易媒介</button>
-          <button class="btn" type="button" onclick="showFunc(1, this)">② 價值衡量</button>
-          <button class="btn" type="button" onclick="showFunc(2, this)">③ 價值儲存</button>
-          <button class="btn" type="button" onclick="showFunc(3, this)">④ 債務清償</button>
-        </div>
-        <div class="detail-box" id="funcDetail"></div>
-      </div>
-      <div class="widget">
         <div class="table-toolbar">
-          <div class="widget-title" style="margin:0;">匯率升貶值比較總表（考前必背）</div>
-          <button class="mask-mode-btn" id="btn-mask-fxTable" type="button" onclick="toggleMaskMode('fxTable')">🎓 進入翻牌背誦模式</button>
+          <div class="widget-title" style="margin:0;">貨幣四大功能對照表</div>
+          <button class="mask-mode-btn" id="btn-mask-funcTable" type="button" onclick="toggleMaskMode('funcTable')">🎓 進入翻牌背誦模式</button>
         </div>
-        <table class="cmp-table" id="fxTable">
-          <thead>
-            <tr><th>匯率變化（以 1:30 為基準）</th><th>換 1 美元需臺幣</th><th>對進口商（成本）</th><th>對出口商（外國購買意願）</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>新臺幣升值（美元貶值）</strong></td>
-              <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">變少（例：29 元）</div></td>
-              <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">成本減少 → 有利進口</div></td>
-              <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">購買意願降低 → 不利出口</div></td>
-            </tr>
-            <tr>
-              <td><strong>新臺幣貶值（美元升值）</strong></td>
-              <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">變多（例：31 元）</div></td>
-              <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">成本增加 → 不利進口</div></td>
-              <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">購買意願提高 → 有利出口</div></td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="table-wrap">
+          <table class="cmp-table" id="funcTable">
+            <thead>
+              <tr><th>功能</th><th>核心意義</th><th>課本生活例子</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>① 交易媒介</strong></td>
+                <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">最主要功能，作為買賣支付工具，解決以物易物的不便</div></td>
+                <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">問店家價錢後，拿出現金買飲料結帳</div></td>
+              </tr>
+              <tr>
+                <td><strong>② 價值衡量</strong></td>
+                <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">以貨幣作為計價單位，統一衡量財貨與勞務的價值</div></td>
+                <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">文具店架上的筆標價 50 元、60 元、10 元</div></td>
+              </tr>
+              <tr>
+                <td><strong>③ 價值儲存</strong></td>
+                <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">將財富保存起來，避免物品腐壞折損，留待未來使用</div></td>
+                <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">把種好的高麗菜賣掉換錢，不怕菜放久壞掉</div></td>
+              </tr>
+              <tr>
+                <td><strong>④ 債務清償</strong></td>
+                <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">以貨幣作為計算及清償債務的工具</div></td>
+                <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">「抱歉弄丟您的筆電，我用現金賠償您……」</div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 
     <!-- 5-2 -->
     <section class="card" id="s2">
-      <h2 class="sec-title"><span class="badge">5-2</span> 市場上常見的支付方式（塑膠貨幣與電子支付）</h2>
+      <div class="sec-title">
+        <div class="sec-title-left"><span class="badge">5-2</span> <span>市場上常見的支付方式（塑膠貨幣與電子支付）</span></div>
+        <button class="mask-mode-btn" type="button" onclick="toggleSectionRecite('s2', this)">🎓 進入翻牌背誦模式</button>
+      </div>
       <div class="key-grid">
         <div class="key-box">
           <strong>儲值卡 vs. 信用卡（超愛考對比！）</strong>
@@ -473,62 +507,42 @@
           <div class="widget-title" style="margin:0;">一張表搞懂三種支付方式</div>
           <button class="mask-mode-btn" id="btn-mask-payTable" type="button" onclick="toggleMaskMode('payTable')">🎓 進入翻牌背誦模式</button>
         </div>
-        <table class="cmp-table" id="payTable">
-          <thead>
-            <tr><th>工具</th><th>付款時機</th><th>是不是真正貨幣？</th><th>注意事項</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>現金（新臺幣）</strong></td>
-              <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">當場付款</div></td>
-              <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">✅ 是（法定貨幣）</div></td>
-              <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">由中央銀行發行，具有法償效力</div></td>
-            </tr>
-            <tr>
-              <td><strong>儲值卡（悠遊卡）</strong></td>
-              <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">先儲值，後消費</div></td>
-              <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">❌ 否（支付工具）</div></td>
-              <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">餘額不足即無法使用</div></td>
-            </tr>
-            <tr>
-              <td><strong>信用卡</strong></td>
-              <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">先消費，後付款</div></td>
-              <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">❌ 否（信用工具）</div></td>
-              <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">未在截止日前全額還清須付高額利息</div></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="widget">
-        <div class="table-toolbar">
-          <div class="widget-title" style="margin:0;">匯率升貶值比較總表（考前必背）</div>
-          <button class="mask-mode-btn" id="btn-mask-fxTable" type="button" onclick="toggleMaskMode('fxTable')">🎓 進入翻牌背誦模式</button>
+        <div class="table-wrap">
+          <table class="cmp-table" id="payTable">
+            <thead>
+              <tr><th>工具</th><th>付款時機</th><th>是不是真正貨幣？</th><th>注意事項</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>現金（新臺幣）</strong></td>
+                <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">當場付款</div></td>
+                <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">✅ 是（法定貨幣）</div></td>
+                <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">由中央銀行發行，具有法償效力</div></td>
+              </tr>
+              <tr>
+                <td><strong>儲值卡（悠遊卡）</strong></td>
+                <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">先儲值，後消費</div></td>
+                <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">❌ 否（支付工具）</div></td>
+                <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">餘額不足即無法使用</div></td>
+              </tr>
+              <tr>
+                <td><strong>信用卡</strong></td>
+                <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">先消費，後付款</div></td>
+                <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">❌ 否（信用工具）</div></td>
+                <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">未在截止日前全額還清須付高額利息</div></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-        <table class="cmp-table" id="fxTable">
-          <thead>
-            <tr><th>匯率變化（以 1:30 為基準）</th><th>換 1 美元需臺幣</th><th>對進口商（成本）</th><th>對出口商（外國購買意願）</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>新臺幣升值（美元貶值）</strong></td>
-              <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">變少（例：29 元）</div></td>
-              <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">成本減少 → 有利進口</div></td>
-              <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">購買意願降低 → 不利出口</div></td>
-            </tr>
-            <tr>
-              <td><strong>新臺幣貶值（美元升值）</strong></td>
-              <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">變多（例：31 元）</div></td>
-              <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">成本增加 → 不利進口</div></td>
-              <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">購買意願提高 → 有利出口</div></td>
-            </tr>
-          </tbody>
-        </table>
       </div>
     </section>
 
     <!-- 5-3 -->
     <section class="card" id="s3">
-      <h2 class="sec-title"><span class="badge">5-3</span> 國際貿易的支付工具（外幣・銀行匯率・升貶值影響）</h2>
+      <div class="sec-title">
+        <div class="sec-title-left"><span class="badge">5-3</span> <span>國際貿易的支付工具（外幣・銀行匯率・升貶值影響）</span></div>
+        <button class="mask-mode-btn" type="button" onclick="toggleSectionRecite('s3', this)">🎓 進入翻牌背誦模式</button>
+      </div>
       <div class="key-grid">
         <div class="key-box">
           <strong>1. 誰會買外幣？誰會賣外幣？</strong>
@@ -538,8 +552,8 @@
         <div class="key-box">
           <strong>2. 銀行匯率告示牌怎麼看？</strong>
           記住口訣「<strong>主詞是銀行</strong>」：<br>
-          • <strong>本行買入</strong>：銀行向客戶買外幣的價格（你把外幣換回臺幣時看這欄）。<br>
-          • <strong>本行賣出</strong>：銀行賣外幣給客戶的價格（你拿臺幣買外幣時看這欄）。
+          • <strong>本行買入</strong>：銀行向客戶 <span class="cloze" onclick="reveal(this)">買外幣</span> 的價格（你把外幣換回臺幣時看這欄）。<br>
+          • <strong>本行賣出</strong>：銀行 <span class="cloze" onclick="reveal(this)">賣外幣</span> 給客戶的價格（你拿臺幣買外幣時看這欄）。
         </div>
       </div>
 
@@ -552,36 +566,41 @@
         </div>
         <div class="detail-box" id="fxDetail"></div>
       </div>
+
       <div class="widget">
         <div class="table-toolbar">
           <div class="widget-title" style="margin:0;">匯率升貶值比較總表（考前必背）</div>
           <button class="mask-mode-btn" id="btn-mask-fxTable" type="button" onclick="toggleMaskMode('fxTable')">🎓 進入翻牌背誦模式</button>
         </div>
-        <table class="cmp-table" id="fxTable">
-          <thead>
-            <tr><th>匯率變化（以 1:30 為基準）</th><th>換 1 美元需臺幣</th><th>對進口商（成本）</th><th>對出口商（外國購買意願）</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>新臺幣升值（美元貶值）</strong></td>
-              <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">變少（例：29 元）</div></td>
-              <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">成本減少 → 有利進口</div></td>
-              <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">購買意願降低 → 不利出口</div></td>
-            </tr>
-            <tr>
-              <td><strong>新臺幣貶值（美元升值）</strong></td>
-              <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">變多（例：31 元）</div></td>
-              <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">成本增加 → 不利進口</div></td>
-              <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">購買意願提高 → 有利出口</div></td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="table-wrap">
+          <table class="cmp-table" id="fxTable">
+            <thead>
+              <tr><th>匯率變化（以 1:30 為基準）</th><th>換 1 美元需臺幣</th><th>對進口商（成本）</th><th>對出口商（外國購買意願）</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>新臺幣升值（美元貶值）</strong></td>
+                <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">變少（例：29 元）</div></td>
+                <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">成本減少 → 有利進口</div></td>
+                <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">購買意願降低 → 不利出口</div></td>
+              </tr>
+              <tr>
+                <td><strong>新臺幣貶值（美元升值）</strong></td>
+                <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">變多（例：31 元）</div></td>
+                <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">成本增加 → 不利進口</div></td>
+                <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">購買意願提高 → 有利出口</div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 
     <!-- 3 題檢測 -->
     <section class="card" id="quiz">
-      <h2 class="sec-title"><span class="badge">觀念檢測</span> 3 題課本核心快篩</h2>
+      <div class="sec-title">
+        <div class="sec-title-left"><span class="badge">觀念檢測</span> <span>3 題課本核心快篩</span></div>
+      </div>
 
       <div class="quiz-item" data-ans="D">
         <div class="quiz-q">1. 菜農將種好的高麗菜賣掉換成現金，避免菜放久腐壞，並把錢存起來留待未來使用。這主要展現貨幣的哪一項功能？</div>
@@ -615,31 +634,6 @@
         </div>
         <div class="quiz-exp"><strong>解析：</strong>原本 30 元就能換 1 美元，現在要花 32 元才能換到，代表<strong>新臺幣貶值</strong>（美元升值）→ 進口商成本變高（不利進口），外國人用同樣美元能買更多臺灣貨（<strong>有利出口</strong>），選 <strong>(A)</strong>！</div>
       </div>
-      <div class="widget">
-        <div class="table-toolbar">
-          <div class="widget-title" style="margin:0;">匯率升貶值比較總表（考前必背）</div>
-          <button class="mask-mode-btn" id="btn-mask-fxTable" type="button" onclick="toggleMaskMode('fxTable')">🎓 進入翻牌背誦模式</button>
-        </div>
-        <table class="cmp-table" id="fxTable">
-          <thead>
-            <tr><th>匯率變化（以 1:30 為基準）</th><th>換 1 美元需臺幣</th><th>對進口商（成本）</th><th>對出口商（外國購買意願）</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>新臺幣升值（美元貶值）</strong></td>
-              <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">變少（例：29 元）</div></td>
-              <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">成本減少 → 有利進口</div></td>
-              <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">購買意願降低 → 不利出口</div></td>
-            </tr>
-            <tr>
-              <td><strong>新臺幣貶值（美元升值）</strong></td>
-              <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">變多（例：31 元）</div></td>
-              <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">成本增加 → 不利進口</div></td>
-              <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">購買意願提高 → 有利出口</div></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
     </section>
 
     <section class="hanlin-box" id="hanlin">
@@ -647,31 +641,6 @@
       <ul>
         <li><strong>公民</strong>：勾選 <strong>第 5 回 經濟生活</strong> 中對應「貨幣、支付工具與匯率」的小節</li>
       </ul>
-      <div class="widget">
-        <div class="table-toolbar">
-          <div class="widget-title" style="margin:0;">匯率升貶值比較總表（考前必背）</div>
-          <button class="mask-mode-btn" id="btn-mask-fxTable" type="button" onclick="toggleMaskMode('fxTable')">🎓 進入翻牌背誦模式</button>
-        </div>
-        <table class="cmp-table" id="fxTable">
-          <thead>
-            <tr><th>匯率變化（以 1:30 為基準）</th><th>換 1 美元需臺幣</th><th>對進口商（成本）</th><th>對出口商（外國購買意願）</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>新臺幣升值（美元貶值）</strong></td>
-              <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">變少（例：29 元）</div></td>
-              <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">成本減少 → 有利進口</div></td>
-              <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">購買意願降低 → 不利出口</div></td>
-            </tr>
-            <tr>
-              <td><strong>新臺幣貶值（美元升值）</strong></td>
-              <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">變多（例：31 元）</div></td>
-              <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">成本增加 → 不利進口</div></td>
-              <td class="mask-cell" onclick="toggleCell(this)"><span class="cell-mask-card">🔒 點擊翻牌</span><div class="cell-real-answer">購買意願提高 → 有利出口</div></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
     </section>
   </div>
 
@@ -687,7 +656,11 @@
       localStorage.setItem(THEME_KEY, next);
     });
 
-    function reveal(el) { el.classList.toggle("revealed"); }
+    function reveal(el) {
+      const sec = el.closest("section.card");
+      if (!sec || !sec.classList.contains("recite-on")) return;
+      el.classList.toggle("revealed");
+    }
 
     function setTableMasked(tableId, masked) {
       const table = document.getElementById(tableId);
@@ -713,28 +686,15 @@
       cell.classList.toggle("is-revealed");
     }
 
-    let allRecite = false;
-    document.getElementById("reciteAllBtn").addEventListener("click", () => {
-      allRecite = !allRecite;
-      const btn = document.getElementById("reciteAllBtn");
-      btn.classList.toggle("is-active", allRecite);
-      btn.textContent = allRecite ? "👁️ 退出全部背誦（顯示答案）" : "🧠 全部進度背誦模式";
-      document.querySelectorAll(".cmp-table").forEach(t => setTableMasked(t.id, allRecite));
-      document.querySelectorAll(".cloze").forEach(c => c.classList.toggle("revealed", !allRecite));
-    });
-
-    const FUNC_DATA = [
-      "<strong>① 交易媒介（最主要的功能）</strong>：以貨幣作為買賣行為的支付工具，不用像以物易物一樣找不到交換對象。<br><em>課本例子：問店家多少錢後，拿出現金買飲料結帳。</em>",
-      "<strong>② 價值衡量</strong>：以貨幣作為計價單位，讓不同商品與勞務有一致性的衡量標準。<br><em>課本例子：文具店架上的筆標價 50 元、60 元、10 元。</em>",
-      "<strong>③ 價值儲存</strong>：將個人財富以貨幣保存起來，避免物品隨著時間腐壞或折損，可留待未來使用。<br><em>課本例子：把種好的高麗菜賣掉換錢，就不怕菜放久壞掉。</em>",
-      "<strong>④ 債務清償</strong>：以貨幣作為計算及清償債務的工具。<br><em>課本例子：「抱歉弄丟您的筆電，我用現金賠償您……」</em>"
-    ];
-    function showFunc(idx, btn) {
-      document.querySelectorAll("#funcTabs .btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      document.getElementById("funcDetail").innerHTML = FUNC_DATA[idx];
+    function toggleSectionRecite(sectionId, btn) {
+      const sec = document.getElementById(sectionId);
+      if (!sec) return;
+      const isOn = sec.classList.toggle("recite-on");
+      sec.querySelectorAll(".cloze").forEach(c => c.classList.remove("revealed"));
+      sec.querySelectorAll(".cmp-table").forEach(t => setTableMasked(t.id, isOn));
+      btn.classList.toggle("is-active", isOn);
+      btn.textContent = isOn ? "👁️ 退出本節背誦（顯示答案）" : "🎓 進入翻牌背誦模式";
     }
-    document.getElementById("funcDetail").innerHTML = FUNC_DATA[0];
 
     const FX_DATA = {
       up: `
