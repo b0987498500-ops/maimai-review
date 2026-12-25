@@ -535,6 +535,93 @@
     }
 
     .note-del:hover { color: #ef4444; }
+
+    /* 今日進度直達卡 */
+    .today-card {
+      background: var(--surface);
+      border: 2px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .today-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .today-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .today-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+    }
+
+    .today-item-box {
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+
+    /* 調整進度表模式 */
+    .swap-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 11px 16px;
+      margin-bottom: 14px;
+      border-radius: 10px;
+      background: var(--warn-soft);
+      border: 1px solid var(--warn);
+      color: var(--warn);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    body.edit-mode .swap-banner { display: flex; }
+
+    .swap-btn {
+      display: none;
+      appearance: none;
+      border: 1px solid var(--accent);
+      background: var(--surface);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    body.edit-mode .swap-btn { display: inline-block; }
+
+    .swap-btn.is-selected {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    tr.swap-selected {
+      background: var(--accent-soft);
+    }
+
+    .btn.is-editing {
+      background: var(--warn-soft);
+      border-color: var(--warn);
+      color: var(--warn);
+    }
   </style>
 </head>
 <body>
@@ -547,23 +634,18 @@
         </div>
         <div class="header-actions">
           <a class="btn" href="./lesson-civ-b5l5.html" style="text-decoration:none;color:var(--civ-link, #7c3aed);">📖 試讀：公民第五冊第5課</a>
+          <button class="btn" id="editModeBtn" type="button">🔀 調整進度表</button>
           <button class="btn" id="themeToggle" type="button">切換深/淺色</button>
           <button class="btn" id="resetProgress" type="button">重置打勾紀錄</button>
         </div>
       </div>
 
-      <div class="stats-grid">
+      <div class="stats-grid" style="grid-template-columns: 1fr;">
         <div class="stat-card">
-          <div class="stat-label">距離 1/18 第三次段考</div>
-          <div class="stat-value" id="cdExam1">-- 天</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">距離 2/18 第三次複習考</div>
-          <div class="stat-value" id="cdExam2">-- 天</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">複習進度完成率</div>
-          <div class="stat-value" id="progressText">0 / 36 天 (0%)</div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
+            <span class="stat-label">複習進度完成率</span>
+            <span class="stat-value" id="progressText" style="margin:0;font-size:1.1rem;">0 / 36 天 (0%)</span>
+          </div>
           <div class="progress-bar-wrap">
             <div class="progress-bar-fill" id="progressFill"></div>
           </div>
@@ -576,6 +658,13 @@
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="weekly">📅 表二：週曆精簡版</button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="hanlin">🎯 翰林對照 & 錯題備忘</button>
     </nav>
+
+    <div class="swap-banner" id="swapBanner">
+      <span id="swapStatusText">🔀 調整進度模式已開啟：請在下方點選「任意兩天」即可對調當天要讀的科目與進度。</span>
+      <button class="btn" id="resetScheduleBtn" type="button">↩️ 恢復預設進度</button>
+    </div>
+
+    <section class="today-card" id="todayCard"></section>
 
     <!-- Tab 1: 詳細版 -->
     <section class="panel active" id="panel-detail" role="tabpanel">
@@ -615,6 +704,7 @@
                 <th class="check-cell">完成</th>
                 <th>日期</th>
                 <th>複習科目與單元（含翰林參考）</th>
+                <th style="width:1px;"></th>
               </tr>
             </thead>
             <tbody id="phase1Body"></tbody>
@@ -636,6 +726,7 @@
                 <th>日期</th>
                 <th>科目一</th>
                 <th>科目二</th>
+                <th style="width:1px;"></th>
               </tr>
             </thead>
             <tbody id="phase2Body"></tbody>
@@ -774,31 +865,76 @@
       { id: "02-17", date: "2/17 (三)", items: [{ subj: "公民", unit: "第 1～12 單元（錯題）", hanlin: "翰林 公民：第 1～5 回前段", topics: "法條與經濟曲線最後確認" }, { subj: "國文", unit: "第 1～19 單元（考前總瀏覽）", topics: "字音字形與常識筆記最後掃描" }] }
     ];
 
-    const ALL_DAYS = [...PHASE_1, ...PHASE_2];
     const STORAGE_KEY = "maimai_review_done_v1";
     const NOTE_KEY = "maimai_review_notes_v1";
     const THEME_KEY = "maimai_theme_v1";
+    const SCHED_KEY = "maimai_schedule_items_v1";
+
+    const DEFAULT_ITEMS = Object.fromEntries([...PHASE_1, ...PHASE_2].map(d => [d.id, JSON.parse(JSON.stringify(d.items))]));
+
+    function loadScheduleOverrides() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(SCHED_KEY) || "null");
+        if (saved && typeof saved === "object") {
+          [...PHASE_1, ...PHASE_2].forEach(d => {
+            if (Array.isArray(saved[d.id])) d.items = saved[d.id];
+          });
+        }
+      } catch (e) {}
+    }
+
+    function saveScheduleOverrides() {
+      const map = Object.fromEntries([...PHASE_1, ...PHASE_2].map(d => [d.id, d.items]));
+      localStorage.setItem(SCHED_KEY, JSON.stringify(map));
+    }
+
+    loadScheduleOverrides();
 
     let doneMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
     let notes = JSON.parse(localStorage.getItem(NOTE_KEY) || "[]");
     let currentFilter = "all";
     let hideDone = false;
+    let editMode = false;
+    let swapSourceId = null;
 
     function saveDone() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(doneMap));
     }
 
-    function updateCountdown() {
+    function renderTodayCard() {
+      const card = document.getElementById("todayCard");
       const now = new Date();
-      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      const targetYear = now.getMonth() >= 10 ? now.getFullYear() + 1 : now.getFullYear();
-      const exam1 = new Date(targetYear, 0, 18);
-      const exam2 = new Date(targetYear, 1, 18);
-      const diff1 = Math.ceil((exam1 - today) / 86400000);
-      const diff2 = Math.ceil((exam2 - today) / 86400000);
-      document.getElementById("cdExam1").textContent = diff1 > 0 ? `${diff1} 天` : (diff1 === 0 ? "就是今天！" : "已考完");
-      document.getElementById("cdExam2").textContent = diff2 > 0 ? `${diff2} 天` : (diff2 === 0 ? "就是今天！" : "已考完");
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const dd = String(now.getDate()).padStart(2, "0");
+      const todayId = `${mm}-${dd}`;
+      const todayDay = ALL_DAYS.find(d => d.id === todayId);
+
+      let targetDay = todayDay;
+      let isExactToday = !!todayDay;
+      if (!targetDay) {
+        targetDay = ALL_DAYS.find(d => !doneMap[d.id]) || ALL_DAYS[0];
+      }
+
+      const isDone = !!doneMap[targetDay.id];
+      const heading = isExactToday
+        ? `📅 今日要讀的章節（${targetDay.date}）`
+        : `📅 今天（${now.getMonth() + 1}/${now.getDate()}）無排程・下一天要讀：${targetDay.date}`;
+
+      card.innerHTML = `
+        <div class="today-head">
+          <div class="today-title">${heading}</div>
+          <label class="toggle-label" style="font-weight:700;color:var(--text);">
+            <input type="checkbox" class="day-check" data-id="${targetDay.id}" ${isDone ? "checked" : ""} />
+            ${isDone ? "✅ 已完成" : "標記完成"}
+          </label>
+        </div>
+        <div class="today-items">
+          ${targetDay.items.map(item => `<div class="today-item-box">${renderItemCell(item)}</div>`).join("")}
+        </div>
+      `;
     }
+
+    const ALL_DAYS = [...PHASE_1, ...PHASE_2];
 
     function updateProgress() {
       const total = ALL_DAYS.length;
@@ -835,10 +971,12 @@
       PHASE_1.filter(matchesFilter).forEach(day => {
         const tr = document.createElement("tr");
         if (doneMap[day.id]) tr.classList.add("done-row");
+        if (swapSourceId === day.id) tr.classList.add("swap-selected");
         tr.innerHTML = `
           <td class="check-cell"><input type="checkbox" class="day-check" data-id="${day.id}" ${doneMap[day.id] ? "checked" : ""} aria-label="標記 ${day.date} 完成"></td>
           <td class="date-cell">${day.date}</td>
-          <td>${renderItemCell(day.items[0])}</td>
+          <td>${day.items.map(renderItemCell).join('<hr style="border:none;border-top:1px dashed var(--border);margin:8px 0;">')}</td>
+          <td><button type="button" class="swap-btn ${swapSourceId === day.id ? "is-selected" : ""}" onclick="handleSwapClick('${day.id}')">${swapSourceId === day.id ? "✓ 已選取（點此取消）" : "⇄ 對調此天"}</button></td>
         `;
         p1.appendChild(tr);
       });
@@ -846,17 +984,45 @@
       PHASE_2.filter(matchesFilter).forEach(day => {
         const tr = document.createElement("tr");
         if (doneMap[day.id]) tr.classList.add("done-row");
+        if (swapSourceId === day.id) tr.classList.add("swap-selected");
         tr.innerHTML = `
           <td class="check-cell"><input type="checkbox" class="day-check" data-id="${day.id}" ${doneMap[day.id] ? "checked" : ""} aria-label="標記 ${day.date} 完成"></td>
           <td class="date-cell">${day.date}</td>
           <td>${renderItemCell(day.items[0])}</td>
           <td>${day.items[1] ? renderItemCell(day.items[1]) : "-"}</td>
+          <td><button type="button" class="swap-btn ${swapSourceId === day.id ? "is-selected" : ""}" onclick="handleSwapClick('${day.id}')">${swapSourceId === day.id ? "✓ 已選取（點此取消）" : "⇄ 對調此天"}</button></td>
         `;
         p2.appendChild(tr);
       });
 
       renderWeekly();
+      renderTodayCard();
       updateProgress();
+    }
+
+    function handleSwapClick(dayId) {
+      if (!editMode) return;
+      const statusEl = document.getElementById("swapStatusText");
+      if (!swapSourceId) {
+        swapSourceId = dayId;
+        const d = ALL_DAYS.find(x => x.id === dayId);
+        statusEl.textContent = `已選取「${d.date}（${d.items.map(i => i.subj).join("、")}）」，請再點選另一天即可完成對調！`;
+      } else if (swapSourceId === dayId) {
+        swapSourceId = null;
+        statusEl.textContent = "🔀 調整進度模式已開啟：請在下方點選「任意兩天」即可對調當天要讀的科目與進度。";
+      } else {
+        const d1 = ALL_DAYS.find(x => x.id === swapSourceId);
+        const d2 = ALL_DAYS.find(x => x.id === dayId);
+        if (d1 && d2) {
+          const temp = d1.items;
+          d1.items = d2.items;
+          d2.items = temp;
+          saveScheduleOverrides();
+          statusEl.textContent = `✅ 已將「${d1.date}」與「${d2.date}」的進度對調完成！`;
+        }
+        swapSourceId = null;
+      }
+      renderTables();
     }
 
     const WEEKS = [
@@ -935,9 +1101,35 @@
       const cell = e.target.closest(".cal-cell[data-id]");
       if (!cell) return;
       const id = cell.dataset.id;
+      if (editMode) {
+        handleSwapClick(id);
+        return;
+      }
       doneMap[id] = !doneMap[id];
       saveDone();
       renderTables();
+    });
+
+    document.getElementById("editModeBtn").addEventListener("click", () => {
+      editMode = !editMode;
+      swapSourceId = null;
+      document.body.classList.toggle("edit-mode", editMode);
+      const btn = document.getElementById("editModeBtn");
+      btn.classList.toggle("is-editing", editMode);
+      btn.textContent = editMode ? "✅ 完成調整（鎖定進度）" : "🔀 調整進度表";
+      document.getElementById("swapStatusText").textContent = "🔀 調整進度模式已開啟：請在下方點選「任意兩天」即可對調當天要讀的科目與進度。";
+      renderTables();
+    });
+
+    document.getElementById("resetScheduleBtn").addEventListener("click", () => {
+      if (confirm("確定要將進度表恢復為原本的預設排程嗎？")) {
+        localStorage.removeItem(SCHED_KEY);
+        ALL_DAYS.forEach(d => {
+          d.items = JSON.parse(JSON.stringify(DEFAULT_ITEMS[d.id]));
+        });
+        swapSourceId = null;
+        renderTables();
+      }
     });
 
     document.querySelectorAll(".tab-btn").forEach(btn => {
@@ -1005,7 +1197,6 @@
     const savedTheme = localStorage.getItem(THEME_KEY);
     if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
 
-    updateCountdown();
     renderTables();
     renderNotes();
   </script>
