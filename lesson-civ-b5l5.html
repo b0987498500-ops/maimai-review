@@ -467,6 +467,29 @@
     }
     .hanlin-box h2 { margin: 0 0 8px; font-size: 1.08rem; color: var(--warn); }
     .hanlin-box ul { margin: 8px 0 0; padding-left: 20px; }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #1e2433;
+      color: #ffffff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 9999;
+    }
+
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
   </style>
 </head>
 <body>
@@ -860,22 +883,148 @@
     }
     document.getElementById("fxDetail").innerHTML = FX_DATA.base;
 
-    const WRONG_BOOK_URL = "https://b0987498500-ops.github.io/Miley-wrong-book/";
-    const NOTES_URL = "https://b0987498500-ops.github.io/Miley-notes/";
     const PENDING_MISTAKES_KEY = "miley_notes_pending_mistakes_v1";
+    const CUSTOM_NOTES_KEY = "maimai_custom_notes";
 
-    function openPortalToNotes(title, lines) {
-      const content = lines.join("\n");
-      const url = `${NOTES_URL}?action=add_note&stage=progress&subject=social&unit=${encodeURIComponent("公民 第五冊第5課")}&concept=${encodeURIComponent(title)}&title=${encodeURIComponent(title)}&content=${encodeURIComponent(content)}`;
-      window.open(url, "_blank", "noopener,noreferrer");
+    function showToast(msg) {
+      let el = document.getElementById("toastMsg");
+      if (!el) {
+        el = document.createElement("div");
+        el.id = "toastMsg";
+        el.className = "toast-msg";
+        document.body.appendChild(el);
+      }
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    const NOTE_QUIZZES = {
+      "5-1 貨幣的演進過程": [{
+        question: "早期人類透過「以物易物」交換物品，但常遇到不容易找到交換對象的問題，因而演進出現代法定貨幣。我國的新臺幣是由下列哪一個機關負責發行？",
+        options: [
+          { prefix: "A", text: "財政部", correct: false, explanation: "財政部負責國家稅收與財政預算，不負責發行貨幣。" },
+          { prefix: "B", text: "中央銀行", correct: true, explanation: "我國由中央銀行（「銀行的銀行」）負責發行新臺幣與維持物價穩定。" },
+          { prefix: "C", text: "臺灣銀行", correct: false, explanation: "臺灣銀行目前為商業銀行（早期曾受託發行，現法定發行機關為中央銀行）。" },
+          { prefix: "D", text: "經濟部", correct: false, explanation: "經濟部負責產業與貿易政策，不負責貨幣發行。" }
+        ]
+      }],
+      "5-1 貨幣的價值（升值與貶值）": [{
+        question: "若去年 50 元可以買到 1 個便當，今年同樣 50 元卻只能買到半個便當，這代表貨幣發生了什麼變化？",
+        options: [
+          { prefix: "A", text: "貨幣升值，購買力上升", correct: false, explanation: "能買到的商品數量變少時，購買力是下降的，並非升值。" },
+          { prefix: "B", text: "貨幣貶值，購買力下降", correct: true, explanation: "相同金額能買到的商品數量減少，代表貨幣貶值、物價上漲。" },
+          { prefix: "C", text: "貨幣升值，代表發行量過多", correct: false, explanation: "貨幣發行過多會造成物價上漲與貨幣貶值，而非升值。" },
+          { prefix: "D", text: "貨幣價值不變，只是便當變小", correct: false, explanation: "這正是課本用來說明「貨幣貶值」的經典例子。" }
+        ]
+      }],
+      "5-1 貨幣四大功能對照表": [{
+        question: "菜農將種好的高麗菜賣掉換成現金存起來，避免菜放久腐壞，這主要是發揮貨幣的哪一項功能？",
+        options: [
+          { prefix: "A", text: "交易媒介", correct: false, explanation: "交易媒介是指買賣當下的支付，題目強調「保存財富留待未來使用」。" },
+          { prefix: "B", text: "價值衡量", correct: false, explanation: "價值衡量是指商品標價、計算價值。" },
+          { prefix: "C", text: "價值儲存", correct: true, explanation: "把易腐壞的物品換成貨幣保存財富，就是價值儲存。" },
+          { prefix: "D", text: "債務清償", correct: false, explanation: "債務清償是指用貨幣償還欠款或賠償。" }
+        ]
+      }],
+      "5-2 儲值卡 vs 信用卡": [{
+        question: "小麥出門搭捷運使用悠遊卡感應扣款，媽媽買衣服則刷信用卡月底再一起繳帳單。這兩種卡片的付款方式分別為何？",
+        options: [
+          { prefix: "A", text: "兩者皆為先消費、後付款", correct: false, explanation: "悠遊卡屬於儲值卡，必須先存錢才能消費。" },
+          { prefix: "B", text: "儲值卡先儲值後消費；信用卡先消費後付款", correct: true, explanation: "儲值卡餘額不足無法交易；信用卡由銀行先代墊，帳單到期再還款。" },
+          { prefix: "C", text: "儲值卡先消費後付款；信用卡先儲值後消費", correct: false, explanation: "兩者的付款時機剛好寫反了。" },
+          { prefix: "D", text: "兩者皆為先儲值、後消費", correct: false, explanation: "信用卡不需要先存錢在帳戶裡，而是先刷卡消費。" }
+        ]
+      }],
+      "5-2 塑膠貨幣與電子支付的本質": [{
+        question: "關於信用卡、儲值卡與手機行動支付的敘述，下列何者正確？",
+        options: [
+          { prefix: "A", text: "它們都屬於法定貨幣，具有完整貨幣功能", correct: false, explanation: "只有中央銀行發行的新臺幣才是法定貨幣。" },
+          { prefix: "B", text: "它們不具完整貨幣功能，只是支付方式的轉變", correct: true, explanation: "塑膠貨幣與電子支付最終仍須以貨幣完成付款，本身不是貨幣。" },
+          { prefix: "C", text: "使用手機行動支付就不需要銀行帳戶或貨幣", correct: false, explanation: "行動支付只是綁定信用卡或帳戶，背後仍需以貨幣結算。" },
+          { prefix: "D", text: "信用卡若忘記全額繳清也不會產生利息", correct: false, explanation: "信用卡未全額繳清須支付高額循環利息。" }
+        ]
+      }],
+      "5-2 三種支付方式比較表": [{
+        question: "下列哪一種工具「具有法償效力」，是真正由中央銀行發行的法定貨幣？",
+        options: [
+          { prefix: "A", text: "悠遊卡（儲值卡）", correct: false, explanation: "儲值卡只是支付工具，不具完整貨幣功能。" },
+          { prefix: "B", text: "信用卡", correct: false, explanation: "信用卡是先消費後付款的信用工具，不是貨幣。" },
+          { prefix: "C", text: "新臺幣現金", correct: true, explanation: "新臺幣現金由中央銀行發行，是具有法償效力的法定貨幣。" },
+          { prefix: "D", text: "手機掃碼支付", correct: false, explanation: "行動支付是電子化支付方式，仍須以貨幣完成付款。" }
+        ]
+      }],
+      "5-3 外幣買賣對象": [{
+        question: "在進行國際貿易或跨國活動時，下列哪一種人通常是到銀行「購買外幣」的需求者？",
+        options: [
+          { prefix: "A", text: "把臺灣水果賣到日本的出口商", correct: false, explanation: "出口商收到外幣後，通常是把外幣賣給銀行換回新臺幣。" },
+          { prefix: "B", text: "來臺灣觀光旅遊的外國旅客", correct: false, explanation: "外國旅客來臺是拿外幣換新臺幣（出售外幣）。" },
+          { prefix: "C", text: "想向美國進貨的臺灣進口商", correct: true, explanation: "進口商與出國旅遊、求學者需要用新臺幣向銀行購買外幣來付款。" },
+          { prefix: "D", text: "來臺灣求學的外籍交換生", correct: false, explanation: "外籍生在臺灣消費需要把外幣換成新臺幣。" }
+        ]
+      }],
+      "5-3 銀行匯率告示牌看法": [{
+        question: "小麥暑假要出國旅遊，想拿新臺幣去銀行換成美元現鈔，他應該看銀行匯率告示牌上的哪一個欄位？",
+        options: [
+          { prefix: "A", text: "本行買入", correct: false, explanation: "「本行買入」是指銀行向客戶買外幣的價格（你拿外幣換回臺幣時才看這欄）。" },
+          { prefix: "B", text: "本行賣出", correct: true, explanation: "主詞是銀行！你去買美元，就是銀行「賣出」外幣給你，所以看本行賣出。" },
+          { prefix: "C", text: "兩個欄位價格都一樣", correct: false, explanation: "銀行賣出價通常高於買入價。" },
+          { prefix: "D", text: "由顧客自行決定價格", correct: false, explanation: "外幣買賣須依銀行牌告匯率辦理。" }
+        ]
+      }],
+      "5-3 匯率升貶值比較總表": [{
+        question: "當匯率從「1 美元 = 30 元新臺幣」變成「1 美元 = 29 元新臺幣」時，對臺灣進出口的影響為何？",
+        options: [
+          { prefix: "A", text: "新臺幣升值，有利進口、不利出口", correct: true, explanation: "換 1 美元只需 29 元代表新臺幣升值，買國外商品更便宜（有利進口），外國人買臺灣貨變貴（不利出口）。" },
+          { prefix: "B", text: "新臺幣貶值，有利出口、不利進口", correct: false, explanation: "換 1 美元所需臺幣變少，代表新臺幣是升值而非貶值。" },
+          { prefix: "C", text: "新臺幣升值，有利出口、不利進口", correct: false, explanation: "新臺幣升值會讓外國人購買意願降低，不利出口。" },
+          { prefix: "D", text: "新臺幣貶值，有利進口、不利出口", correct: false, explanation: "不僅升貶值判斷相反，對進出口的影響也寫反了。" }
+        ]
+      }]
+    };
+
+    function saveToCustomNotes(title, lines) {
+      const newNote = {
+        id: "portal-" + Date.now(),
+        stage: "progress",
+        volume: "第 5～6 冊",
+        stageName: "進度手帳",
+        subject: "social",
+        subjectName: "社會",
+        subjectIcon: "fa-scale-balanced",
+        gradeVersion: "三模複習 · 公民重點",
+        unit: "公民 第五冊第 5 課",
+        title: `【公民】${title}`,
+        concept: `公民：${title}`,
+        coreConcepts: lines.length ? lines : [title],
+        isPortalNote: true,
+        createdTime: new Date().toLocaleString("zh-TW", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }),
+        quiz: NOTE_QUIZZES[title] || []
+      };
+
+      try {
+        const raw = localStorage.getItem(CUSTOM_NOTES_KEY);
+        const list = raw ? JSON.parse(raw) : [];
+        const safe = Array.isArray(list) ? list : [];
+        const isDupe = safe.some(n => n && n.title === newNote.title && JSON.stringify(n.coreConcepts) === JSON.stringify(newNote.coreConcepts));
+        if (!isDupe) {
+          safe.push(newNote);
+          localStorage.setItem(CUSTOM_NOTES_KEY, JSON.stringify(safe));
+        }
+        showToast("✅ 已傳送到麥麥筆記（公民・進度手帳）！");
+      } catch (e) {
+        showToast("⚠️ 傳送失敗，請確認瀏覽器儲存權限");
+      }
     }
 
     function sendBoxToNotes(btn, title) {
       const box = btn.closest(".key-box");
       if (!box) return;
       const lines = Array.from(box.querySelectorAll("ul.key-list li")).map(li => li.innerText.replace(/\s+/g, " ").trim());
-      openPortalToNotes(title, lines);
-      btn.textContent = "✓ 已傳送";
+      saveToCustomNotes(title, lines);
+      btn.textContent = "✅ 已傳送";
+      btn.disabled = true;
     }
 
     function sendTableToNotes(tableId, title) {
@@ -889,7 +1038,7 @@
         });
         return cells.map((c, i) => `${headers[i] || ""}: ${c}`).join("｜");
       });
-      openPortalToNotes(title, lines);
+      saveToCustomNotes(title, lines);
     }
 
     function checkQuiz(btn, choice) {
@@ -934,14 +1083,13 @@
           safe.push(payload);
           localStorage.setItem(PENDING_MISTAKES_KEY, JSON.stringify(safe));
         }
-      } catch (e) {}
+        showToast("✅ 已傳送到麥麥錯題網站！");
+      } catch (e) {
+        showToast("⚠️ 傳送失敗，請確認瀏覽器儲存權限");
+      }
 
-      const importUrl = `${WRONG_BOOK_URL}?importNoteQuiz=${encodeURIComponent(JSON.stringify(payload))}`;
       const actions = item.querySelector(".quiz-actions");
-      actions.innerHTML = `
-        <span class="send-wrong-btn is-sent">✅ 已加入麥麥錯題網站</span>
-        <a class="go-link-btn" href="${importUrl}" target="_blank" rel="noopener noreferrer">🔗 前往麥麥錯題網站複習</a>
-      `;
+      actions.innerHTML = `<span class="send-wrong-btn is-sent">✅ 已傳送到麥麥錯題網站</span>`;
     }
   </script>
 </body>
