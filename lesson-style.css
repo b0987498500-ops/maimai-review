@@ -419,3 +419,44 @@ table.cmp-table th { color: var(--text-muted); font-size: 0.8rem; }
   z-index: 9999;
 }
 .toast-msg.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* 課本式圖解區塊 */
+.diagram-box {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.diagram-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.diagram-svg-wrap {
+  background: #ffffff;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  padding: 10px;
+  text-align: center;
+  overflow-x: auto;
+}
+
+.diagram-svg-wrap svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.diagram-caption {
+  margin-top: 8px;
+  font-size: 0.83rem;
+  color: var(--text-muted);
+}

@@ -25,8 +25,35 @@ window.LESSONS["12-28"] = {
           lines: [
             "(-2)⁴ = 16，但 -2⁴ = <span class='cloze' onclick='reveal(this)'>-16</span>（負號不在括號內不參與偶數次方）。",
             "任何非 0 的數 a⁰ = <span class='cloze' onclick='reveal(this)'>1</span>（0⁰ 無意義）；負指數 a⁻ⁿ = <span class='cloze' onclick='reveal(this)'>1 / aⁿ</span>。",
-            "科學記號 a × 10ⁿ 規定：<span class='cloze' onclick='reveal(this)'>1 ≤ a &lt; 10</span>；例如 0.0035 = 3.5 × 10⁻³（小數點右移 3 位，指數 -3）。"
+            "科學記號 a × 10ⁿ 規定：<span class='cloze' onclick='reveal(this)'>1 ≤ a &lt; 10</span>；例如 0.0035 = 3.5 × 10⁻³（小數點右移 3 位，指數 -3）。",
+            "分數四則細節：帶分數加減可「整數與分數分開算」，但乘除一定要先化成 <span class='cloze' onclick='reveal(this)'>假分數</span>；去括號遇負號裡面全變號！"
           ]
+        }
+      ],
+      diagrams: [
+        {
+          title: "數線兩點距離、中點與直角坐標四象限符號圖",
+          caption: "記憶口訣：點 (x, y) 到 x 軸看 |y|，到 y 軸看 |x|；象限正負號逆時針一(+ +)、二(- +)、三(- -)、四(+ -)。",
+          svg: `<svg viewBox="0 0 640 175" width="620" height="175" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="10" width="320" height="155" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="24" y="34" font-size="13" font-weight="bold" fill="#1e293b">數線距離與中點</text>
+            <line x1="28" y1="95" x2="308" y2="95" stroke="#475569" stroke-width="2"/>
+            <polygon points="308,95 300,90 300,100" fill="#475569"/>
+            <circle cx="80" cy="95" r="5" fill="#ef4444"/><text x="72" y="118" font-size="12" fill="#ef4444" font-weight="bold">A(-3)</text>
+            <circle cx="170" cy="95" r="4" fill="#3b82f6"/><text x="148" y="118" font-size="12" fill="#3b82f6" font-weight="bold">中點(0.5)</text>
+            <circle cx="260" cy="95" r="5" fill="#16a34a"/><text x="248" y="118" font-size="12" fill="#16a34a" font-weight="bold">B(4)</text>
+            <path d="M80,75 Q170,45 260,75" fill="none" stroke="#3b66f5" stroke-width="2" stroke-dasharray="4 3"/>
+            <text x="122" y="56" font-size="12" font-weight="bold" fill="#3b66f5">距離 = |4 - (-3)| = 7</text>
+
+            <rect x="342" y="10" width="290" height="155" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="358" y="32" font-size="13" font-weight="bold" fill="#1e293b">直角坐標四象限</text>
+            <line x1="365" y1="95" x2="610" y2="95" stroke="#475569" stroke-width="1.8"/>
+            <line x1="487" y1="25" x2="487" y2="158" stroke="#475569" stroke-width="1.8"/>
+            <text x="530" y="65" font-size="12" font-weight="bold" fill="#16a34a">一 (+, +)</text>
+            <text x="395" y="65" font-size="12" font-weight="bold" fill="#3b82f6">二 (-, +)</text>
+            <text x="395" y="135" font-size="12" font-weight="bold" fill="#d97706">三 (-, -)</text>
+            <text x="530" y="135" font-size="12" font-weight="bold" fill="#ef4444">四 (+, -)</text>
+          </svg>`
         }
       ],
       tables: [
@@ -244,7 +271,8 @@ window.LESSONS["12-30"] = {
           lines: [
             "成像為 <span class='cloze' onclick='reveal(this)'>上下顛倒、左右相反</span>（若物像在右上方，玻片要往 <span class='cloze' onclick='reveal(this)'>右上方</span> 移回中央）。",
             "高倍鏡換低倍鏡：視野變 <span class='cloze' onclick='reveal(this)'>亮</span>、細胞數目變 <span class='cloze' onclick='reveal(this)'>多</span>；高倍下只能轉 <span class='cloze' onclick='reveal(this)'>細調節輪</span>。",
-            "植物特有：<span class='cloze' onclick='reveal(this)'>細胞壁</span>（保護支持）、大型液胞、葉綠體（僅綠色細胞有，表皮細胞無）。"
+            "植物特有：<span class='cloze' onclick='reveal(this)'>細胞壁</span>（保護支持）、大型液胞、葉綠體（僅綠色細胞有，表皮細胞無）。",
+            "實驗探究細節：本氏液隔水加熱測糖（顏色依濃度低→高：<span class='cloze' onclick='reveal(this)'>藍→綠→黃→橙→紅</span>）；氣孔由兩個半月形 <span class='cloze' onclick='reveal(this)'>保衛細胞</span> 圍成（內有葉綠體！）。"
           ]
         },
         {
@@ -288,6 +316,37 @@ window.LESSONS["12-30"] = {
             "血糖恆定：胰島素使血糖 <span class='cloze' onclick='reveal(this)'>下降</span>；升糖素與腎上腺素使血糖 <span class='cloze' onclick='reveal(this)'>上升</span>。",
             "含氮廢物：氨（魚類，毒性最高）→ 尿素（<span class='cloze' onclick='reveal(this)'>肝臟</span> 合成、腎臟排出）→ 尿酸（昆蟲鳥類爬蟲，最省水）。"
           ]
+        }
+      ],
+      diagrams: [
+        {
+          title: "動植物細胞構造對比 ＆ 心臟體肺循環方向圖",
+          caption: "注意觀察方向！題目考「心臟圖」是面對病人，所以圖的左邊其實是「右心房、右心室（缺氧血）」，圖的右邊才是「左心房、左心室（充氧血）」！",
+          svg: `<svg viewBox="0 0 640 205" width="620" height="205" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="8" width="305" height="188" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="20" y="30" font-size="13" font-weight="bold" fill="#1e293b">動物 vs. 植物細胞構造</text>
+            <ellipse cx="90" cy="115" rx="60" ry="50" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>
+            <circle cx="90" cy="115" r="16" fill="#fca5a5" stroke="#dc2626"/>
+            <text x="68" y="182" font-size="11" font-weight="bold" fill="#dc2626">動物(無壁/無葉綠體)</text>
+            <rect x="178" y="62" width="116" height="102" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="4"/>
+            <rect x="188" y="72" width="96" height="82" rx="10" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.5"/>
+            <ellipse cx="222" cy="116" rx="22" ry="30" fill="#bae6fd" stroke="#0284c7"/>
+            <text x="204" y="120" font-size="10" fill="#0369a1" font-weight="bold">大液胞</text>
+            <circle cx="264" cy="96" r="12" fill="#86efac" stroke="#15803d"/>
+            <ellipse cx="264" cy="134" rx="11" ry="7" fill="#16a34a"/>
+            <text x="185" y="182" font-size="11" font-weight="bold" fill="#15803d">植物(細胞壁+大液胞+葉綠體)</text>
+
+            <rect x="325" y="8" width="307" height="188" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="338" y="30" font-size="13" font-weight="bold" fill="#1e293b">心臟四腔室（面對圖：左缺氧、右充氧）</text>
+            <rect x="365" y="52" width="105" height="58" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+            <text x="386" y="85" font-size="12" font-weight="bold" fill="#1e40af">右心房(缺氧)</text>
+            <rect x="365" y="116" width="105" height="62" rx="6" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/>
+            <text x="386" y="150" font-size="12" font-weight="bold" fill="#1e40af">右心室→肺動脈</text>
+            <rect x="480" y="52" width="105" height="58" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+            <text x="501" y="85" font-size="12" font-weight="bold" fill="#991b1b">左心房(充氧)</text>
+            <rect x="480" y="116" width="105" height="62" rx="6" fill="#fecaca" stroke="#dc2626" stroke-width="2"/>
+            <text x="498" y="150" font-size="12" font-weight="bold" fill="#991b1b">左心室→主動脈</text>
+          </svg>`
         }
       ]
     }
@@ -350,8 +409,24 @@ window.LESSONS["12-31"] = {
           title: "清領前期 vs. 清領後期",
           lines: [
             "前期：施琅建議留臺，採消極治臺（<span class='cloze' onclick='reveal(this)'>渡臺禁令</span>、畫界封山）；開港通商後（淡水、基隆、安平、打狗）茶、糖、樟腦成為三大出口品。",
-            "後期轉折：1874 年 <span class='cloze' onclick='reveal(this)'>牡丹社事件</span> 後派沈葆楨來臺「開山撫番」、廢渡臺禁令；劉銘傳推行自強新政（鐵路、郵政、電報、設臺灣省）。"
+            "後期轉折：1874 年 <span class='cloze' onclick='reveal(this)'>牡丹社事件</span> 後派沈葆楨來臺「開山撫番」、廢渡臺禁令；劉銘傳推行自強新政（鐵路、郵政、電報、設臺灣省）。",
+            "細節補充：清法戰爭（1884）後於 <span class='cloze' onclick='reveal(this)'>1885 年</span> 臺灣正式建省，首任巡撫為 <span class='cloze' onclick='reveal(this)'>劉銘傳</span>。"
           ]
+        }
+      ],
+      diagrams: [
+        {
+          title: "臺灣歷史治臺階段時間軸（荷西 → 鄭氏 → 清領 → 日治）",
+          caption: "必考年份分界：1684 納清版圖、1860 開港通商、1874 牡丹社事件、1895 馬關條約割臺、1919 內地延長、1937 皇民化。",
+          svg: `<svg viewBox="0 0 640 120" width="620" height="120" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="8" width="628" height="104" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+            <line x1="30" y1="62" x2="610" y2="62" stroke="#64748b" stroke-width="3"/>
+            <circle cx="65" cy="62" r="6" fill="#d97706"/><text x="38" y="45" font-size="11" font-weight="bold" fill="#92400e">1624 荷西</text><text x="36" y="86" font-size="10" fill="#475569">熱蘭遮/聖薩爾瓦多</text>
+            <circle cx="170" cy="62" r="6" fill="#16a34a"/><text x="143" y="45" font-size="11" font-weight="bold" fill="#166534">1661 鄭氏</text><text x="138" y="86" font-size="10" fill="#475569">寓兵於農/孔廟</text>
+            <circle cx="285" cy="62" r="6" fill="#2563eb"/><text x="252" y="45" font-size="11" font-weight="bold" fill="#1e40af">1684 清領前</text><text x="245" y="86" font-size="10" fill="#475569">渡臺禁令/開港</text>
+            <circle cx="405" cy="62" r="6" fill="#7c3aed"/><text x="372" y="45" font-size="11" font-weight="bold" fill="#5b21b6">1874 清領後</text><text x="365" y="86" font-size="10" fill="#475569">沈葆楨/劉銘傳建省</text>
+            <circle cx="535" cy="62" r="6" fill="#dc2626"/><text x="502" y="45" font-size="11" font-weight="bold" fill="#991b1b">1895～1945</text><text x="492" y="86" font-size="10" fill="#475569">無方針→內地→皇民</text>
+          </svg>`
         }
       ]
     },

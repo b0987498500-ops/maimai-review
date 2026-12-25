@@ -44,6 +44,23 @@ window.LESSONS["01-11"] = {
           ]
         }
       ],
+      diagrams: [
+        {
+          title: "特殊四邊形演化關係圖（包含關係一次看懂）",
+          caption: "必考是非題：「正方形一定是菱形、也一定是長方形、也一定是平行四邊形」，但反過來不一定成立！",
+          svg: `<svg viewBox="0 0 640 120" width="620" height="120" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="8" width="628" height="104" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+            <rect x="20" y="36" width="120" height="48" rx="8" fill="#e0e7ff" stroke="#4f46e5"/><text x="38" y="65" font-size="12" font-weight="bold" fill="#3730a3">平行四邊形</text>
+            <text x="150" y="55" font-size="11" fill="#475569">↗ 有直角</text>
+            <text x="150" y="78" font-size="11" fill="#475569">↘ 四邊等長</text>
+            <rect x="235" y="18" width="125" height="36" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="252" y="41" font-size="12" font-weight="bold" fill="#1e40af">長方形(等角)</text>
+            <rect x="235" y="66" width="125" height="36" rx="8" fill="#dcfce7" stroke="#16a34a"/><text x="260" y="89" font-size="12" font-weight="bold" fill="#166534">菱形(等邊)</text>
+            <text x="372" y="55" font-size="11" fill="#475569">↘</text>
+            <text x="372" y="78" font-size="11" fill="#475569">↗</text>
+            <rect x="405" y="36" width="210" height="48" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="422" y="57" font-size="12" font-weight="bold" fill="#92400e">正方形</text><text x="422" y="74" font-size="11" fill="#92400e">(對角線等長＋垂直＋平分)</text>
+          </svg>`
+        }
+      ],
       tables: [
         {
           title: "特殊四邊形「對角線」性質速查表（最常考！）",
@@ -236,8 +253,39 @@ window.LESSONS["01-13"] = {
           lines: [
             "入射角 ＝ 入射光與 <span class='cloze' onclick='reveal(this)'>法線</span> 的夾角（不是與鏡面的夾角！）。",
             "光速快慢：真空 &gt; 空氣 &gt; 水 &gt; 玻璃；光由快進慢（空氣→水）會偏向 <span class='cloze' onclick='reveal(this)'>法線</span>（折射角 &lt; 入射角）。",
-            "近視眼戴 <span class='cloze' onclick='reveal(this)'>凹透鏡</span>（發散光線）；遠視／老花眼戴 <span class='cloze' onclick='reveal(this)'>凸透鏡</span>（會聚光線）。"
+            "近視眼戴 <span class='cloze' onclick='reveal(this)'>凹透鏡</span>（發散光線）；遠視／老花眼戴 <span class='cloze' onclick='reveal(this)'>凸透鏡</span>（會聚光線）。",
+            "光的三原色：紅、綠、藍（RGB，全相加為白光）；物體呈現什麼顏色就是「反射」該色光（白色全反射、黑色全吸收）。"
           ]
+        }
+      ],
+      diagrams: [
+        {
+          title: "光線折射法線夾角 ＆ 凸透鏡五區成像位置圖",
+          caption: "最常考：2F 是倒立「等大」實像分界點；物體越靠近焦點 F，實像變得越「大」且離透鏡越「遠」；進到 F 內變正立放大「虛像」。",
+          svg: `<svg viewBox="0 0 640 175" width="620" height="175" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="8" width="230" height="158" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="20" y="28" font-size="12" font-weight="bold" fill="#1e293b">光由空氣進入水中</text>
+            <line x1="20" y1="90" x2="225" y2="90" stroke="#0284c7" stroke-width="2"/>
+            <rect x="20" y="90" width="205" height="66" fill="#e0f2fe" opacity="0.7"/>
+            <line x1="122" y1="36" x2="122" y2="154" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="58" y1="42" x2="122" y2="90" stroke="#ef4444" stroke-width="2.2"/>
+            <line x1="122" y1="90" x2="154" y2="148" stroke="#ef4444" stroke-width="2.2"/>
+            <text x="128" y="50" font-size="10" fill="#475569">法線</text>
+            <text x="32" y="82" font-size="10" font-weight="bold" fill="#dc2626">入射角大(快)</text>
+            <text x="148" y="138" font-size="10" font-weight="bold" fill="#0369a1">折射角小(慢)</text>
+
+            <rect x="248" y="8" width="384" height="158" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="260" y="28" font-size="12" font-weight="bold" fill="#1e293b">凸透鏡成像分區（左側物距）</text>
+            <line x1="265" y1="100" x2="615" y2="100" stroke="#64748b" stroke-width="1.8"/>
+            <ellipse cx="520" cy="100" rx="10" ry="48" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+            <circle cx="450" cy="100" r="4" fill="#dc2626"/><text x="444" y="118" font-size="11" font-weight="bold" fill="#dc2626">F</text>
+            <circle cx="380" cy="100" r="4" fill="#d97706"/><text x="371" y="118" font-size="11" font-weight="bold" fill="#d97706">2F</text>
+            <text x="285" y="75" font-size="11" font-weight="bold" fill="#16a34a">縮小實像</text>
+            <text x="392" y="75" font-size="11" font-weight="bold" fill="#2563eb">放大實像</text>
+            <text x="458" y="75" font-size="11" font-weight="bold" fill="#7c3aed">放大虛像</text>
+            <text x="368" y="140" font-size="10" fill="#d97706">↑2F等大</text>
+            <text x="438" y="140" font-size="10" fill="#dc2626">↑F不成像</text>
+          </svg>`
         }
       ],
       tables: [
@@ -315,6 +363,21 @@ window.LESSONS["01-14"] = {
             "核心家庭（父母＋未婚子女）、折衷／三代家庭（祖父母＋父母＋未婚子女）、大家庭（含已婚兄弟姊妹）。",
             "親屬三類：配偶（無血親也無姻親！）、血親（自然血親與擬制血親如養子女）、<span class='cloze' onclick='reveal(this)'>姻親</span>（血親之配偶、配偶之血親、配偶之血親之配偶；注意：親家與親家無親屬關係！）。"
           ]
+        }
+      ],
+      diagrams: [
+        {
+          title: "民法「血親・姻親・無親屬關係」快速判讀圖",
+          caption: "必考口訣：血配、配血、配血配都是姻親；只有「血親的配偶的血親（親家與親家）」完全沒有親屬關係！",
+          svg: `<svg viewBox="0 0 640 120" width="620" height="120" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="8" width="628" height="104" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+            <rect x="20" y="34" width="110" height="48" rx="8" fill="#dcfce7" stroke="#16a34a"/><text x="42" y="63" font-size="12" font-weight="bold" fill="#166534">我（自己）</text>
+            <line x1="130" y1="58" x2="170" y2="58" stroke="#dc2626" stroke-width="2"/><text x="140" y="48" font-size="10" fill="#dc2626">結婚</text>
+            <rect x="170" y="34" width="110" height="48" rx="8" fill="#fee2e2" stroke="#dc2626"/><text x="195" y="63" font-size="12" font-weight="bold" fill="#991b1b">我的配偶</text>
+            <line x1="280" y1="58" x2="320" y2="58" stroke="#7c3aed" stroke-width="2"/>
+            <rect x="320" y="34" width="135" height="48" rx="8" fill="#f3e8ff" stroke="#7c3aed"/><text x="330" y="55" font-size="11" font-weight="bold" fill="#6b21a8">配偶之血親 (姻親)</text><text x="330" y="72" font-size="10" fill="#6b21a8">例：岳父母、小舅子</text>
+            <rect x="475" y="24" width="145" height="68" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="4 3"/><text x="488" y="48" font-size="11" font-weight="bold" fill="#475569">血親之配偶之血親</text><text x="488" y="66" font-size="11" fill="#dc2626" font-weight="bold">❌ 無親屬關係</text><text x="488" y="82" font-size="10" fill="#475569">例：雙方父母(親家)</text>
+          </svg>`
         }
       ]
     },

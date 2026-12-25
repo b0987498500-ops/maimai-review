@@ -64,8 +64,38 @@ window.LESSONS["01-04"] = {
             "√(a²) = <span class='cloze' onclick='reveal(this)'>|a|</span>（例：√((-5)²) = 5，不是 -5！）。",
             "「a 的平方根」有正負兩個 ±√a；「√a」只代表 <span class='cloze' onclick='reveal(this)'>正平方根</span>。",
             "常用畢氏數（必背秒殺）：(3, 4, 5)、(5, 12, 13)、(7, 24, 25)、(8, 15, 17)。",
-            "兩點 A(x₁, y₁)、B(x₂, y₂) 距離 ＝ <span class='cloze' onclick='reveal(this)'>√[(x₁-x₂)² + (y₁-y₂)²]</span>。"
+            "兩點 A(x₁, y₁)、B(x₂, y₂) 距離 ＝ <span class='cloze' onclick='reveal(this)'>√[(x₁-x₂)² + (y₁-y₂)²]</span>。",
+            "根式化簡細節：分母有理化乘以共軛根式，例如 1/(√3 - √2) 上下同乘 <span class='cloze' onclick='reveal(this)'>(√3 + √2)</span>。"
           ]
+        }
+      ],
+      diagrams: [
+        {
+          title: "正比 vs. 反比圖形 ＆ 畢氏定理常見直角三角形",
+          caption: "正比必過原點 (0,0)；反比為雙曲線不與兩軸相交。畢氏數 (3,4,5)、(5,12,13)、(7,24,25)、(8,15,17) 考前必背！",
+          svg: `<svg viewBox="0 0 640 165" width="620" height="165" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="8" width="200" height="148" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="20" y="28" font-size="12" font-weight="bold" fill="#1e293b">正比 y = kx (k&gt;0)</text>
+            <line x1="30" y1="90" x2="185" y2="90" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="108" y1="35" x2="108" y2="145" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="55" y1="138" x2="160" y2="42" stroke="#3b66f5" stroke-width="2.5"/>
+            <circle cx="108" cy="90" r="3.5" fill="#ef4444"/><text x="114" y="102" font-size="10" fill="#ef4444">必過原點</text>
+
+            <rect x="220" y="8" width="200" height="148" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="232" y="28" font-size="12" font-weight="bold" fill="#1e293b">反比 xy = k (k&gt;0)</text>
+            <line x1="242" y1="90" x2="397" y2="90" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="320" y1="35" x2="320" y2="145" stroke="#94a3b8" stroke-width="1.5"/>
+            <path d="M330,40 Q334,82 390,84" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+            <path d="M250,96 Q306,98 310,140" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+
+            <rect x="432" y="8" width="200" height="148" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="444" y="28" font-size="12" font-weight="bold" fill="#1e293b">畢氏定理 a² + b² = c²</text>
+            <polygon points="465,130 575,130 465,55" fill="#eef2ff" stroke="#3b66f5" stroke-width="2"/>
+            <rect x="465" y="118" width="12" height="12" fill="none" stroke="#3b66f5"/>
+            <text x="450" y="98" font-size="12" font-weight="bold" fill="#1e293b">a</text>
+            <text x="515" y="146" font-size="12" font-weight="bold" fill="#1e293b">b</text>
+            <text x="526" y="86" font-size="12" font-weight="bold" fill="#dc2626">c (斜邊)</text>
+          </svg>`
         }
       ]
     }
@@ -261,6 +291,33 @@ window.LESSONS["01-06"] = {
             "能量金字塔：每往上一層只傳遞約 <span class='cloze' onclick='reveal(this)'>10%</span> 能量，故食物鏈不會太長；生物累積作用（重金屬/戴奧辛）越高級消費者濃度越 <span class='cloze' onclick='reveal(this)'>高</span>。"
           ]
         }
+      ],
+      diagrams: [
+        {
+          title: "開花植物受精發育圖 ＆ 生態系能量金字塔",
+          caption: "必考：1 個子房 → 1 個果實；子房內有 N 個受精胚珠 → N 顆種子。能量逐層散失（約剩 10%），但重金屬毒素逐層累積變濃！",
+          svg: `<svg viewBox="0 0 640 165" width="620" height="165" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="8" width="305" height="148" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="20" y="28" font-size="13" font-weight="bold" fill="#1e293b">花的構造與受精後發育</text>
+            <path d="M105,135 Q70,135 72,95 Q75,70 95,62 L95,42 L115,42 L115,62 Q135,70 138,95 Q140,135 105,135 Z" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <circle cx="105" cy="95" r="10" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.5"/>
+            <circle cx="105" cy="117" r="10" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="152" y="65" font-size="11" fill="#475569">柱頭（接花粉→長花粉管）</text>
+            <text x="152" y="95" font-size="11" font-weight="bold" fill="#d97706">子房壁 → 發育成「果實」</text>
+            <text x="152" y="122" font-size="11" font-weight="bold" fill="#16a34a">胚珠 → 發育成「種子」</text>
+
+            <rect x="325" y="8" width="307" height="148" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="338" y="28" font-size="13" font-weight="bold" fill="#1e293b">能量金字塔（每層遞減為 10%）</text>
+            <polygon points="440,42 405,72 475,72" fill="#fee2e2" stroke="#dc2626"/>
+            <text x="415" y="65" font-size="10" font-weight="bold" fill="#991b1b">三級 (0.1%)</text>
+            <polygon points="405,74 375,104 505,104 475,74" fill="#ffedd5" stroke="#ea580c"/>
+            <text x="405" y="95" font-size="10" font-weight="bold" fill="#9a3412">初/次級消費者 (1%～10%)</text>
+            <polygon points="375,106 345,136 535,136 505,106" fill="#dcfce7" stroke="#16a34a"/>
+            <text x="398" y="127" font-size="11" font-weight="bold" fill="#166534">生產者（總能量最多 100%）</text>
+            <text x="542" y="70" font-size="10" fill="#dc2626" font-weight="bold">毒素濃度</text>
+            <text x="542" y="84" font-size="10" fill="#dc2626" font-weight="bold">越往上越高↑</text>
+          </svg>`
+        }
       ]
     }
   ],
@@ -346,6 +403,37 @@ window.LESSONS["01-07"] = {
             "臺灣已邁入「高齡社會」（65 歲以上 ≥ 14%），即將進入「超高齡社會」（≥ 20%）；少子化導致 <span class='cloze' onclick='reveal(this)'>扶養比</span> 上升。",
             "扶養比公式 ＝（幼年 0～14 歲 ＋ 老年 65 歲以上）÷ <span class='cloze' onclick='reveal(this)'>壯年 15～64 歲</span> × 100%。"
           ]
+        }
+      ],
+      diagrams: [
+        {
+          title: "等高線山谷 vs. 山脊判讀 ＆ 臺灣季風迎背風圖",
+          caption: "等高線口訣：向「高」處凸出是河「谷」（高谷）；臺灣冬季東北季風被中央山脈擋住，造就「基隆宜蘭濕、高雄屏東乾」！",
+          svg: `<svg viewBox="0 0 640 165" width="620" height="165" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="8" width="305" height="148" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="20" y="28" font-size="13" font-weight="bold" fill="#1e293b">等高線：河谷 vs. 山脊</text>
+            <path d="M40,130 Q95,60 150,130" fill="none" stroke="#0284c7" stroke-width="2"/>
+            <path d="M55,140 Q95,85 135,140" fill="none" stroke="#0284c7" stroke-width="2"/>
+            <line x1="95" y1="65" x2="95" y2="145" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="4 2"/>
+            <text x="68" y="55" font-size="11" font-weight="bold" fill="#0369a1">300m(高)</text>
+            <text x="48" y="152" font-size="11" font-weight="bold" fill="#0369a1">向高處凸＝河谷</text>
+
+            <path d="M180,55 Q235,125 290,55" fill="none" stroke="#d97706" stroke-width="2"/>
+            <path d="M195,45 Q235,100 275,45" fill="none" stroke="#d97706" stroke-width="2"/>
+            <text x="205" y="138" font-size="11" font-weight="bold" fill="#92400e">100m(低)</text>
+            <text x="190" y="152" font-size="11" font-weight="bold" fill="#92400e">向低處凸＝山脊</text>
+
+            <rect x="325" y="8" width="307" height="148" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="338" y="28" font-size="13" font-weight="bold" fill="#1e293b">冬季東北季風與中央山脈</text>
+            <polygon points="445,135 480,55 515,135" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+            <text x="458" y="148" font-size="11" font-weight="bold" fill="#166534">中央山脈</text>
+            <path d="M590,65 L525,85" stroke="#2563eb" stroke-width="2.5"/>
+            <polygon points="525,85 536,88 532,78" fill="#2563eb"/>
+            <text x="530" y="60" font-size="11" font-weight="bold" fill="#1e40af">東北季風</text>
+            <text x="520" y="112" font-size="11" fill="#2563eb">北/東迎風雨多</text>
+            <text x="342" y="105" font-size="11" font-weight="bold" fill="#d97706">中南部背風側</text>
+            <text x="342" y="122" font-size="11" fill="#92400e">夏雨冬乾</text>
+          </svg>`
         }
       ]
     }

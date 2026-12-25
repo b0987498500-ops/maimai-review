@@ -269,6 +269,14 @@ window.LESSONS = window.LESSONS || {};
         `;
       }).join("");
 
+      const diagramsHtml = (sec.diagrams || []).map(d => `
+        <div class="diagram-box">
+          <div class="diagram-head">🖼️ 圖解輔助｜${d.title}</div>
+          <div class="diagram-svg-wrap">${d.svg}</div>
+          ${d.caption ? `<div class="diagram-caption">💡 ${d.caption}</div>` : ""}
+        </div>
+      `).join("");
+
       return `
         <section class="card" id="${sec.id}">
           <div class="sec-title">
@@ -276,6 +284,7 @@ window.LESSONS = window.LESSONS || {};
             <button class="mask-mode-btn" type="button" onclick="toggleSectionRecite('${sec.id}', this)">🎓 進入翻牌背誦模式</button>
           </div>
           <div class="key-grid">${boxesHtml}</div>
+          ${diagramsHtml}
           ${tablesHtml}
         </section>
       `;
