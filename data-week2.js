@@ -65,7 +65,8 @@ window.LESSONS["01-04"] = {
             "「a 的平方根」有正負兩個 ±√a；「√a」只代表 <span class='cloze' onclick='reveal(this)'>正平方根</span>。",
             "常用畢氏數（必背秒殺）：(3, 4, 5)、(5, 12, 13)、(7, 24, 25)、(8, 15, 17)。",
             "兩點 A(x₁, y₁)、B(x₂, y₂) 距離 ＝ <span class='cloze' onclick='reveal(this)'>√[(x₁-x₂)² + (y₁-y₂)²]</span>。",
-            "根式化簡細節：分母有理化乘以共軛根式，例如 1/(√3 - √2) 上下同乘 <span class='cloze' onclick='reveal(this)'>(√3 + √2)</span>。"
+            "根式化簡細節：分母有理化乘以共軛根式，例如 1/(√3 - √2) 上下同乘 <span class='cloze' onclick='reveal(this)'>(√3 + √2)</span>。",
+            "<strong>直角三角形斜邊上的高</strong>：兩股 a, b、斜邊 c，斜邊高 h ＝ <span class='cloze' onclick='reveal(this)'>ab / c</span>（用面積相等秒算！）。"
           ]
         }
       ],
@@ -288,7 +289,8 @@ window.LESSONS["01-06"] = {
           title: "植物與動物界細節",
           lines: [
             "植物演化：蘚苔（無維管束）→ 蕨類（有維管束、孢子繁殖）→ 裸子（無花果實，種子裸露）→ 被子（開花結果）。",
-            "能量金字塔：每往上一層只傳遞約 <span class='cloze' onclick='reveal(this)'>10%</span> 能量，故食物鏈不會太長；生物累積作用（重金屬/戴奧辛）越高級消費者濃度越 <span class='cloze' onclick='reveal(this)'>高</span>。"
+            "能量金字塔：每往上一層只傳遞約 <span class='cloze' onclick='reveal(this)'>10%</span> 能量，故食物鏈不會太長；生物累積作用（重金屬/戴奧辛）越高級消費者濃度越 <span class='cloze' onclick='reveal(this)'>高</span>。",
+            "<strong>氮循環與碳循環細節</strong>：空氣中氮氣 (N₂) 不能直接被植物利用，需靠根瘤菌等 <span class='cloze' onclick='reveal(this)'>固氮細菌</span> 轉成含氮物質；碳循環主要靠 <span class='cloze' onclick='reveal(this)'>光合作用</span> 固定二氧化碳。"
           ]
         }
       ],
@@ -401,11 +403,17 @@ window.LESSONS["01-07"] = {
           title: "人口金字塔與扶養比細節",
           lines: [
             "臺灣已邁入「高齡社會」（65 歲以上 ≥ 14%），即將進入「超高齡社會」（≥ 20%）；少子化導致 <span class='cloze' onclick='reveal(this)'>扶養比</span> 上升。",
-            "扶養比公式 ＝（幼年 0～14 歲 ＋ 老年 65 歲以上）÷ <span class='cloze' onclick='reveal(this)'>壯年 15～64 歲</span> × 100%。"
+            "扶養比公式 ＝（幼年 0～14 歲 ＋ 老年 65 歲以上）÷ <span class='cloze' onclick='reveal(this)'>壯年 15～64 歲</span> × 100%。",
+            "<strong>臺灣產業與區域發展細節</strong>：一級農業朝向精緻化與休閒農業；二級工業以科學園區（竹科/中科/南科）高科技為主；臺灣北部（臺北）為政治金融中心，南部（高雄）為重工業與海運樞紐。"
           ]
         }
       ],
       diagrams: [
+        {
+          title: "臺灣冬季東北季風與中央山脈地形雨插圖",
+          caption: "冬季東北季風被中央山脈擋住，迎風面（基隆、宜蘭）濕冷多雨；背風面（高雄、屏東）乾燥晴朗，形成「夏雨冬乾」！",
+          img: "./assets/geo-monsoon.jpg"
+        },
         {
           title: "等高線山谷 vs. 山脊判讀 ＆ 臺灣季風迎背風圖",
           caption: "等高線口訣：向「高」處凸出是河「谷」（高谷）；臺灣冬季東北季風被中央山脈擋住，造就「基隆宜蘭濕、高雄屏東乾」！",

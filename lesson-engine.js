@@ -269,13 +269,18 @@ window.LESSONS = window.LESSONS || {};
         `;
       }).join("");
 
-      const diagramsHtml = (sec.diagrams || []).map(d => `
-        <div class="diagram-box">
-          <div class="diagram-head">🖼️ 圖解輔助｜${d.title}</div>
-          <div class="diagram-svg-wrap">${d.svg}</div>
-          ${d.caption ? `<div class="diagram-caption">💡 ${d.caption}</div>` : ""}
-        </div>
-      `).join("");
+      const diagramsHtml = (sec.diagrams || []).map(d => {
+        const visual = d.img
+          ? `<img class="illust-img" src="${d.img}" alt="${d.title}" loading="lazy" />`
+          : (d.svg || "");
+        return `
+          <div class="diagram-box">
+            <div class="diagram-head">🖼️ 圖解輔助｜${d.title}</div>
+            <div class="diagram-svg-wrap">${visual}</div>
+            ${d.caption ? `<div class="diagram-caption">💡 ${d.caption}</div>` : ""}
+          </div>
+        `;
+      }).join("");
 
       return `
         <section class="card" id="${sec.id}">

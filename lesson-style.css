@@ -448,6 +448,16 @@ table.cmp-table th { color: var(--text-muted); font-size: 0.8rem; }
   overflow-x: auto;
 }
 
+.diagram-svg-wrap img.illust-img {
+  max-width: 100%;
+  max-height: 440px;
+  width: auto;
+  height: auto;
+  border-radius: 8px;
+  display: block;
+  margin: 0 auto;
+}
+
 .diagram-svg-wrap svg {
   max-width: 100%;
   height: auto;

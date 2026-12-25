@@ -86,7 +86,8 @@ window.LESSONS["12-28"] = {
           lines: [
             "<strong>化簡代數式（無等號）</strong>：只能通分合併，絕對 <span class='cloze' onclick='reveal(this)'>不能</span> 同乘分母把分母消掉！",
             "<strong>解方程式（有等號）</strong>：等號兩邊可同乘最小公倍數去分母。",
-            "應用題：打 x 折 ＝ × 0.x；加兩成 ＝ × <span class='cloze' onclick='reveal(this)'>1.2</span>；順流＝船＋水，逆流＝船－水。"
+            "應用題：打 x 折 ＝ × 0.x；加兩成 ＝ × <span class='cloze' onclick='reveal(this)'>1.2</span>；順流＝船＋水，逆流＝船－水。",
+            "<strong>濃度與工程題公式</strong>：溶質重 ＝ 溶液重 × 濃度；工程問題設總工程為 <span class='cloze' onclick='reveal(this)'>1</span>，每日工作量 ＝ 1 / 天數。"
           ]
         }
       ]
@@ -213,7 +214,15 @@ window.LESSONS["12-29"] = {
           lines: [
             "How <span class='cloze' onclick='reveal(this)'>many</span> + 複數可數名詞；How <span class='cloze' onclick='reveal(this)'>much</span> + 不可數名詞。",
             "單位量詞單複數看單位：two <span class='cloze' onclick='reveal(this)'>cups</span> of coffee / a <span class='cloze' onclick='reveal(this)'>bag</span> of rice。",
-            "不可數名詞（water, money, homework, news, fruit）永遠視作 <span class='cloze' onclick='reveal(this)'>單數</span>。"
+            "不可數名詞（water, money, homework, news, fruit）永遠視作 <span class='cloze' onclick='reveal(this)'>單數</span>。",
+            "<strong>one / it / another / the other</strong>：it 指「同一件」；one 指「同類不同件」；兩者中一個 one、另一個 <span class='cloze' onclick='reveal(this)'>the other</span>；三者以上另一個 <span class='cloze' onclick='reveal(this)'>another</span>。"
+          ]
+        },
+        {
+          title: "Wh- 疑問句高頻辨析（必背！）",
+          lines: [
+            "<strong>How often</strong>（問頻率：twice a week）；<strong>How long</strong>（問時間長度／物體長度：for two hours）。",
+            "<strong>How soon</strong>（問「再過多久」，常搭未來式：in ten minutes）；<strong>Who</strong> 當主詞時動詞固定用 <span class='cloze' onclick='reveal(this)'>單數</span>（Who is...?）。"
           ]
         }
       ]
@@ -280,7 +289,8 @@ window.LESSONS["12-30"] = {
           lines: [
             "酵素主要成分為 <span class='cloze' onclick='reveal(this)'>蛋白質</span>，具專一性、可重複使用；高溫會使其永久失去活性。",
             "澱粉：口腔唾液初步分解 → 小腸完全分解為 <span class='cloze' onclick='reveal(this)'>葡萄糖</span>（檢驗澱粉用碘液變藍黑；檢驗糖用本氏液加熱變紅橙黃綠）。",
-            "膽汁由 <span class='cloze' onclick='reveal(this)'>肝臟</span> 分泌、儲存於膽囊，<strong>不含酵素</strong>，只負責乳化脂質。"
+            "膽汁由 <span class='cloze' onclick='reveal(this)'>肝臟</span> 分泌、儲存於膽囊，<strong>不含酵素</strong>，只負責乳化脂質。",
+            "<strong>小腸絨毛</strong>：大幅增加吸收表面積；葡萄糖與胺基酸由 <span class='cloze' onclick='reveal(this)'>微血管</span> 吸收，脂肪酸與甘油由 <span class='cloze' onclick='reveal(this)'>乳糜管（淋巴管）</span> 吸收。"
           ]
         }
       ],
@@ -314,39 +324,28 @@ window.LESSONS["12-30"] = {
           lines: [
             "中樞神經：大腦（意識/記憶）、小腦（協調平衡）、<span class='cloze' onclick='reveal(this)'>腦幹</span>（呼吸心跳吞嚥，生命中樞）、脊髓（軀幹四肢反射）。",
             "血糖恆定：胰島素使血糖 <span class='cloze' onclick='reveal(this)'>下降</span>；升糖素與腎上腺素使血糖 <span class='cloze' onclick='reveal(this)'>上升</span>。",
+            "<strong>免疫防禦三道防線</strong>：皮膜阻隔 → 吞噬細胞發炎反應（非專一性） → <span class='cloze' onclick='reveal(this)'>白血球產生抗體</span>（專一性，打疫苗利用記憶細胞）。",
             "含氮廢物：氨（魚類，毒性最高）→ 尿素（<span class='cloze' onclick='reveal(this)'>肝臟</span> 合成、腎臟排出）→ 尿酸（昆蟲鳥類爬蟲，最省水）。"
+          ]
+        },
+        {
+          title: "體溫與水分恆定細節",
+          lines: [
+            "天冷時：皮膚微血管 <span class='cloze' onclick='reveal(this)'>收縮</span>（減少散熱）、肌肉顫抖（增加產熱）；天熱時：微血管擴張、排汗散熱。",
+            "水分過多時：排尿多、不出汗；水分過少時：腦垂腺分泌激素促進腎臟再吸收水分，並引發口渴。"
           ]
         }
       ],
       diagrams: [
         {
-          title: "動植物細胞構造對比 ＆ 心臟體肺循環方向圖",
-          caption: "注意觀察方向！題目考「心臟圖」是面對病人，所以圖的左邊其實是「右心房、右心室（缺氧血）」，圖的右邊才是「左心房、左心室（充氧血）」！",
-          svg: `<svg viewBox="0 0 640 205" width="620" height="205" xmlns="http://www.w3.org/2000/svg">
-            <rect x="8" y="8" width="305" height="188" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
-            <text x="20" y="30" font-size="13" font-weight="bold" fill="#1e293b">動物 vs. 植物細胞構造</text>
-            <ellipse cx="90" cy="115" rx="60" ry="50" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>
-            <circle cx="90" cy="115" r="16" fill="#fca5a5" stroke="#dc2626"/>
-            <text x="68" y="182" font-size="11" font-weight="bold" fill="#dc2626">動物(無壁/無葉綠體)</text>
-            <rect x="178" y="62" width="116" height="102" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="4"/>
-            <rect x="188" y="72" width="96" height="82" rx="10" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.5"/>
-            <ellipse cx="222" cy="116" rx="22" ry="30" fill="#bae6fd" stroke="#0284c7"/>
-            <text x="204" y="120" font-size="10" fill="#0369a1" font-weight="bold">大液胞</text>
-            <circle cx="264" cy="96" r="12" fill="#86efac" stroke="#15803d"/>
-            <ellipse cx="264" cy="134" rx="11" ry="7" fill="#16a34a"/>
-            <text x="185" y="182" font-size="11" font-weight="bold" fill="#15803d">植物(細胞壁+大液胞+葉綠體)</text>
-
-            <rect x="325" y="8" width="307" height="188" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
-            <text x="338" y="30" font-size="13" font-weight="bold" fill="#1e293b">心臟四腔室（面對圖：左缺氧、右充氧）</text>
-            <rect x="365" y="52" width="105" height="58" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
-            <text x="386" y="85" font-size="12" font-weight="bold" fill="#1e40af">右心房(缺氧)</text>
-            <rect x="365" y="116" width="105" height="62" rx="6" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/>
-            <text x="386" y="150" font-size="12" font-weight="bold" fill="#1e40af">右心室→肺動脈</text>
-            <rect x="480" y="52" width="105" height="58" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
-            <text x="501" y="85" font-size="12" font-weight="bold" fill="#991b1b">左心房(充氧)</text>
-            <rect x="480" y="116" width="105" height="62" rx="6" fill="#fecaca" stroke="#dc2626" stroke-width="2"/>
-            <text x="498" y="150" font-size="12" font-weight="bold" fill="#991b1b">左心室→主動脈</text>
-          </svg>`
+          title: "動物細胞 vs. 植物細胞立體構造插圖",
+          caption: "必考比較：植物細胞多了「細胞壁、大液胞、葉綠體（僅綠色細胞有）」，因此泡在清水中不會脹破。",
+          img: "./assets/bio-cells.jpg"
+        },
+        {
+          title: "人體心臟四腔室與體肺循環方向插圖",
+          caption: "注意觀察方向！題目考「心臟圖」是面對病人，所以圖的左邊是「右心房、右心室（缺氧血）」，圖的右邊才是「左心房、左心室（充氧血）」！",
+          img: "./assets/bio-heart.jpg"
         }
       ]
     }
@@ -415,6 +414,11 @@ window.LESSONS["12-31"] = {
         }
       ],
       diagrams: [
+        {
+          title: "臺灣歷史四大時期人物場景插圖",
+          caption: "從荷西貿易、鄭氏寓兵於農屯田、清領沈葆楨開山撫番建學堂，到日治時期的農民與學生，搭配下方時間軸一起記！",
+          img: "./assets/hist-taiwan.jpg"
+        },
         {
           title: "臺灣歷史治臺階段時間軸（荷西 → 鄭氏 → 清領 → 日治）",
           caption: "必考年份分界：1684 納清版圖、1860 開港通商、1874 牡丹社事件、1895 馬關條約割臺、1919 內地延長、1937 皇民化。",

@@ -25,7 +25,8 @@ window.LESSONS["01-11"] = {
           lines: [
             "等差第 n 項：aₙ = a₁ + (n - 1)d；等差級數 Sₙ = <span class='cloze' onclick='reveal(this)'>n(a₁ + aₙ) / 2</span> = n · a_中。",
             "等比第 n 項：aₙ = a₁ · rⁿ⁻¹（注意：等比數列各項與公比皆不能為 0）。",
-            "線型函數 y = ax + b：a ≠ 0 為一次函數（斜直線）；a = 0 為 <span class='cloze' onclick='reveal(this)'>常數函數</span>（水平線，平行 x 軸）。"
+            "線型函數 y = ax + b：a ≠ 0 為一次函數（斜直線）；a = 0 為 <span class='cloze' onclick='reveal(this)'>常數函數</span>（水平線，平行 x 軸）。",
+            "<strong>一元二次根與係數關係（秒殺題！）</strong>：若 α, β 為 ax² + bx + c = 0 兩根，則 α + β = <span class='cloze' onclick='reveal(this)'>-b / a</span>，αβ = <span class='cloze' onclick='reveal(this)'>c / a</span>。"
           ]
         }
       ]
@@ -254,11 +255,17 @@ window.LESSONS["01-13"] = {
             "入射角 ＝ 入射光與 <span class='cloze' onclick='reveal(this)'>法線</span> 的夾角（不是與鏡面的夾角！）。",
             "光速快慢：真空 &gt; 空氣 &gt; 水 &gt; 玻璃；光由快進慢（空氣→水）會偏向 <span class='cloze' onclick='reveal(this)'>法線</span>（折射角 &lt; 入射角）。",
             "近視眼戴 <span class='cloze' onclick='reveal(this)'>凹透鏡</span>（發散光線）；遠視／老花眼戴 <span class='cloze' onclick='reveal(this)'>凸透鏡</span>（會聚光線）。",
-            "光的三原色：紅、綠、藍（RGB，全相加為白光）；物體呈現什麼顏色就是「反射」該色光（白色全反射、黑色全吸收）。"
+            "光的三原色：紅、綠、藍（RGB，全相加為白光）；物體呈現什麼顏色就是「反射」該色光（白色全反射、黑色全吸收）。",
+            "<strong>平面鏡與面鏡細節</strong>：平面鏡成正立、等大、左右相反 <span class='cloze' onclick='reveal(this)'>虛像</span>，物距＝像距；凹面鏡會聚光線（手電筒反光罩），凸面鏡發散擴大視野（轉彎處反光鏡）。"
           ]
         }
       ],
       diagrams: [
+        {
+          title: "凸透鏡成像實驗光路彩色插圖",
+          caption: "實驗觀察重點：蠟燭放在 F 與 2F 之間時，紙屏上會出現「倒立、放大、實像」（這就是投影機的原理！）。",
+          img: "./assets/phys-lens.jpg"
+        },
         {
           title: "光線折射法線夾角 ＆ 凸透鏡五區成像位置圖",
           caption: "最常考：2F 是倒立「等大」實像分界點；物體越靠近焦點 F，實像變得越「大」且離透鏡越「遠」；進到 F 內變正立放大「虛像」。",
@@ -390,7 +397,8 @@ window.LESSONS["01-14"] = {
           title: "志願結社、文化位階與社會規範",
           lines: [
             "文化沒有高低優劣（文化相對論），應避免 <span class='cloze' onclick='reveal(this)'>我族中心主義</span>。",
-            "四大社會規範：風俗習慣、倫理道德、宗教信仰（皆無國家強制力）vs. <span class='cloze' onclick='reveal(this)'>法律</span>（唯一具國家強制力！）。"
+            "四大社會規範：風俗習慣、倫理道德、宗教信仰（皆無國家強制力）vs. <span class='cloze' onclick='reveal(this)'>法律</span>（唯一具國家強制力！）。",
+            "<strong>志願結社三大特徵</strong>：非營利性、民間發起、自主性（例如家扶基金會、董氏基金會）；能匯聚民意並監督政府。"
           ]
         }
       ],
