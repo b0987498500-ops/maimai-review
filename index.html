@@ -659,7 +659,6 @@
         </div>
         <div class="header-actions">
           <a class="btn" href="./lesson-civ-b5l5.html" style="text-decoration:none;color:var(--civ-link, #7c3aed);">📖 試讀：公民第五冊第5課</a>
-          <button class="btn" id="editModeBtn" type="button">🔀 調整進度表</button>
           <button class="btn" id="themeToggle" type="button">切換深/淺色</button>
           <button class="btn" id="resetProgress" type="button">重置打勾紀錄</button>
         </div>
@@ -729,7 +728,10 @@
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">第一階段：三段前複習（12/28 ～ 1/15）</h2>
-          <span class="card-badge">一天 1 科・僅 1～4 冊</span>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="card-badge">一天 1 科・僅 1～4 冊</span>
+            <button class="btn" id="editModeBtn" type="button">🔀 調整進度表</button>
+          </div>
         </div>
         <div class="table-wrap">
           <table>
@@ -939,40 +941,46 @@
       localStorage.setItem(SUBCHECK_KEY, JSON.stringify(subCheckMap));
     }
 
-    function getTargetDayInfo() {
+    function getTodayOnlyInfo() {
       const now = new Date();
       const mm = String(now.getMonth() + 1).padStart(2, "0");
       const dd = String(now.getDate()).padStart(2, "0");
       const todayId = `${mm}-${dd}`;
-      const todayDay = ALL_DAYS.find(d => d.id === todayId);
-      const targetDay = todayDay || ALL_DAYS.find(d => !doneMap[d.id]) || ALL_DAYS[0];
-      return { now, todayDay, targetDay, isExactToday: !!todayDay };
+      const todayDay = ALL_DAYS.find(d => d.id === todayId) || null;
+      return { now, todayDay };
     }
 
     function renderTodayCard() {
       const card = document.getElementById("todayCard");
-      const { now, targetDay, isExactToday } = getTargetDayInfo();
-      const isDone = !!doneMap[targetDay.id];
-      const heading = isExactToday
-        ? `📅 今日要讀的章節（${targetDay.date}）`
-        : `📅 今天（${now.getMonth() + 1}/${now.getDate()}）無排程・下一天要讀：${targetDay.date}`;
+      const { now, todayDay } = getTodayOnlyInfo();
 
+      if (!todayDay) {
+        card.innerHTML = `
+          <div class="today-head" style="margin-bottom:0;">
+            <div class="today-title">📅 今天（${now.getMonth() + 1}/${now.getDate()}）沒有排定複習進度</div>
+            <span style="font-size:0.86rem;color:var(--text-muted);">好好休息，或自行掌握九上進度</span>
+          </div>
+        `;
+        return;
+      }
+
+      const isDone = !!doneMap[todayDay.id];
       card.innerHTML = `
         <div class="today-head">
-          <div class="today-title">${heading}</div>
+          <div class="today-title">📅 今日要讀的章節（${todayDay.date}）</div>
           <label class="toggle-label" style="font-weight:700;color:var(--text);">
-            <input type="checkbox" class="day-check" data-id="${targetDay.id}" ${isDone ? "checked" : ""} />
+            <input type="checkbox" class="day-check" data-id="${todayDay.id}" ${isDone ? "checked" : ""} />
             ${isDone ? "✅ 本日全部完成" : "標記本日完成"}
           </label>
         </div>
         <div class="today-items">
-          ${targetDay.items.map((item, idx) => {
-            const subKey = `${targetDay.id}__${idx}`;
+          ${todayDay.items.map((item, idx) => {
+            const subKey = `${todayDay.id}__${idx}`;
             const subDone = isDone || !!subCheckMap[subKey];
             return `
               <div class="today-item-box">
                 <div class="today-item-check">
-                  <input type="checkbox" class="sub-check" data-day="${targetDay.id}" data-idx="${idx}" ${subDone ? "checked" : ""} aria-label="標記此科完成" />
+                  <input type="checkbox" class="sub-check" data-day="${todayDay.id}" data-idx="${idx}" ${subDone ? "checked" : ""} aria-label="標記此科完成" />
                   <div style="flex:1;">${renderItemCell(item)}</div>
                 </div>
               </div>
@@ -991,11 +999,16 @@
       document.getElementById("progressText").textContent = `${completed} / ${total} 天 (${pct}%)`;
       document.getElementById("progressFill").style.width = `${pct}%`;
 
-      const { targetDay } = getTargetDayInfo();
-      const tTotal = targetDay.items.length;
-      const tDone = doneMap[targetDay.id]
+      const { todayDay } = getTodayOnlyInfo();
+      if (!todayDay) {
+        document.getElementById("todayProgressText").textContent = "今日無排程";
+        document.getElementById("todayProgressFill").style.width = "0%";
+        return;
+      }
+      const tTotal = todayDay.items.length;
+      const tDone = doneMap[todayDay.id]
         ? tTotal
-        : targetDay.items.filter((_, idx) => !!subCheckMap[`${targetDay.id}__${idx}`]).length;
+        : todayDay.items.filter((_, idx) => !!subCheckMap[`${todayDay.id}__${idx}`]).length;
       const tPct = tTotal ? Math.round((tDone / tTotal) * 100) : 0;
       document.getElementById("todayProgressText").textContent = `${tDone} / ${tTotal} 科 (${tPct}%)`;
       document.getElementById("todayProgressFill").style.width = `${tPct}%`;
