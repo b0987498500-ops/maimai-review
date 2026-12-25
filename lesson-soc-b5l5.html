@@ -308,26 +308,36 @@
 
     <!-- 歷史 -->
     <section class="card" id="hist">
-      <h2 class="sec-title"><span class="badge b-hist">歷史 第五冊第 5 課</span> 近代世界的變革：工業革命、19 世紀思潮與帝國主義</h2>
+      <h2 class="sec-title"><span class="badge b-hist">歷史 第五冊第 5 課</span> 近代歐洲的變革（宗教改革・科學革命・啟蒙運動）</h2>
       <div class="key-grid">
         <div class="key-box">
-          <strong>1. 工業革命（18 世紀中葉起於英國）</strong>
-          核心動力：<span class="cloze" onclick="reveal(this)">瓦特改良蒸氣機</span>。<br>
-          影響：生產工廠化、都市化加速，也造成勞資對立與貧富差距，進而催生 <span class="cloze" onclick="reveal(this)">社會主義</span>（如馬克思主張廢除私有財產）。
+          <strong>5-1 宗教改革（16 世紀）</strong>
+          • 導火線：教會販售 <span class="cloze" onclick="reveal(this)">贖罪券</span>、買賣神職。<br>
+          • 1517 年 <span class="cloze" onclick="reveal(this)">馬丁路德</span> 張貼《九十五條論綱》，主張「因信得救」。<br>
+          • 舊教改革：羅耀拉創立 <span class="cloze" onclick="reveal(this)">耶穌會</span>（如利瑪竇在明末清初來華）。
         </div>
         <div class="key-box">
-          <strong>2. 19 世紀兩大思潮：自由 vs. 民族</strong>
-          • <strong>自由主義</strong>：追求憲法、議會與基本人權。<br>
-          • <strong>民族主義</strong>：同文同種建立統一國家，例如 1871 年統一的 <span class="cloze" onclick="reveal(this)">義大利、德意志（德國）</span>。
+          <strong>5-2 科學革命（16～17 世紀）</strong>
+          • 知識方法：英人培根「<span class="cloze" onclick="reveal(this)">歸納法</span>」（觀察實驗→通則）；法人笛卡兒「<span class="cloze" onclick="reveal(this)">演繹法</span>」（通則→推演個別事實）。<br>
+          • 天文：波蘭 <span class="cloze" onclick="reveal(this)">哥白尼</span> 提出「太陽中心說」，義大利伽利略用望遠鏡證實。<br>
+          • 物理：英國牛頓提出三大運動定律與萬有引力定律。
+        </div>
+        <div class="key-box">
+          <strong>5-3 啟蒙運動（17～18 世紀）</strong>
+          • 洛克（英）：《政府論》→ <span class="cloze" onclick="reveal(this)">天賦人權</span><br>
+          • 孟德斯鳩（法）：《論法的精神》→ <span class="cloze" onclick="reveal(this)">三權分立</span><br>
+          • 伏爾泰（法）：<span class="cloze" onclick="reveal(this)">言論自由</span> 與宗教寬容<br>
+          • 盧梭（法）：《社會契約論》→ <span class="cloze" onclick="reveal(this)">主權在民</span><br>
+          • 狄德羅（法）：編纂《百科全書》
         </div>
       </div>
 
       <div class="widget">
-        <div class="widget-title">互動因果鏈：點選階段看「為什麼會接下一階段」</div>
+        <div class="widget-title">互動對照卡：點選三大變革，秒分重點與代表人物</div>
         <div class="btn-row" id="histTabs">
-          <button class="btn active" type="button" onclick="showHist(0, this)">① 工業革命</button>
-          <button class="btn" type="button" onclick="showHist(1, this)">② 資本與社會主義</button>
-          <button class="btn" type="button" onclick="showHist(2, this)">③ 新帝國主義擴張</button>
+          <button class="btn active" type="button" onclick="showHist(0, this)">5-1 宗教改革（新教三派）</button>
+          <button class="btn" type="button" onclick="showHist(1, this)">5-2 科學革命（方法與成就）</button>
+          <button class="btn" type="button" onclick="showHist(2, this)">5-3 啟蒙運動（四大思想家）</button>
         </div>
         <div class="detail-box" id="histDetail"></div>
       </div>
@@ -393,15 +403,15 @@
     <section class="card" id="quiz">
       <h2 class="sec-title"><span class="badge b-quiz">觀念檢測</span> 3 題核心快篩（歷史・地理・公民各 1 題）</h2>
 
-      <div class="quiz-item" data-ans="B">
-        <div class="quiz-q">1.（歷史）19 世紀末歐洲列強積極在亞洲與非洲搶占殖民地，這股「新帝國主義」風潮最主要的經濟動機為何？</div>
+      <div class="quiz-item" data-ans="C">
+        <div class="quiz-q">1.（歷史）小麥在筆記中整理了「5-1 宗教改革」的新教教派特色，下列哪一項配對<strong>正確</strong>？</div>
         <div class="quiz-opts">
-          <button class="opt-btn" onclick="checkQuiz(this, 'A')">(A) 尋找新航路以繞過鄂圖曼帝國</button>
-          <button class="opt-btn" onclick="checkQuiz(this, 'B')">(B) 工業革命後需要大量原料產地與商品銷售市場</button>
-          <button class="opt-btn" onclick="checkQuiz(this, 'C')">(C) 為了傳播文藝復興時期的藝術文化</button>
-          <button class="opt-btn" onclick="checkQuiz(this, 'D')">(D) 受美國門羅宣言鼓勵前往美洲殖民</button>
+          <button class="opt-btn" onclick="checkQuiz(this, 'A')">(A) 路德教派：提出「預選說」，深受工商業歡迎</button>
+          <button class="opt-btn" onclick="checkQuiz(this, 'B')">(B) 喀爾文教派：由英王亨利八世因婚姻問題創立</button>
+          <button class="opt-btn" onclick="checkQuiz(this, 'C')">(C) 路德教派：主張「因信得救」，並將《聖經》譯為德文</button>
+          <button class="opt-btn" onclick="checkQuiz(this, 'D')">(D) 耶穌會：屬於新教改革，否定教宗與羅馬教會權威</button>
         </div>
-        <div class="quiz-exp"><strong>解析：</strong>(A) 是 15～16 世紀地理大發現的動機；19 世紀末的新帝國主義是因為工業革命產量大增，急需<strong>原料、市場與投資場所</strong>（選 B）。</div>
+        <div class="quiz-exp"><strong>解析：</strong>「預選說」是喀爾文教派；英王亨利八世創立的是英格蘭國教派；耶穌會屬於羅馬公教（舊教）內部改革。只有 <strong>(C)</strong> 正確！</div>
       </div>
 
       <div class="quiz-item" data-ans="C">
@@ -442,9 +452,9 @@
     function reveal(el) { el.classList.toggle("revealed"); }
 
     const HIST_DATA = [
-      "<strong>① 工業革命（18 世紀中～19 世紀）</strong>：從英國紡織業開始，瓦特改良蒸氣機後進入「機器取代人力」時代，鐵路與輪船大幅縮短運輸時間。",
-      "<strong>② 資本主義 vs. 社會主義</strong>：工廠主累積大量資本，但工人長工時、低薪資且童工問題嚴重，促使馬克思等人提出「社會主義」主張保障勞工與分配正義。",
-      "<strong>③ 新帝國主義（19 世紀末）</strong>：工業大國為了搶原料（橡膠、棉花、礦產）與傾銷商品，加上「白種人的負擔」等民族優越感，開始大規模瓜分非洲與亞洲。"
+      "<strong>5-1 宗教改革（基督教第二次分裂，16 世紀）</strong><br>• <strong>路德教派</strong>：馬丁路德張貼《九十五條論綱》，主張「因信得救」，譯《聖經》為德文。<br>• <strong>喀爾文教派</strong>：在瑞士創立，提出「預選說」，鼓勵努力工作累積財富，受工商業歡迎。<br>• <strong>英格蘭國教派</strong>：亨利八世因婚姻問題與羅馬教會決裂，國王擔任教會領袖。<br>• <strong>共同點</strong>：否定教宗權威，以《聖經》為唯一依歸；影響：提高識字率、新教君主強化民族意識、促成宗教寬容。",
+      "<strong>5-2 科學革命（16～17 世紀）</strong><br>• <strong>培根（英）歸納法</strong>：觀察實驗事實 → 歸納普遍原則（黑貓死、白貓死 → 凡貓都會死）。<br>• <strong>笛卡兒（法）演繹法</strong>：從通則出發 → 邏輯推演個別事實（凡貓都會死 → 黑貓白貓都會死）。<br>• <strong>天文與物理</strong>：哥白尼「太陽中心說」→ 伽利略改良望遠鏡證實 → 牛頓「三大運動定律」與「萬有引力定律」。",
+      "<strong>5-3 啟蒙運動（17～18 世紀，以法國為重鎮）</strong><br>• <strong>洛克（英）</strong>：《政府論》「天賦人權」，政府若剝奪人民權利，人民有權反抗。<br>• <strong>孟德斯鳩（法）</strong>：《論法的精神》「三權分立」（行政、立法、司法互相制衡）。<br>• <strong>伏爾泰（法）</strong>：抨擊教會迷信，主張「言論自由」與「宗教寬容」。<br>• <strong>盧梭（法）</strong>：《社會契約論》「主權在民」。<br>• <strong>影響</strong>：促成美國獨立與法國大革命爆發。"
     ];
     function showHist(idx, btn) {
       document.querySelectorAll("#histTabs .btn").forEach(b => b.classList.remove("active"));
