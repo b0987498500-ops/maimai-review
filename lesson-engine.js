@@ -85,7 +85,7 @@ window.LESSONS = window.LESSONS || {};
 
   let activeLesson = null;
 
-  function saveNotePayload(title, lines, quizArr) {
+  function saveNotePayload(title, lines, quizArr, imageUrl, imageCaption) {
     if (!activeLesson) return;
     const meta = SUBJ_META[activeLesson.subj] || { notesSubj: "social", wrongSubj: "社會", icon: "fa-book" };
     const newNote = {
@@ -105,6 +105,10 @@ window.LESSONS = window.LESSONS || {};
       createdTime: new Date().toLocaleString("zh-TW", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }),
       quiz: Array.isArray(quizArr) ? quizArr : []
     };
+    if (imageUrl) {
+      newNote.image = imageUrl;
+      if (imageCaption) newNote.imageCaption = imageCaption;
+    }
 
     try {
       const raw = localStorage.getItem(CUSTOM_NOTES_KEY);
@@ -146,6 +150,27 @@ window.LESSONS = window.LESSONS || {};
     const fallbackQuiz = (activeLesson.quiz && activeLesson.quiz.length) ? [activeLesson.quiz[0]] : [];
     const quizArr = (activeLesson.noteQuizzes && activeLesson.noteQuizzes[quizKey]) || fallbackQuiz;
     saveNotePayload(title, lines, quizArr);
+  };
+
+  window.sendDiagramToNotes = function (btn) {
+    const box = btn.closest(".diagram-box");
+    if (!box) return;
+    const title = box.dataset.title || "圖解重點";
+    const caption = box.dataset.caption || "";
+    const imgEl = box.querySelector("img.illust-img");
+    const svgEl = box.querySelector("svg");
+    let imageUrl = "";
+    if (imgEl) {
+      imageUrl = new URL(imgEl.getAttribute("src"), window.location.href).href;
+    } else if (svgEl) {
+      const svgStr = new XMLSerializer().serializeToString(svgEl);
+      imageUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgStr);
+    }
+    const fallbackQuiz = (activeLesson.quiz && activeLesson.quiz.length) ? [activeLesson.quiz[0]] : [];
+    const lines = caption ? [caption] : [title];
+    saveNotePayload(title, lines, fallbackQuiz, imageUrl, caption || title);
+    btn.textContent = "✅ 已傳送";
+    btn.disabled = true;
   };
 
   window.checkQuiz = function (btn, choice) {
@@ -273,9 +298,14 @@ window.LESSONS = window.LESSONS || {};
         const visual = d.img
           ? `<img class="illust-img" src="${d.img}" alt="${d.title}" loading="lazy" />`
           : (d.svg || "");
+        const safeTitle = (d.title || "").replace(/"/g, "&quot;");
+        const safeCap = (d.caption || "").replace(/"/g, "&quot;");
         return `
-          <div class="diagram-box">
-            <div class="diagram-head">🖼️ 圖解輔助｜${d.title}</div>
+          <div class="diagram-box" data-title="${safeTitle}" data-caption="${safeCap}">
+            <div class="diagram-head">
+              <span>🖼️ 圖解輔助｜${d.title}</span>
+              <button class="send-note-btn" type="button" onclick="sendDiagramToNotes(this)">📝 傳送到麥麥筆記</button>
+            </div>
             <div class="diagram-svg-wrap">${visual}</div>
             ${d.caption ? `<div class="diagram-caption">💡 ${d.caption}</div>` : ""}
           </div>
