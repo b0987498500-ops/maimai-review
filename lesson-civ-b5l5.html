@@ -203,11 +203,76 @@
     .key-box {
       background: var(--surface-2);
       border-radius: 10px;
-      padding: 13px 15px;
+      padding: 14px 16px;
       font-size: 0.92rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
     }
 
-    .key-box strong { display: block; margin-bottom: 4px; color: var(--accent); }
+    .key-box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .key-box-head strong { color: var(--accent); margin: 0; }
+
+    ul.key-list {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    ul.key-list li {
+      margin-bottom: 5px;
+    }
+
+    ul.key-list li:last-child { margin-bottom: 0; }
+
+    .send-note-btn, .send-wrong-btn, .go-link-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .send-note-btn:hover, .send-wrong-btn:hover, .go-link-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .send-wrong-btn.is-sent {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+      cursor: default;
+    }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .exp-line {
+      margin-bottom: 4px;
+    }
+    .exp-line:last-child { margin-bottom: 0; }
 
     /* 重點名詞：平常顯示，進入該節翻牌背誦模式後才遮蔽 */
     .cloze {
@@ -434,23 +499,40 @@
       </div>
       <div class="key-grid">
         <div class="key-box">
-          <strong>1. 貨幣的演進過程</strong>
-          • <strong>以物易物</strong>：不易找到交換對象、缺乏衡量標準。<br>
-          • <strong>商品貨幣</strong>：貝殼、白銀、黃金（本身即商品，不易變質、可細分）。<br>
-          • <strong>法定貨幣</strong>：政府以法令強制規定價值，我國由 <span class="cloze" onclick="reveal(this)">中央銀行</span>（「銀行的銀行」）發行新臺幣。
+          <div>
+            <div class="key-box-head">
+              <strong>1. 貨幣的演進過程</strong>
+              <button class="send-note-btn" type="button" onclick="sendBoxToNotes(this, '5-1 貨幣的演進過程')">📝 傳送到麥麥筆記</button>
+            </div>
+            <ul class="key-list">
+              <li><strong>以物易物</strong>：不易找到交換對象、缺乏衡量標準。</li>
+              <li><strong>商品貨幣</strong>：貝殼、白銀、黃金（本身即商品，不易變質、可細分）。</li>
+              <li><strong>法定貨幣</strong>：政府以法令強制規定價值，我國由 <span class="cloze" onclick="reveal(this)">中央銀行</span>（「銀行的銀行」）發行新臺幣。</li>
+            </ul>
+          </div>
         </div>
         <div class="key-box">
-          <strong>2. 貨幣的價值（升值 vs. 貶值）</strong>
-          取決於能買到的商品數量：<br>
-          • 相同金額能買到的東西變多 → 貨幣 <span class="cloze" onclick="reveal(this)">升值</span>。<br>
-          • 相同金額能買到的東西變少 → 貨幣 <span class="cloze" onclick="reveal(this)">貶值</span>（若發行過多會造成物價上漲，如辛巴威 100 兆紙鈔）。
+          <div>
+            <div class="key-box-head">
+              <strong>2. 貨幣的價值（升值 vs. 貶值）</strong>
+              <button class="send-note-btn" type="button" onclick="sendBoxToNotes(this, '5-1 貨幣的價值（升值與貶值）')">📝 傳送到麥麥筆記</button>
+            </div>
+            <ul class="key-list">
+              <li>取決於相同金額能買到的商品數量：</li>
+              <li>能買到的東西變多 → 貨幣 <span class="cloze" onclick="reveal(this)">升值</span>。</li>
+              <li>能買到的東西變少 → 貨幣 <span class="cloze" onclick="reveal(this)">貶值</span>（發行過多會造成物價上漲，如辛巴威 100 兆紙鈔）。</li>
+            </ul>
+          </div>
         </div>
       </div>
 
       <div class="widget">
         <div class="table-toolbar">
           <div class="widget-title" style="margin:0;">貨幣四大功能對照表</div>
-          <button class="mask-mode-btn" id="btn-mask-funcTable" type="button" onclick="toggleMaskMode('funcTable')">🎓 進入翻牌背誦模式</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="send-note-btn" type="button" onclick="sendTableToNotes('funcTable', '5-1 貨幣四大功能對照表')">📝 傳送到麥麥筆記</button>
+            <button class="mask-mode-btn" id="btn-mask-funcTable" type="button" onclick="toggleMaskMode('funcTable')">🎓 進入翻牌背誦模式</button>
+          </div>
         </div>
         <div class="table-wrap">
           <table class="cmp-table" id="funcTable">
@@ -492,20 +574,38 @@
       </div>
       <div class="key-grid">
         <div class="key-box">
-          <strong>儲值卡 vs. 信用卡（超愛考對比！）</strong>
-          • <strong>儲值卡</strong>（如悠遊卡）：<span class="cloze" onclick="reveal(this)">先儲值，後消費</span>，餘額不足無法交易。<br>
-          • <strong>信用卡</strong>：<span class="cloze" onclick="reveal(this)">先消費，後付款</span>，由發卡銀行先代墊，逾期未繳清需付高額循環利息。
+          <div>
+            <div class="key-box-head">
+              <strong>1. 儲值卡 vs. 信用卡（超愛考對比）</strong>
+              <button class="send-note-btn" type="button" onclick="sendBoxToNotes(this, '5-2 儲值卡 vs 信用卡')">📝 傳送到麥麥筆記</button>
+            </div>
+            <ul class="key-list">
+              <li><strong>儲值卡</strong>（如悠遊卡）：<span class="cloze" onclick="reveal(this)">先儲值，後消費</span>，餘額不足無法交易。</li>
+              <li><strong>信用卡</strong>：<span class="cloze" onclick="reveal(this)">先消費，後付款</span>，由發卡銀行先代墊，逾期未繳清需付高額循環利息。</li>
+            </ul>
+          </div>
         </div>
         <div class="key-box">
-          <strong>必考觀念陷阱！</strong>
-          儲值卡、信用卡與綁定手機的行動支付，<strong>皆 <span class="cloze" onclick="reveal(this)">不具有</span> 完整的貨幣功能</strong>，它們只是支付方式的轉變，最終仍須以貨幣（新臺幣）完成付款！
+          <div>
+            <div class="key-box-head">
+              <strong>2. 必考觀念陷阱</strong>
+              <button class="send-note-btn" type="button" onclick="sendBoxToNotes(this, '5-2 塑膠貨幣與電子支付的本質')">📝 傳送到麥麥筆記</button>
+            </div>
+            <ul class="key-list">
+              <li>儲值卡、信用卡與綁定手機的行動支付，皆 <span class="cloze" onclick="reveal(this)">不具有</span> 完整的貨幣功能。</li>
+              <li>它們只是支付方式的轉變，最終仍須以貨幣（新臺幣）完成付款。</li>
+            </ul>
+          </div>
         </div>
       </div>
 
       <div class="widget">
         <div class="table-toolbar">
           <div class="widget-title" style="margin:0;">一張表搞懂三種支付方式</div>
-          <button class="mask-mode-btn" id="btn-mask-payTable" type="button" onclick="toggleMaskMode('payTable')">🎓 進入翻牌背誦模式</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="send-note-btn" type="button" onclick="sendTableToNotes('payTable', '5-2 三種支付方式比較表')">📝 傳送到麥麥筆記</button>
+            <button class="mask-mode-btn" id="btn-mask-payTable" type="button" onclick="toggleMaskMode('payTable')">🎓 進入翻牌背誦模式</button>
+          </div>
         </div>
         <div class="table-wrap">
           <table class="cmp-table" id="payTable">
@@ -545,15 +645,29 @@
       </div>
       <div class="key-grid">
         <div class="key-box">
-          <strong>1. 誰會買外幣？誰會賣外幣？</strong>
-          • <strong>購買外幣者</strong>：想買國外商品的 <span class="cloze" onclick="reveal(this)">進口商</span>、出國旅遊/求學者。<br>
-          • <strong>出售外幣者</strong>：賣商品到國外的 <span class="cloze" onclick="reveal(this)">出口商</span>、來臺旅遊/求學者。
+          <div>
+            <div class="key-box-head">
+              <strong>1. 誰會買外幣？誰會賣外幣？</strong>
+              <button class="send-note-btn" type="button" onclick="sendBoxToNotes(this, '5-3 外幣買賣對象')">📝 傳送到麥麥筆記</button>
+            </div>
+            <ul class="key-list">
+              <li><strong>購買外幣者</strong>：想買國外商品的 <span class="cloze" onclick="reveal(this)">進口商</span>、出國旅遊／求學者。</li>
+              <li><strong>出售外幣者</strong>：賣商品到國外的 <span class="cloze" onclick="reveal(this)">出口商</span>、來臺旅遊／求學者。</li>
+            </ul>
+          </div>
         </div>
         <div class="key-box">
-          <strong>2. 銀行匯率告示牌怎麼看？</strong>
-          記住口訣「<strong>主詞是銀行</strong>」：<br>
-          • <strong>本行買入</strong>：銀行向客戶 <span class="cloze" onclick="reveal(this)">買外幣</span> 的價格（你把外幣換回臺幣時看這欄）。<br>
-          • <strong>本行賣出</strong>：銀行 <span class="cloze" onclick="reveal(this)">賣外幣</span> 給客戶的價格（你拿臺幣買外幣時看這欄）。
+          <div>
+            <div class="key-box-head">
+              <strong>2. 銀行匯率告示牌怎麼看？</strong>
+              <button class="send-note-btn" type="button" onclick="sendBoxToNotes(this, '5-3 銀行匯率告示牌看法')">📝 傳送到麥麥筆記</button>
+            </div>
+            <ul class="key-list">
+              <li>口訣「<strong>主詞是銀行</strong>」：</li>
+              <li><strong>本行買入</strong>：銀行向客戶 <span class="cloze" onclick="reveal(this)">買外幣</span> 的價格（外幣換回臺幣看這欄）。</li>
+              <li><strong>本行賣出</strong>：銀行 <span class="cloze" onclick="reveal(this)">賣外幣</span> 給客戶的價格（拿臺幣買外幣看這欄）。</li>
+            </ul>
+          </div>
         </div>
       </div>
 
@@ -570,7 +684,10 @@
       <div class="widget">
         <div class="table-toolbar">
           <div class="widget-title" style="margin:0;">匯率升貶值比較總表（考前必背）</div>
-          <button class="mask-mode-btn" id="btn-mask-fxTable" type="button" onclick="toggleMaskMode('fxTable')">🎓 進入翻牌背誦模式</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="send-note-btn" type="button" onclick="sendTableToNotes('fxTable', '5-3 匯率升貶值比較總表')">📝 傳送到麥麥筆記</button>
+            <button class="mask-mode-btn" id="btn-mask-fxTable" type="button" onclick="toggleMaskMode('fxTable')">🎓 進入翻牌背誦模式</button>
+          </div>
         </div>
         <div class="table-wrap">
           <table class="cmp-table" id="fxTable">
@@ -602,37 +719,55 @@
         <div class="sec-title-left"><span class="badge">觀念檢測</span> <span>3 題課本核心快篩</span></div>
       </div>
 
-      <div class="quiz-item" data-ans="D">
+      <div class="quiz-item" data-qid="civ_b5l5_q1" data-ans="D">
         <div class="quiz-q">1. 菜農將種好的高麗菜賣掉換成現金，避免菜放久腐壞，並把錢存起來留待未來使用。這主要展現貨幣的哪一項功能？</div>
         <div class="quiz-opts">
-          <button class="opt-btn" onclick="checkQuiz(this, 'A')">(A) 交易媒介</button>
-          <button class="opt-btn" onclick="checkQuiz(this, 'B')">(B) 價值衡量</button>
-          <button class="opt-btn" onclick="checkQuiz(this, 'C')">(C) 債務清償</button>
-          <button class="opt-btn" onclick="checkQuiz(this, 'D')">(D) 價值儲存</button>
+          <button class="opt-btn" data-opt="A" onclick="checkQuiz(this, 'A')">(A) 交易媒介</button>
+          <button class="opt-btn" data-opt="B" onclick="checkQuiz(this, 'B')">(B) 價值衡量</button>
+          <button class="opt-btn" data-opt="C" onclick="checkQuiz(this, 'C')">(C) 債務清償</button>
+          <button class="opt-btn" data-opt="D" onclick="checkQuiz(this, 'D')">(D) 價值儲存</button>
         </div>
-        <div class="quiz-exp"><strong>解析：</strong>把易腐壞的物品換成貨幣保存財富、留待未來使用，就是「<strong>價值儲存</strong>」（選 D）。</div>
+        <div class="quiz-exp">
+          <div class="exp-line"><strong>(A) 錯誤：</strong>交易媒介是指直接拿貨幣當買賣支付工具，題目強調的是「存起來留待未來使用」。</div>
+          <div class="exp-line"><strong>(B) 錯誤：</strong>價值衡量是指幫商品標價、計算價值，與保存財富無關。</div>
+          <div class="exp-line"><strong>(C) 錯誤：</strong>債務清償是指用貨幣償還欠款或賠償，題目未涉及債務。</div>
+          <div class="exp-line"><strong>(D) 正確：</strong>將易腐壞的高麗菜換成貨幣保存財富、留待未來使用，即為「價值儲存」。</div>
+          <div class="quiz-actions"></div>
+        </div>
       </div>
 
-      <div class="quiz-item" data-ans="B">
-        <div class="quiz-q">2. 關於「儲值卡」與「信用卡」的比較，下列敘述何者<strong>正確</strong>？</div>
+      <div class="quiz-item" data-qid="civ_b5l5_q2" data-ans="B">
+        <div class="quiz-q">2. 關於「儲值卡」與「信用卡」的比較，下列敘述何者正確？</div>
         <div class="quiz-opts">
-          <button class="opt-btn" onclick="checkQuiz(this, 'A')">(A) 信用卡屬於法定貨幣，具有法償效力</button>
-          <button class="opt-btn" onclick="checkQuiz(this, 'B')">(B) 儲值卡是「先儲值、後消費」，信用卡是「先消費、後付款」</button>
-          <button class="opt-btn" onclick="checkQuiz(this, 'C')">(C) 信用卡綁定手機後，就具有完整的貨幣功能</button>
-          <button class="opt-btn" onclick="checkQuiz(this, 'D')">(D) 信用卡若未在截止日前全額還清，只需付最低應繳金額就不會產生利息</button>
+          <button class="opt-btn" data-opt="A" onclick="checkQuiz(this, 'A')">(A) 信用卡屬於法定貨幣，具有法償效力</button>
+          <button class="opt-btn" data-opt="B" onclick="checkQuiz(this, 'B')">(B) 儲值卡是「先儲值、後消費」，信用卡是「先消費、後付款」</button>
+          <button class="opt-btn" data-opt="C" onclick="checkQuiz(this, 'C')">(C) 信用卡綁定手機後，就具有完整的貨幣功能</button>
+          <button class="opt-btn" data-opt="D" onclick="checkQuiz(this, 'D')">(D) 信用卡若未在截止日前全額還清，只需付最低應繳金額就不會產生利息</button>
         </div>
-        <div class="quiz-exp"><strong>解析：</strong>塑膠貨幣與電子支付都不具完整貨幣功能，最終仍須以貨幣付款；信用卡未全額還清會產生高額循環利息。只有 <strong>(B)</strong> 正確！</div>
+        <div class="quiz-exp">
+          <div class="exp-line"><strong>(A) 錯誤：</strong>法定貨幣是由中央銀行發行的新臺幣；信用卡只是信用工具，不是貨幣。</div>
+          <div class="exp-line"><strong>(B) 正確：</strong>儲值卡須先存錢再扣款，信用卡則由銀行先代墊、帳單來再繳款。</div>
+          <div class="exp-line"><strong>(C) 錯誤：</strong>塑膠貨幣與行動支付皆不具有完整的貨幣功能，最終仍須以貨幣付款。</div>
+          <div class="exp-line"><strong>(D) 錯誤：</strong>未在截止日前「全額」還清款項，剩餘金額仍須支付高額循環利息。</div>
+          <div class="quiz-actions"></div>
+        </div>
       </div>
 
-      <div class="quiz-item" data-ans="A">
+      <div class="quiz-item" data-qid="civ_b5l5_q3" data-ans="A">
         <div class="quiz-q">3. 若匯率從「1 美元兌 30 元新臺幣」變成「1 美元兌 32 元新臺幣」，對臺灣的進出口貿易會有什麼影響？</div>
         <div class="quiz-opts">
-          <button class="opt-btn" onclick="checkQuiz(this, 'A')">(A) 新臺幣貶值，進口成本增加（不利進口），但有利出口</button>
-          <button class="opt-btn" onclick="checkQuiz(this, 'B')">(B) 新臺幣升值，進口成本減少（有利進口），但賺取外匯變少</button>
-          <button class="opt-btn" onclick="checkQuiz(this, 'C')">(C) 新臺幣貶值，臺灣人買國外商品更便宜（有利進口）</button>
-          <button class="opt-btn" onclick="checkQuiz(this, 'D')">(D) 新臺幣升值，外國人購買臺灣商品意願提高（有利出口）</button>
+          <button class="opt-btn" data-opt="A" onclick="checkQuiz(this, 'A')">(A) 新臺幣貶值，進口成本增加（不利進口），但有利出口</button>
+          <button class="opt-btn" data-opt="B" onclick="checkQuiz(this, 'B')">(B) 新臺幣升值，進口成本減少（有利進口），但賺取外匯變少</button>
+          <button class="opt-btn" data-opt="C" onclick="checkQuiz(this, 'C')">(C) 新臺幣貶值，臺灣人買國外商品更便宜（有利進口）</button>
+          <button class="opt-btn" data-opt="D" onclick="checkQuiz(this, 'D')">(D) 新臺幣升值，外國人購買臺灣商品意願提高（有利出口）</button>
         </div>
-        <div class="quiz-exp"><strong>解析：</strong>原本 30 元就能換 1 美元，現在要花 32 元才能換到，代表<strong>新臺幣貶值</strong>（美元升值）→ 進口商成本變高（不利進口），外國人用同樣美元能買更多臺灣貨（<strong>有利出口</strong>），選 <strong>(A)</strong>！</div>
+        <div class="quiz-exp">
+          <div class="exp-line"><strong>(A) 正確：</strong>換 1 美元從 30 元變 32 元代表新臺幣貶值，進口變貴（不利進口），外國人買臺灣貨變便宜（有利出口）。</div>
+          <div class="exp-line"><strong>(B) 錯誤：</strong>要花更多新臺幣才能換 1 美元，代表新臺幣是「貶值」而非升值。</div>
+          <div class="exp-line"><strong>(C) 錯誤：</strong>新臺幣貶值時，買國外商品需要更多臺幣，會變貴（不利進口）。</div>
+          <div class="exp-line"><strong>(D) 錯誤：</strong>新臺幣並非升值；且若新臺幣升值，外國人購買意願反而會降低（不利出口）。</div>
+          <div class="quiz-actions"></div>
+        </div>
       </div>
     </section>
 
@@ -725,12 +860,88 @@
     }
     document.getElementById("fxDetail").innerHTML = FX_DATA.base;
 
+    const WRONG_BOOK_URL = "https://b0987498500-ops.github.io/Miley-wrong-book/";
+    const NOTES_URL = "https://b0987498500-ops.github.io/Miley-notes/";
+    const PENDING_MISTAKES_KEY = "miley_notes_pending_mistakes_v1";
+
+    function openPortalToNotes(title, lines) {
+      const content = lines.join("\n");
+      const url = `${NOTES_URL}?action=add_note&stage=progress&subject=social&unit=${encodeURIComponent("公民 第五冊第5課")}&concept=${encodeURIComponent(title)}&title=${encodeURIComponent(title)}&content=${encodeURIComponent(content)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function sendBoxToNotes(btn, title) {
+      const box = btn.closest(".key-box");
+      if (!box) return;
+      const lines = Array.from(box.querySelectorAll("ul.key-list li")).map(li => li.innerText.replace(/\s+/g, " ").trim());
+      openPortalToNotes(title, lines);
+      btn.textContent = "✓ 已傳送";
+    }
+
+    function sendTableToNotes(tableId, title) {
+      const table = document.getElementById(tableId);
+      if (!table) return;
+      const headers = Array.from(table.querySelectorAll("thead th")).map(th => th.innerText.trim());
+      const lines = Array.from(table.querySelectorAll("tbody tr")).map(tr => {
+        const cells = Array.from(tr.querySelectorAll("td")).map(td => {
+          const real = td.querySelector(".cell-real-answer");
+          return (real ? real.innerText : td.innerText).replace(/\s+/g, " ").trim();
+        });
+        return cells.map((c, i) => `${headers[i] || ""}: ${c}`).join("｜");
+      });
+      openPortalToNotes(title, lines);
+    }
+
     function checkQuiz(btn, choice) {
       const item = btn.closest(".quiz-item");
       const ans = item.dataset.ans;
       item.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("correct", "wrong"));
       btn.classList.add(choice === ans ? "correct" : "wrong");
-      item.querySelector(".quiz-exp").classList.add("show");
+      const exp = item.querySelector(".quiz-exp");
+      exp.classList.add("show");
+      renderQuizActions(item);
+    }
+
+    function renderQuizActions(item) {
+      const actions = item.querySelector(".quiz-actions");
+      if (!actions) return;
+      const qid = item.dataset.qid;
+      actions.innerHTML = `<button type="button" class="send-wrong-btn" onclick="sendQuestionToWrongBook('${qid}', this)">📤 傳送到麥麥錯題網站</button>`;
+    }
+
+    function sendQuestionToWrongBook(qid, btn) {
+      const item = document.querySelector(`.quiz-item[data-qid="${qid}"]`);
+      if (!item) return;
+      const stem = item.querySelector(".quiz-q").innerText.trim();
+      const opts = Array.from(item.querySelectorAll(".opt-btn")).map(b => "○ " + b.innerText.trim()).join("\n");
+      const solution = Array.from(item.querySelectorAll(".exp-line")).map(l => l.innerText.trim()).join("\n");
+      const payload = {
+        sourceNoteQuizId: qid,
+        subject: "社會",
+        examPeriod: "公民 第五冊第5課",
+        errorReason: "觀念不懂",
+        concept: "貨幣與支付方式的演進",
+        stem: `${stem}\n\n${opts}`,
+        answer: item.dataset.ans,
+        solution: solution,
+        mistakeNote: "📘 來自【麥麥三模複習】公民 第五冊第 5 課"
+      };
+      try {
+        const raw = localStorage.getItem(PENDING_MISTAKES_KEY);
+        const list = raw ? JSON.parse(raw) : [];
+        const safe = Array.isArray(list) ? list : [];
+        if (!safe.some(x => x && x.sourceNoteQuizId === qid)) {
+          safe.push(payload);
+          localStorage.setItem(PENDING_MISTAKES_KEY, JSON.stringify(safe));
+        }
+      } catch (e) {}
+
+      const importUrl = `${WRONG_BOOK_URL}?importNoteQuiz=${encodeURIComponent(JSON.stringify(payload))}`;
+      const actions = item.querySelector(".quiz-actions");
+      actions.innerHTML = `
+        <span class="send-wrong-btn is-sent">✅ 已加入麥麥錯題網站</span>
+        <a class="go-link-btn" href="${importUrl}" target="_blank" rel="noopener noreferrer">🔗 前往麥麥錯題網站複習</a>
+      `;
     }
   </script>
 </body>
