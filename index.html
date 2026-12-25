@@ -622,6 +622,32 @@
       border-color: var(--warn);
       color: var(--warn);
     }
+
+    body.edit-mode tr[draggable="true"],
+    body.edit-mode .cal-cell[draggable="true"] {
+      cursor: grab;
+    }
+
+    tr.drag-over,
+    .cal-cell.drag-over {
+      outline: 2px dashed var(--accent);
+      background: var(--accent-soft) !important;
+    }
+
+    .today-item-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .today-item-check input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 3px;
+      accent-color: var(--success);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
   </style>
 </head>
 <body>
@@ -630,7 +656,6 @@
       <div class="header-top">
         <div>
           <h1>麥麥三模複習｜1～5 冊進度總控台</h1>
-          <div class="subtitle">12/28 開跑・僅排週一至週五・六日留白・九上三段進度自理</div>
         </div>
         <div class="header-actions">
           <a class="btn" href="./lesson-civ-b5l5.html" style="text-decoration:none;color:var(--civ-link, #7c3aed);">📖 試讀：公民第五冊第5課</a>
@@ -640,14 +665,23 @@
         </div>
       </div>
 
-      <div class="stats-grid" style="grid-template-columns: 1fr;">
+      <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
         <div class="stat-card">
           <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
-            <span class="stat-label">複習進度完成率</span>
-            <span class="stat-value" id="progressText" style="margin:0;font-size:1.1rem;">0 / 36 天 (0%)</span>
+            <span class="stat-label">全部複習完成率</span>
+            <span class="stat-value" id="progressText" style="margin:0;font-size:1.08rem;">0 / 36 天 (0%)</span>
           </div>
           <div class="progress-bar-wrap">
             <div class="progress-bar-fill" id="progressFill"></div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
+            <span class="stat-label">今日目標完成率</span>
+            <span class="stat-value" id="todayProgressText" style="margin:0;font-size:1.08rem;">0 / 1 科 (0%)</span>
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" id="todayProgressFill"></div>
           </div>
         </div>
       </div>
@@ -660,7 +694,7 @@
     </nav>
 
     <div class="swap-banner" id="swapBanner">
-      <span id="swapStatusText">🔀 調整進度模式已開啟：請在下方點選「任意兩天」即可對調當天要讀的科目與進度。</span>
+      <span id="swapStatusText">🔀 調整進度模式已開啟：可直接「拖曳」任一天到另一天放開，或「依序點選兩天」對調進度。</span>
       <button class="btn" id="resetScheduleBtn" type="button">↩️ 恢復預設進度</button>
     </div>
 
@@ -869,6 +903,7 @@
     const NOTE_KEY = "maimai_review_notes_v1";
     const THEME_KEY = "maimai_theme_v1";
     const SCHED_KEY = "maimai_schedule_items_v1";
+    const SUBCHECK_KEY = "maimai_subcheck_v1";
 
     const DEFAULT_ITEMS = Object.fromEntries([...PHASE_1, ...PHASE_2].map(d => [d.id, JSON.parse(JSON.stringify(d.items))]));
 
@@ -891,30 +926,32 @@
     loadScheduleOverrides();
 
     let doneMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    let subCheckMap = JSON.parse(localStorage.getItem(SUBCHECK_KEY) || "{}");
     let notes = JSON.parse(localStorage.getItem(NOTE_KEY) || "[]");
     let currentFilter = "all";
     let hideDone = false;
     let editMode = false;
     let swapSourceId = null;
+    let dragSourceId = null;
 
     function saveDone() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(doneMap));
+      localStorage.setItem(SUBCHECK_KEY, JSON.stringify(subCheckMap));
     }
 
-    function renderTodayCard() {
-      const card = document.getElementById("todayCard");
+    function getTargetDayInfo() {
       const now = new Date();
       const mm = String(now.getMonth() + 1).padStart(2, "0");
       const dd = String(now.getDate()).padStart(2, "0");
       const todayId = `${mm}-${dd}`;
       const todayDay = ALL_DAYS.find(d => d.id === todayId);
+      const targetDay = todayDay || ALL_DAYS.find(d => !doneMap[d.id]) || ALL_DAYS[0];
+      return { now, todayDay, targetDay, isExactToday: !!todayDay };
+    }
 
-      let targetDay = todayDay;
-      let isExactToday = !!todayDay;
-      if (!targetDay) {
-        targetDay = ALL_DAYS.find(d => !doneMap[d.id]) || ALL_DAYS[0];
-      }
-
+    function renderTodayCard() {
+      const card = document.getElementById("todayCard");
+      const { now, targetDay, isExactToday } = getTargetDayInfo();
       const isDone = !!doneMap[targetDay.id];
       const heading = isExactToday
         ? `📅 今日要讀的章節（${targetDay.date}）`
@@ -925,11 +962,22 @@
           <div class="today-title">${heading}</div>
           <label class="toggle-label" style="font-weight:700;color:var(--text);">
             <input type="checkbox" class="day-check" data-id="${targetDay.id}" ${isDone ? "checked" : ""} />
-            ${isDone ? "✅ 已完成" : "標記完成"}
+            ${isDone ? "✅ 本日全部完成" : "標記本日完成"}
           </label>
         </div>
         <div class="today-items">
-          ${targetDay.items.map(item => `<div class="today-item-box">${renderItemCell(item)}</div>`).join("")}
+          ${targetDay.items.map((item, idx) => {
+            const subKey = `${targetDay.id}__${idx}`;
+            const subDone = isDone || !!subCheckMap[subKey];
+            return `
+              <div class="today-item-box">
+                <div class="today-item-check">
+                  <input type="checkbox" class="sub-check" data-day="${targetDay.id}" data-idx="${idx}" ${subDone ? "checked" : ""} aria-label="標記此科完成" />
+                  <div style="flex:1;">${renderItemCell(item)}</div>
+                </div>
+              </div>
+            `;
+          }).join("")}
         </div>
       `;
     }
@@ -942,6 +990,15 @@
       const pct = Math.round((completed / total) * 100);
       document.getElementById("progressText").textContent = `${completed} / ${total} 天 (${pct}%)`;
       document.getElementById("progressFill").style.width = `${pct}%`;
+
+      const { targetDay } = getTargetDayInfo();
+      const tTotal = targetDay.items.length;
+      const tDone = doneMap[targetDay.id]
+        ? tTotal
+        : targetDay.items.filter((_, idx) => !!subCheckMap[`${targetDay.id}__${idx}`]).length;
+      const tPct = tTotal ? Math.round((tDone / tTotal) * 100) : 0;
+      document.getElementById("todayProgressText").textContent = `${tDone} / ${tTotal} 科 (${tPct}%)`;
+      document.getElementById("todayProgressFill").style.width = `${tPct}%`;
     }
 
     function renderItemCell(item) {
@@ -970,6 +1027,8 @@
 
       PHASE_1.filter(matchesFilter).forEach(day => {
         const tr = document.createElement("tr");
+        tr.dataset.id = day.id;
+        if (editMode) tr.setAttribute("draggable", "true");
         if (doneMap[day.id]) tr.classList.add("done-row");
         if (swapSourceId === day.id) tr.classList.add("swap-selected");
         tr.innerHTML = `
@@ -983,6 +1042,8 @@
 
       PHASE_2.filter(matchesFilter).forEach(day => {
         const tr = document.createElement("tr");
+        tr.dataset.id = day.id;
+        if (editMode) tr.setAttribute("draggable", "true");
         if (doneMap[day.id]) tr.classList.add("done-row");
         if (swapSourceId === day.id) tr.classList.add("swap-selected");
         tr.innerHTML = `
@@ -1000,6 +1061,21 @@
       updateProgress();
     }
 
+    function swapTwoDays(id1, id2) {
+      if (!id1 || !id2 || id1 === id2) return;
+      const d1 = ALL_DAYS.find(x => x.id === id1);
+      const d2 = ALL_DAYS.find(x => x.id === id2);
+      if (d1 && d2) {
+        const temp = d1.items;
+        d1.items = d2.items;
+        d2.items = temp;
+        saveScheduleOverrides();
+        document.getElementById("swapStatusText").textContent = `✅ 已將「${d1.date}」與「${d2.date}」的進度對調完成！`;
+      }
+      swapSourceId = null;
+      renderTables();
+    }
+
     function handleSwapClick(dayId) {
       if (!editMode) return;
       const statusEl = document.getElementById("swapStatusText");
@@ -1007,22 +1083,14 @@
         swapSourceId = dayId;
         const d = ALL_DAYS.find(x => x.id === dayId);
         statusEl.textContent = `已選取「${d.date}（${d.items.map(i => i.subj).join("、")}）」，請再點選另一天即可完成對調！`;
+        renderTables();
       } else if (swapSourceId === dayId) {
         swapSourceId = null;
-        statusEl.textContent = "🔀 調整進度模式已開啟：請在下方點選「任意兩天」即可對調當天要讀的科目與進度。";
+        statusEl.textContent = "🔀 調整進度模式已開啟：可直接「拖曳」任一天到另一天放開，或「依序點選兩天」對調進度。";
+        renderTables();
       } else {
-        const d1 = ALL_DAYS.find(x => x.id === swapSourceId);
-        const d2 = ALL_DAYS.find(x => x.id === dayId);
-        if (d1 && d2) {
-          const temp = d1.items;
-          d1.items = d2.items;
-          d2.items = temp;
-          saveScheduleOverrides();
-          statusEl.textContent = `✅ 已將「${d1.date}」與「${d2.date}」的進度對調完成！`;
-        }
-        swapSourceId = null;
+        swapTwoDays(swapSourceId, dayId);
       }
-      renderTables();
     }
 
     const WEEKS = [
@@ -1053,7 +1121,7 @@
             const shortDate = d.date.split(" ")[0];
             const subjs = [...new Set(d.items.map(i => i.subj))];
             td.innerHTML = `
-              <div class="cal-cell ${isDone ? "is-done" : ""}" data-id="${d.id}" role="button" tabindex="0">
+              <div class="cal-cell ${isDone ? "is-done" : ""} ${swapSourceId === d.id ? "drag-over" : ""}" data-id="${d.id}" ${editMode ? 'draggable="true"' : ''} role="button" tabindex="0">
                 <div class="cal-date">
                   <span>${shortDate}</span>
                   <span>${isDone ? "✓ 已完成" : ""}</span>
@@ -1091,10 +1159,61 @@
     // Event listeners
     document.addEventListener("change", e => {
       if (e.target.classList.contains("day-check")) {
-        doneMap[e.target.dataset.id] = e.target.checked;
+        const dayId = e.target.dataset.id;
+        doneMap[dayId] = e.target.checked;
+        const d = ALL_DAYS.find(x => x.id === dayId);
+        if (d) {
+          d.items.forEach((_, idx) => {
+            subCheckMap[`${dayId}__${idx}`] = e.target.checked;
+          });
+        }
+        saveDone();
+        renderTables();
+      } else if (e.target.classList.contains("sub-check")) {
+        const dayId = e.target.dataset.day;
+        const idx = e.target.dataset.idx;
+        subCheckMap[`${dayId}__${idx}`] = e.target.checked;
+        const d = ALL_DAYS.find(x => x.id === dayId);
+        if (d) {
+          doneMap[dayId] = d.items.every((_, i) => !!subCheckMap[`${dayId}__${i}`]);
+        }
         saveDone();
         renderTables();
       }
+    });
+
+    // Drag & Drop swapping in editMode
+    document.addEventListener("dragstart", e => {
+      if (!editMode) return;
+      const target = e.target.closest("tr[data-id], .cal-cell[data-id]");
+      if (!target) return;
+      dragSourceId = target.dataset.id;
+      e.dataTransfer.effectAllowed = "move";
+    });
+
+    document.addEventListener("dragover", e => {
+      if (!editMode || !dragSourceId) return;
+      const target = e.target.closest("tr[data-id], .cal-cell[data-id]");
+      if (!target || target.dataset.id === dragSourceId) return;
+      e.preventDefault();
+      target.classList.add("drag-over");
+    });
+
+    document.addEventListener("dragleave", e => {
+      const target = e.target.closest("tr[data-id], .cal-cell[data-id]");
+      if (target) target.classList.remove("drag-over");
+    });
+
+    document.addEventListener("drop", e => {
+      if (!editMode || !dragSourceId) return;
+      const target = e.target.closest("tr[data-id], .cal-cell[data-id]");
+      if (!target) return;
+      e.preventDefault();
+      target.classList.remove("drag-over");
+      const targetId = target.dataset.id;
+      const src = dragSourceId;
+      dragSourceId = null;
+      swapTwoDays(src, targetId);
     });
 
     document.getElementById("weeklyBody").addEventListener("click", e => {
@@ -1182,6 +1301,7 @@
     document.getElementById("resetProgress").addEventListener("click", () => {
       if (confirm("確定要清除所有已完成的打勾紀錄嗎？")) {
         doneMap = {};
+        subCheckMap = {};
         saveDone();
         renderTables();
       }
