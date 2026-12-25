@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>試讀：公民 第五冊第 5 課（貨幣與支付方式的演進）</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-2: #f0f2f8;
+      --text: #1e2433;
+      --text-muted: #5c667d;
+      --border: #e2e6f0;
+      --accent: #7c3aed;
+      --accent-soft: #f3e8ff;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --warn: #d97706;
+      --warn-soft: #fef3c7;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(18, 28, 56, 0.05);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #10131c;
+        --surface: #181d2b;
+        --surface-2: #21283b;
+        --text: #eef1f8;
+        --text-muted: #9aa5be;
+        --border: #2c354c;
+        --accent: #a78bfa;
+        --accent-soft: #2e1f4d;
+        --success: #4ade80;
+        --success-soft: #143322;
+        --danger: #f87171;
+        --danger-soft: #450a0a;
+        --warn: #fbbf24;
+        --warn-soft: #362912;
+        --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #10131c;
+      --surface: #181d2b;
+      --surface-2: #21283b;
+      --text: #eef1f8;
+      --text-muted: #9aa5be;
+      --border: #2c354c;
+      --accent: #a78bfa;
+      --accent-soft: #2e1f4d;
+      --success: #4ade80;
+      --success-soft: #143322;
+      --danger: #f87171;
+      --danger-soft: #450a0a;
+      --warn: #fbbf24;
+      --warn-soft: #362912;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 20px 16px 70px;
+    }
+
+    .container { max-width: 920px; margin: 0 auto; }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    button.btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button.btn:hover, button.btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    header.hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    h1 { margin: 0 0 6px; font-size: 1.4rem; }
+    .hero p { margin: 0; color: var(--text-muted); font-size: 0.94rem; }
+
+    .unit-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .unit-nav a {
+      text-decoration: none;
+      padding: 6px 13px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+    }
+
+    .unit-nav a:hover { border-color: var(--accent); color: var(--accent); }
+
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+
+    .sec-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 14px;
+      font-size: 1.15rem;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .key-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .key-box {
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 13px 15px;
+      font-size: 0.92rem;
+    }
+
+    .key-box strong { display: block; margin-bottom: 4px; color: var(--accent); }
+
+    .cloze {
+      display: inline-block;
+      min-width: 68px;
+      padding: 1px 10px;
+      margin: 0 2px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      border: 1px dashed var(--accent);
+      color: transparent;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .cloze::before { content: "點我看答案"; color: var(--accent); font-size: 0.76rem; }
+    .cloze.revealed { color: var(--success); background: var(--success-soft); border-style: solid; border-color: var(--success); }
+    .cloze.revealed::before { content: ""; }
+
+    .widget {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    .widget-title { font-size: 0.92rem; font-weight: 700; margin: 0 0 10px; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+
+    .detail-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.92rem;
+    }
+
+    .fx-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .fx-card {
+      background: var(--surface-2);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+    }
+
+    .fx-good { color: var(--success); font-weight: 700; }
+    .fx-bad { color: var(--danger); font-weight: 700; }
+
+    table.cmp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    table.cmp-table th, table.cmp-table td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    table.cmp-table th { color: var(--text-muted); font-size: 0.8rem; }
+
+    .quiz-item {
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      margin-bottom: 14px;
+    }
+
+    .quiz-q { font-weight: 700; margin-bottom: 10px; }
+    .quiz-opts { display: grid; gap: 8px; }
+
+    .opt-btn {
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .opt-btn:hover { border-color: var(--accent); }
+    .opt-btn.correct { background: var(--success-soft); border-color: var(--success); color: var(--success); font-weight: 700; }
+    .opt-btn.wrong { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+
+    .quiz-exp {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--surface);
+      font-size: 0.88rem;
+      border-left: 4px solid var(--accent);
+    }
+    .quiz-exp.show { display: block; }
+
+    .hanlin-box {
+      background: var(--warn-soft);
+      border: 1px solid var(--warn);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+    }
+    .hanlin-box h2 { margin: 0 0 8px; font-size: 1.08rem; color: var(--warn); }
+    .hanlin-box ul { margin: 8px 0 0; padding-left: 20px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <a class="back-link" href="./index.html">← 回到複習進度總控台</a>
+      <div class="topbar-right">
+        <span class="pill">公民 第五冊第 5 課</span>
+        <button class="btn" id="themeToggle" type="button">切換深/淺色</button>
+      </div>
+    </div>
+
+    <header class="hero">
+      <h1>公民 第五冊第 5 課：貨幣與支付方式的演進</h1>
+      <p>100% 對齊課本 5-1～5-3 重點，先點開挖空與互動匯率模擬器把觀念弄懂，再做下方 3 題快篩檢測！</p>
+      <nav class="unit-nav">
+        <a href="#s1">5-1 貨幣的出現</a>
+        <a href="#s2">5-2 常見的支付方式</a>
+        <a href="#s3">5-3 國際貿易支付工具</a>
+        <a href="#quiz">✅ 3 題觀念檢測</a>
+        <a href="#hanlin">🎯 翰林刷題指引</a>
+      </nav>
+    </header>
+
+    <!-- 5-1 -->
+    <section class="card" id="s1">
+      <h2 class="sec-title"><span class="badge">5-1</span> 貨幣的出現（演進・價值・四大功能）</h2>
+      <div class="key-grid">
+        <div class="key-box">
+          <strong>1. 貨幣的演進過程</strong>
+          • <strong>以物易物</strong>：不易找到交換對象、缺乏衡量標準。<br>
+          • <strong>商品貨幣</strong>：貝殼、白銀、黃金（本身即商品，不易變質、可細分）。<br>
+          • <strong>法定貨幣</strong>：政府以法令強制規定價值，我國由 <span class="cloze" onclick="reveal(this)">中央銀行</span>（「銀行的銀行」）發行新臺幣。
+        </div>
+        <div class="key-box">
+          <strong>2. 貨幣的價值（升值 vs. 貶值）</strong>
+          取決於能買到的商品數量：<br>
+          • 相同金額能買到的東西變多 → 貨幣 <span class="cloze" onclick="reveal(this)">升值</span>。<br>
+          • 相同金額能買到的東西變少 → 貨幣 <span class="cloze" onclick="reveal(this)">貶值</span>（若發行過多會造成物價上漲，如辛巴威 100 兆紙鈔）。
+        </div>
+      </div>
+
+      <div class="widget">
+        <div class="widget-title">互動記憶卡：點選「貨幣四大功能」，秒分生活情境</div>
+        <div class="btn-row" id="funcTabs">
+          <button class="btn active" type="button" onclick="showFunc(0, this)">① 交易媒介</button>
+          <button class="btn" type="button" onclick="showFunc(1, this)">② 價值衡量</button>
+          <button class="btn" type="button" onclick="showFunc(2, this)">③ 價值儲存</button>
+          <button class="btn" type="button" onclick="showFunc(3, this)">④ 債務清償</button>
+        </div>
+        <div class="detail-box" id="funcDetail"></div>
+      </div>
+    </section>
+
+    <!-- 5-2 -->
+    <section class="card" id="s2">
+      <h2 class="sec-title"><span class="badge">5-2</span> 市場上常見的支付方式（塑膠貨幣與電子支付）</h2>
+      <div class="key-grid">
+        <div class="key-box">
+          <strong>儲值卡 vs. 信用卡（超愛考對比！）</strong>
+          • <strong>儲值卡</strong>（如悠遊卡）：<span class="cloze" onclick="reveal(this)">先儲值，後消費</span>，餘額不足無法交易。<br>
+          • <strong>信用卡</strong>：<span class="cloze" onclick="reveal(this)">先消費，後付款</span>，由發卡銀行先代墊，逾期未繳清需付高額循環利息。
+        </div>
+        <div class="key-box">
+          <strong>必考觀念陷阱！</strong>
+          儲值卡、信用卡與綁定手機的行動支付，<strong>皆 <span class="cloze" onclick="reveal(this)">不具有</span> 完整的貨幣功能</strong>，它們只是支付方式的轉變，最終仍須以貨幣（新臺幣）完成付款！
+        </div>
+      </div>
+
+      <div class="widget">
+        <div class="widget-title">一張表搞懂三種支付方式</div>
+        <table class="cmp-table">
+          <thead>
+            <tr><th>工具</th><th>付款時機</th><th>是不是真正貨幣？</th><th>注意事項</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>現金（新臺幣）</strong></td><td>當場付款</td><td>✅ 是（法定貨幣）</td><td>由中央銀行發行，具有法償效力</td></tr>
+            <tr><td><strong>儲值卡（悠遊卡）</strong></td><td>先儲值，後消費</td><td>❌ 否（支付工具）</td><td>餘額不足即無法使用</td></tr>
+            <tr><td><strong>信用卡</strong></td><td>先消費，後付款</td><td>❌ 否（信用工具）</td><td>未在截止日前全額還清須付高額利息</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5-3 -->
+    <section class="card" id="s3">
+      <h2 class="sec-title"><span class="badge">5-3</span> 國際貿易的支付工具（外幣・銀行匯率・升貶值影響）</h2>
+      <div class="key-grid">
+        <div class="key-box">
+          <strong>1. 誰會買外幣？誰會賣外幣？</strong>
+          • <strong>購買外幣者</strong>：想買國外商品的 <span class="cloze" onclick="reveal(this)">進口商</span>、出國旅遊/求學者。<br>
+          • <strong>出售外幣者</strong>：賣商品到國外的 <span class="cloze" onclick="reveal(this)">出口商</span>、來臺旅遊/求學者。
+        </div>
+        <div class="key-box">
+          <strong>2. 銀行匯率告示牌怎麼看？</strong>
+          記住口訣「<strong>主詞是銀行</strong>」：<br>
+          • <strong>本行買入</strong>：銀行向客戶買外幣的價格（你把外幣換回臺幣時看這欄）。<br>
+          • <strong>本行賣出</strong>：銀行賣外幣給客戶的價格（你拿臺幣買外幣時看這欄）。
+        </div>
+      </div>
+
+      <div class="widget">
+        <div class="widget-title">互動匯率模擬器：假設購買 US$1,000 的國外商品，點點看匯率怎麼影響進出口！</div>
+        <div class="btn-row" id="fxTabs">
+          <button class="btn" type="button" onclick="showFx('up', this)">▲ 新臺幣升值（1 美元 = 29 元）</button>
+          <button class="btn active" type="button" onclick="showFx('base', this)">基準（1 美元 = 30 元）</button>
+          <button class="btn" type="button" onclick="showFx('down', this)">▼ 新臺幣貶值（1 美元 = 31 元）</button>
+        </div>
+        <div class="detail-box" id="fxDetail"></div>
+      </div>
+    </section>
+
+    <!-- 3 題檢測 -->
+    <section class="card" id="quiz">
+      <h2 class="sec-title"><span class="badge">觀念檢測</span> 3 題課本核心快篩</h2>
+
+      <div class="quiz-item" data-ans="D">
+        <div class="quiz-q">1. 菜農將種好的高麗菜賣掉換成現金，避免菜放久腐壞，並把錢存起來留待未來使用。這主要展現貨幣的哪一項功能？</div>
+        <div class="quiz-opts">
+          <button class="opt-btn" onclick="checkQuiz(this, 'A')">(A) 交易媒介</button>
+          <button class="opt-btn" onclick="checkQuiz(this, 'B')">(B) 價值衡量</button>
+          <button class="opt-btn" onclick="checkQuiz(this, 'C')">(C) 債務清償</button>
+          <button class="opt-btn" onclick="checkQuiz(this, 'D')">(D) 價值儲存</button>
+        </div>
+        <div class="quiz-exp"><strong>解析：</strong>把易腐壞的物品換成貨幣保存財富、留待未來使用，就是「<strong>價值儲存</strong>」（選 D）。</div>
+      </div>
+
+      <div class="quiz-item" data-ans="B">
+        <div class="quiz-q">2. 關於「儲值卡」與「信用卡」的比較，下列敘述何者<strong>正確</strong>？</div>
+        <div class="quiz-opts">
+          <button class="opt-btn" onclick="checkQuiz(this, 'A')">(A) 信用卡屬於法定貨幣，具有法償效力</button>
+          <button class="opt-btn" onclick="checkQuiz(this, 'B')">(B) 儲值卡是「先儲值、後消費」，信用卡是「先消費、後付款」</button>
+          <button class="opt-btn" onclick="checkQuiz(this, 'C')">(C) 信用卡綁定手機後，就具有完整的貨幣功能</button>
+          <button class="opt-btn" onclick="checkQuiz(this, 'D')">(D) 信用卡若未在截止日前全額還清，只需付最低應繳金額就不會產生利息</button>
+        </div>
+        <div class="quiz-exp"><strong>解析：</strong>塑膠貨幣與電子支付都不具完整貨幣功能，最終仍須以貨幣付款；信用卡未全額還清會產生高額循環利息。只有 <strong>(B)</strong> 正確！</div>
+      </div>
+
+      <div class="quiz-item" data-ans="A">
+        <div class="quiz-q">3. 若匯率從「1 美元兌 30 元新臺幣」變成「1 美元兌 32 元新臺幣」，對臺灣的進出口貿易會有什麼影響？</div>
+        <div class="quiz-opts">
+          <button class="opt-btn" onclick="checkQuiz(this, 'A')">(A) 新臺幣貶值，進口成本增加（不利進口），但有利出口</button>
+          <button class="opt-btn" onclick="checkQuiz(this, 'B')">(B) 新臺幣升值，進口成本減少（有利進口），但賺取外匯變少</button>
+          <button class="opt-btn" onclick="checkQuiz(this, 'C')">(C) 新臺幣貶值，臺灣人買國外商品更便宜（有利進口）</button>
+          <button class="opt-btn" onclick="checkQuiz(this, 'D')">(D) 新臺幣升值，外國人購買臺灣商品意願提高（有利出口）</button>
+        </div>
+        <div class="quiz-exp"><strong>解析：</strong>原本 30 元就能換 1 美元，現在要花 32 元才能換到，代表<strong>新臺幣貶值</strong>（美元升值）→ 進口商成本變高（不利進口），外國人用同樣美元能買更多臺灣貨（<strong>有利出口</strong>），選 <strong>(A)</strong>！</div>
+      </div>
+    </section>
+
+    <section class="hanlin-box" id="hanlin">
+      <h2>🎯 下一步：前往「翰林雲端學院」刷題驗證</h2>
+      <ul>
+        <li><strong>公民</strong>：勾選 <strong>第 5 回 經濟生活</strong> 中對應「貨幣、支付工具與匯率」的小節</li>
+      </ul>
+    </section>
+  </div>
+
+  <script>
+    const THEME_KEY = "maimai_theme_v1";
+    const savedTheme = localStorage.getItem(THEME_KEY);
+    if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
+
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const root = document.documentElement;
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      localStorage.setItem(THEME_KEY, next);
+    });
+
+    function reveal(el) { el.classList.toggle("revealed"); }
+
+    const FUNC_DATA = [
+      "<strong>① 交易媒介（最主要的功能）</strong>：以貨幣作為買賣行為的支付工具，不用像以物易物一樣找不到交換對象。<br><em>課本例子：問店家多少錢後，拿出現金買飲料結帳。</em>",
+      "<strong>② 價值衡量</strong>：以貨幣作為計價單位，讓不同商品與勞務有一致性的衡量標準。<br><em>課本例子：文具店架上的筆標價 50 元、60 元、10 元。</em>",
+      "<strong>③ 價值儲存</strong>：將個人財富以貨幣保存起來，避免物品隨著時間腐壞或折損，可留待未來使用。<br><em>課本例子：把種好的高麗菜賣掉換錢，就不怕菜放久壞掉。</em>",
+      "<strong>④ 債務清償</strong>：以貨幣作為計算及清償債務的工具。<br><em>課本例子：「抱歉弄丟您的筆電，我用現金賠償您……」</em>"
+    ];
+    function showFunc(idx, btn) {
+      document.querySelectorAll("#funcTabs .btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("funcDetail").innerHTML = FUNC_DATA[idx];
+    }
+    document.getElementById("funcDetail").innerHTML = FUNC_DATA[0];
+
+    const FX_DATA = {
+      up: `
+        <div><strong>新臺幣升值（美元貶值）：1 美元 ＝ 29 元新臺幣</strong></div>
+        <div>買 US$1,000 商品只需花費 <strong>NT$29,000</strong>（比原本省下 1,000 元！）</div>
+        <div class="fx-grid">
+          <div class="fx-card">進口商／出國旅遊：進口成本減少 → <span class="fx-good">有利進口</span></div>
+          <div class="fx-card">出口商／外國買家：外國人要花較多錢才買得到臺灣貨 → <span class="fx-bad">不利出口</span></div>
+        </div>
+      `,
+      base: `
+        <div><strong>基準匯率：1 美元 ＝ 30 元新臺幣</strong></div>
+        <div>購買 US$1,000 商品需花費 <strong>NT$30,000</strong>。請點選左邊「升值」或右邊「貶值」觀察變化！</div>
+      `,
+      down: `
+        <div><strong>新臺幣貶值（美元升值）：1 美元 ＝ 31 元新臺幣</strong></div>
+        <div>買 US$1,000 商品要花費 <strong>NT$31,000</strong>（比原本多花 1,000 元！）</div>
+        <div class="fx-grid">
+          <div class="fx-card">進口商／出國旅遊：進口成本增加 → <span class="fx-bad">不利進口</span></div>
+          <div class="fx-card">出口商／外國買家：外國人用較少錢就能買到臺灣貨 → <span class="fx-good">有利出口</span></div>
+        </div>
+      `
+    };
+    function showFx(key, btn) {
+      document.querySelectorAll("#fxTabs .btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("fxDetail").innerHTML = FX_DATA[key];
+    }
+    document.getElementById("fxDetail").innerHTML = FX_DATA.base;
+
+    function checkQuiz(btn, choice) {
+      const item = btn.closest(".quiz-item");
+      const ans = item.dataset.ans;
+      item.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("correct", "wrong"));
+      btn.classList.add(choice === ans ? "correct" : "wrong");
+      item.querySelector(".quiz-exp").classList.add("show");
+    }
+  </script>
+</body>
+</html>

@@ -37,10 +37,12 @@
         --warn: #fbbf24;
         --warn-soft: #362912;
         --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+        --civ-link: #c4b5fd;
       }
     }
 
     :root[data-theme="dark"] {
+      --civ-link: #c4b5fd;
       --bg: #10131c;
       --surface: #181d2b;
       --surface-2: #21283b;
@@ -544,8 +546,7 @@
           <div class="subtitle">12/28 開跑・僅排週一至週五・六日留白・九上三段進度自理</div>
         </div>
         <div class="header-actions">
-          <a class="btn" href="./lesson-soc-b5l5.html" style="text-decoration:none;background:var(--accent);color:#fff;border-color:var(--accent);">📖 試讀：社會第五冊第5課</a>
-          <a class="btn" href="./lesson-1228-math.html" style="text-decoration:none;">📐 試讀：數學 1～5 單元</a>
+          <a class="btn" href="./lesson-civ-b5l5.html" style="text-decoration:none;color:var(--civ-link, #7c3aed);">📖 試讀：公民第五冊第5課</a>
           <button class="btn" id="themeToggle" type="button">切換深/淺色</button>
           <button class="btn" id="resetProgress" type="button">重置打勾紀錄</button>
         </div>
