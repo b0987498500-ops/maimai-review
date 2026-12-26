@@ -50,6 +50,11 @@ window.LESSONS["12-28"] = {
       ],
       diagrams: [
         {
+          title: "科學記號小數點移動方向卡通插圖",
+          caption: "記憶口訣：大於 10 往左移（指數＋），介於 0～1 往右移（指數－），前面數字一定要滿足 1 ≤ a < 10！",
+          img: "./assets/math-sci.jpg"
+        },
+        {
           title: "數線距離、中點與負號陷阱卡通插圖",
           caption: "記憶口訣：兩點距離永遠是 |a - b|；(-2)⁴ = +16 但 -2⁴ = -16！",
           img: "./assets/math-numline.jpg"
