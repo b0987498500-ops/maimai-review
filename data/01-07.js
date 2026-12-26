@@ -177,6 +177,62 @@ window.LESSONS["01-07"] = {
       ]
     }
   ],
+  interactives: [
+    {
+      type: "slider_sim",
+      mode: "geo_timezone",
+      title: "世界時區與時差計算模擬器（臺北 東經 120° 出發）",
+      tag: "拖曳經度",
+      sliders: [
+        { key: "lon", label: "目標經度 (-西/+東)", min: -180, max: 180, step: 15, init: 0, unit: "°" }
+      ]
+    },
+    {
+      type: "slider_sim",
+      mode: "geo_elevation",
+      title: "高度與氣溫變化（垂直遞減率 -6°C/1000m）模擬器",
+      tag: "拖曳海拔",
+      sliders: [
+        { key: "alt", label: "海拔高度", min: 0, max: 4000, step: 250, init: 2000, unit: " m" }
+      ]
+    },
+    {
+      type: "classifier",
+      title: "臺灣主要離島地質成因（火山島／大陸島／珊瑚礁島）",
+      tag: "點擊分類",
+      buckets: ["火山島", "大陸島", "珊瑚礁島"],
+      items: [
+        { label: "澎湖群島（玄武岩）", bucket: 0, note: "海底裂隙玄武岩噴發" },
+        { label: "金門、馬祖（花崗岩）", bucket: 1, note: "原與中國大陸相連" },
+        { label: "屏東小琉球", bucket: 2, note: "珊瑚礁隆起形成" },
+        { label: "綠島、蘭嶼（安山岩）", bucket: 0, note: "菲律賓海板塊火山噴發" },
+        { label: "龜山島、基隆嶼", bucket: 0, note: "火山島嶼" },
+        { label: "東沙島、太平島", bucket: 2, note: "南海珊瑚礁島" }
+      ]
+    },
+    {
+      type: "classifier",
+      title: "臺灣四大降水類型與季節成因分類箱",
+      tag: "點擊分類",
+      buckets: ["地形雨", "梅雨 (鋒面雨)", "對流雨 (西北雨)", "颱風雨"],
+      items: [
+        { label: "基隆、宜蘭冬季陰雨綿綿", bucket: 0, note: "東北季風受山脈抬升" },
+        { label: "5～6 月冷暖氣團滯留", bucket: 1, note: "梅雨季，水庫重要水源" },
+        { label: "夏季午後雷陣雨、雨勢急促", bucket: 2, note: "地面受熱強烈對流" },
+        { label: "7～9 月熱帶低氣壓豪雨", bucket: 3, note: "中南部水庫主力儲水來源" }
+      ]
+    },
+    {
+      type: "builder",
+      title: "等高線地形圖與臺灣人口／產業轉型快篩",
+      tag: "圖表判讀",
+      prompts: [
+        { stem: "等高線呈 V 字形，且 V 字尖端指向「海拔較高處」，這是什麼地形？", choices: ["山脊（分水嶺）", "山谷（可能有溪流）", "鞍部"], ans: 1, exp: "V 尖向高＝山谷（溪流所在）；V 尖向低＝山脊。" },
+        { stem: "在相同圖幅大小下，1：5,000 與 1：50,000 地圖何者比例尺較大、畫得較詳細？", choices: ["1：5,000", "1：50,000", "一樣大"], ans: 0, exp: "分母越小比例尺越大，範圍小但細節清楚。" },
+        { stem: "高雄加工出口區、十大建設重工業、新竹科學園區分別屬於哪一級產業？", choices: ["第一級產業", "第二級產業", "第三級產業"], ans: 1, exp: "製造業與科技代工皆屬於第二級產業。" }
+      ]
+    }
+  ],
   quiz: [
     {
       question: "小美在臺北（東經 120°，UTC+8）於星期日晚上 20:00 撥打視訊電話給在英國倫敦（經度 0°，UTC+0）留學的姊姊。請問倫敦當地現在是星期幾幾點？",

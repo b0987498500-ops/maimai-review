@@ -242,6 +242,7 @@ window.LESSONS = window.LESSONS || {};
     document.getElementById("topPill").textContent = `${activeLesson.date}・${activeLesson.subj} ${activeLesson.unit}`;
 
     const navHtml = activeLesson.sections.map(s => `<a href="#${s.id}">${s.badge} ${s.title}</a>`).join("")
+      + ((activeLesson.interactives && activeLesson.interactives.length) ? `<a href="#interactives">🎮 互動實驗室 (${activeLesson.interactives.length})</a>` : "")
       + `<a href="#quiz">✅ 觀念檢測</a><a href="#hanlin">🎯 翰林刷題</a>`;
 
     const sectionsHtml = activeLesson.sections.map(sec => {
@@ -344,6 +345,15 @@ window.LESSONS = window.LESSONS || {};
 
     const hanlinHtml = (activeLesson.hanlin || []).map(h => `<li>${h}</li>`).join("");
 
+    const interHtml = (activeLesson.interactives && activeLesson.interactives.length)
+      ? `<section class="card interactive-lab" id="interactives">
+           <div class="sec-title">
+             <div class="sec-title-left"><span class="badge">互動式教材</span> <span>動手操作實驗室（共 ${activeLesson.interactives.length} 個互動工具）</span></div>
+           </div>
+           <div id="interactiveRoot"></div>
+         </section>`
+      : "";
+
     root.innerHTML = `
       <header class="hero">
         <h1>${activeLesson.date}｜${activeLesson.subj} ${activeLesson.unit}</h1>
@@ -351,6 +361,7 @@ window.LESSONS = window.LESSONS || {};
         <nav class="unit-nav">${navHtml}</nav>
       </header>
       ${sectionsHtml}
+      ${interHtml}
       <section class="card" id="quiz">
         <div class="sec-title">
           <div class="sec-title-left"><span class="badge">觀念與細節檢測</span> <span>${(activeLesson.quiz || []).length} 題易錯細節快篩</span></div>
@@ -362,6 +373,10 @@ window.LESSONS = window.LESSONS || {};
         <ul>${hanlinHtml}</ul>
       </section>
     `;
+
+    if (window.renderInteractives && activeLesson.interactives) {
+      window.renderInteractives(activeLesson.interactives, document.getElementById("interactiveRoot"));
+    }
   }
 
   document.addEventListener("DOMContentLoaded", renderLesson);

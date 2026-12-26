@@ -228,6 +228,53 @@ window.LESSONS["01-06"] = {
       ]
     }
   ],
+  interactives: [
+    {
+      type: "punnett",
+      mode: "pea",
+      title: "孟德爾豌豆高矮莖 (TT / Tt / tt) 棋盤方格模擬器",
+      tag: "遺傳實驗",
+    },
+    {
+      type: "punnett",
+      mode: "abo",
+      title: "人類 ABO 血型遺傳 (Iᴬ / Iᴮ / i) 棋盤方格模擬器",
+      tag: "血型模擬",
+    },
+    {
+      type: "slider_sim",
+      mode: "bio_energy",
+      title: "生態系能量金字塔（10% 遞減法則）互動模擬器",
+      tag: "拖曳能量",
+      sliders: [
+        { key: "e0", label: "生產者總能量", min: 1000, max: 10000, step: 1000, init: 5000, unit: " kcal" }
+      ]
+    },
+    {
+      type: "sorter",
+      title: "植物界四大類群「演化順序」由低等到高等排排看",
+      tag: "演化排序",
+      items: [
+        "① 蘚苔植物（無維管束、無真根莖葉，孢子繁殖）",
+        "② 蕨類植物（有維管束、有根莖葉，仍靠孢子）",
+        "③ 裸子植物（有維管束與裸露種子，無花無果實）",
+        "④ 被子植物（開花植物，種子被果實包覆）"
+      ]
+    },
+    {
+      type: "classifier",
+      title: "生物無性生殖五大類型與代表生物分類箱",
+      tag: "點擊分類",
+      buckets: ["分裂／出芽生殖", "斷裂／孢子繁殖", "營養器官繁殖"],
+      items: [
+        { label: "酵母菌、水螅", bucket: 0, note: "出芽生殖" },
+        { label: "變形蟲、草履蟲、細菌", bucket: 0, note: "分裂生殖" },
+        { label: "渦蟲、海星、水綿", bucket: 1, note: "斷裂生殖" },
+        { label: "黴菌、香菇、腎蕨", bucket: 1, note: "孢子繁殖" },
+        { label: "馬鈴薯塊莖、落地生根葉片", bucket: 2, note: "營養器官繁殖" }
+      ]
+    }
+  ],
   quiz: [
     {
       question: "關於細胞分裂與減數分裂的比較，下列敘述何者「正確」？",

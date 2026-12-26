@@ -170,6 +170,65 @@ window.LESSONS["01-05"] = {
       ]
     }
   ],
+  interactives: [
+    {
+      type: "classifier",
+      title: "不定詞 (to V) vs. 動名詞 (V-ing) vs. 雙面動詞大分類",
+      tag: "文法分類",
+      buckets: ["只能接 to V", "只能接 V-ing", "接 to V 與 V-ing 意思不同"],
+      items: [
+        { label: "decide / plan / want", bucket: 0, note: "表計畫意願，固定接 to V" },
+        { label: "enjoy / finish / practice", bucket: 1, note: "後面只能接 V-ing" },
+        { label: "look forward to (期待)", bucket: 1, note: "這裡的 to 是介系詞，必接 V-ing！" },
+        { label: "remember / forget", bucket: 2, note: "to V 表還沒做；V-ing 表曾做過" },
+        { label: "stop / try", bucket: 2, note: "stop to V 停下來去做；stop V-ing 戒掉" },
+        { label: "give up / mind / keep", bucket: 1, note: "後面只能接 V-ing" }
+      ]
+    },
+    {
+      type: "classifier",
+      title: "授與動詞介系詞配對箱（to vs. for）",
+      tag: "點擊分類",
+      buckets: ["搭配介系詞 to (方向傳遞)", "搭配介系詞 for (為某人準備/買)"],
+      items: [
+        { label: "give / send / show", bucket: 0, note: "Give it to me." },
+        { label: "buy / cook / make", bucket: 1, note: "Buy it for me." },
+        { label: "lend / teach / write", bucket: 0, note: "Lend the book to him." },
+        { label: "get / find / choose", bucket: 1, note: "Make a cake for her." }
+      ]
+    },
+    {
+      type: "builder",
+      title: "四大「花費」動詞 (spend / pay / cost / take) 轉換練習",
+      tag: "句型實戰",
+      prompts: [
+        { stem: "It ______ me two hours ______ finish the report yesterday.", choices: ["spent; to", "took; to", "cost; for"], ans: 1, exp: "虛主詞 It 當主詞花費時間，固定用 take（過去式 took）+ 人 + 時間 + to V。" },
+        { stem: "She ______ NT$800 ______ that blue dress.", choices: ["paid; for", "cost; on", "spent; for"], ans: 0, exp: "人當主詞花錢買物用「pay + 錢 + for + 物」或「spend + 錢 + on + 物」。" },
+        { stem: "The new bike ______ Tom NT$5,000 last month.", choices: ["spent", "paid", "cost"], ans: 2, exp: "物品當主詞花錢固定用 cost（三態同形，過去式仍為 cost）。" }
+      ]
+    },
+    {
+      type: "builder",
+      title: "感官連綴動詞、過去進行式與未來存在句快篩",
+      tag: "陷阱快篩",
+      prompts: [
+        { stem: "There ______ a basketball game in our school tomorrow.", choices: ["will have", "is going to have", "will be"], ans: 2, exp: "未來「將會有」必須用 There will be 或 There is going to be，絕不可用 have！" },
+        { stem: "The soup smells ______ and tastes ______.", choices: ["well; good", "good; delicious", "good; deliciously"], ans: 1, exp: "感官連綴動詞後面必須直接接形容詞（good, delicious），不接副詞。" },
+        { stem: "I ______ dinner when you called me last night.", choices: ["was having", "had", "am having"], ans: 0, exp: "電話打來的瞬間「正在吃晚餐」，長動作進行中被短動作打斷用過去進行式。" }
+      ]
+    },
+    {
+      type: "sorter",
+      title: "複合不定代名詞「後位修飾」正確語序排列",
+      tag: "語序排序",
+      items: [
+        "① 主詞與動詞（I have / Is there）",
+        "② 複合不定代名詞（something / anything）",
+        "③ 修飾用的形容詞（important / special）",
+        "④ 補充動作的不定詞（to tell you / to eat）"
+      ]
+    }
+  ],
   quiz: [
     {
       question: "A: Did you find ______ in the old box? B: No, there was nothing inside.",

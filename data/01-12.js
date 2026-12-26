@@ -150,6 +150,65 @@ window.LESSONS["01-12"] = {
       ]
     }
   ],
+  interactives: [
+    {
+      type: "classifier",
+      title: "受詞補語三選一：原形 V vs. V-ing vs. to V",
+      tag: "文法分類",
+      buckets: ["只能接「原形 V」", "可接「原形 V 或 V-ing」", "必須接「to + 原形 V」"],
+      items: [
+        { label: "make / have / let (主動)", bucket: 0, note: "使役動詞主動後接原形 V" },
+        { label: "see / hear / watch (主動)", bucket: 1, note: "感官動詞接原形(事實)或 V-ing(正在)" },
+        { label: "want / ask / tell / get", bucket: 2, note: "一般動詞與 get 後接 to V" },
+        { label: "feel / notice (主動)", bucket: 1, note: "感覺／注意到也是感官動詞" },
+        { label: "invite / teach / need", bucket: 2, note: "後接 to V" }
+      ]
+    },
+    {
+      type: "classifier",
+      title: "附加問句「前肯後否 / 前否後肯」與特殊句型分類",
+      tag: "點擊分類",
+      buckets: ["後方用「肯定」附加問句", "後方用「否定」附加問句", "特殊固定寫法 (will you / shall we)"],
+      items: [
+        { label: "He seldom drinks coffee...", bucket: 0, note: "seldom 表否定，後方用 does he?" },
+        { label: "There is little water left...", bucket: 0, note: "little (無 a) 表幾乎沒有，用 is there?" },
+        { label: "There is a little water left...", bucket: 1, note: "a little 表有一點(肯定)，用 isn't there?" },
+        { label: "Let's go to the park...", bucket: 2, note: "Let's 開頭固定用 shall we?" },
+        { label: "Open the door...", bucket: 2, note: "祈使句固定用 will you?" }
+      ]
+    },
+    {
+      type: "builder",
+      title: "if「如果 (條件)」vs.「是否 (名詞子句)」時態終極對決",
+      tag: "高頻考點",
+      prompts: [
+        { stem: "If it ______ tomorrow, we will stay at home.", choices: ["rains", "will rain", "rained"], ans: 0, exp: "這裡 if 是「如果（條件副詞子句）」，用現在簡單式 rains 代替未來式。" },
+        { stem: "I don't know if it ______ tomorrow.", choices: ["rains", "will rain", "is rain"], ans: 1, exp: "這裡 if 放在 know 後面當受詞，翻成「是否」，不可用現在代未來，必須寫 will rain！" },
+        { stem: "She didn't tell me whether he ______ to the party next week.", choices: ["comes", "came", "will come"], ans: 2, exp: "whether 引導「是否」名詞子句，next week 表未來，用 will come。" }
+      ]
+    },
+    {
+      type: "builder",
+      title: "形容詞／副詞比較級陷阱與數量不定代名詞快篩",
+      tag: "陷阱快篩",
+      prompts: [
+        { stem: "This jacket is ______ more expensive than that one.", choices: ["very", "much", "so"], ans: 1, exp: "修飾比較級「……得多」只能用 much / even / far / a lot，不能用 very / so / too！" },
+        { stem: "Tom is taller than ______ in his class.", choices: ["any boy", "any other boy", "all the boys"], ans: 1, exp: "同一範圍比較必須加 other 把自己排除，且 any other 後接單數名詞 boy。" },
+        { stem: "Most of the money ______ stolen, and most of the students ______ shocked.", choices: ["was; were", "were; was", "was; was"], ans: 0, exp: "Most of 看後面名詞：money 不可數用單數 was；students 可數複數用 were！" }
+      ]
+    },
+    {
+      type: "sorter",
+      title: "形副陷阱字辨析：把「只能當形容詞的 -ly 字」挑出來排序練習",
+      tag: "詞性建構",
+      items: [
+        "friendly (形容詞：友善的)",
+        "lonely (形容詞：孤單的)",
+        "lovely (形容詞：可愛的)",
+        "ugly (形容詞：醜陋的)"
+      ]
+    }
+  ],
   quiz: [
     {
       question: "The weather in Tainan is usually much ______ than ______ in Taipei in winter.",

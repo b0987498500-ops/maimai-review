@@ -316,6 +316,60 @@ window.LESSONS["12-28"] = {
       ]
     }
   ],
+  interactives: [
+    {
+      type: "numberline",
+      mode: "distance",
+      title: "互動數線拖曳器：兩點距離 |a - b| 與中點坐標",
+      tag: "拖曳數線",
+      min: -10, max: 10, initA: -5, initB: 3
+    },
+    {
+      type: "slider_sim",
+      mode: "math_linear",
+      title: "二元一次直線 y = ax + b 與兩軸面積實驗室",
+      tag: "拖曳直線",
+      sliders: [
+        { key: "a", label: "斜率 a", min: -4, max: 4, step: 1, init: 2 },
+        { key: "b", label: "y 截距 b", min: -5, max: 5, step: 1, init: -4 }
+      ]
+    },
+    {
+      type: "classifier",
+      title: "GCD (平分切塊) vs. LCM (同時相遇) 題型分類箱",
+      tag: "點擊分類",
+      buckets: ["求最大公因數 (GCD)", "求最小公倍數 (LCM)"],
+      items: [
+        { label: "長方形紙剪成最大正方形", bucket: 0, note: "往內切最大塊用 GCD" },
+        { label: "兩班公車何時同時發車", bucket: 1, note: "往外找共同倍數時間用 LCM" },
+        { label: "糖果平分裝進最多禮盒", bucket: 0, note: "平分組數取 GCD" },
+        { label: "小磁磚拼成最小正方形", bucket: 1, note: "往外拼大塊用 LCM" },
+        { label: "道路兩旁等距種樹最大間隔", bucket: 0, note: "最大間隔用 GCD" },
+        { label: "除 6 餘 4、除 8 餘 6 求人數", bucket: 1, note: "同不足 2 → [6,8]k - 2" }
+      ]
+    },
+    {
+      type: "sorter",
+      title: "解一元一次方程式「四步驟」順序排排看",
+      tag: "步驟排序",
+      items: [
+        "① 去分母（兩邊同乘最小公倍數，常數項別漏乘）",
+        "② 去括號（注意括號前負號要變號）",
+        "③ 移項合併（過等號變號，同類項合併）",
+        "④ 係數化為 1（ax = b → x = b/a）"
+      ]
+    },
+    {
+      type: "builder",
+      title: "負底數、科學記號與坐標距離快篩練習",
+      tag: "即時對答",
+      prompts: [
+        { stem: "計算 (-2)⁴ 與 -2⁴ 的差別，何者正確？", choices: ["兩者都是 +16", "(-2)⁴ = 16，-2⁴ = -16", "(-2)⁴ = -16，-2⁴ = 16"], ans: 1, exp: "括號內負號一起四次方得 +16；沒括號先算 2⁴ 再加負號得 -16。" },
+        { stem: "點 P(-3, 5) 到 x 軸與 y 軸的距離分別為何？", choices: ["到 x 軸 3、到 y 軸 5", "到 x 軸 5、到 y 軸 3", "到 x 軸 -3、到 y 軸 5"], ans: 1, exp: "到 x 軸距離看 |y| = 5；到 y 軸距離看 |x| = 3。" },
+        { stem: "3.6 × 10⁻⁴ 從小數點後第幾位開始出現非零數字？", choices: ["第 3 位", "第 4 位", "第 5 位"], ans: 1, exp: "負指數 -4 代表小數點後第 4 位開始非零（0.00036）。" }
+      ]
+    }
+  ],
   quiz: [
     {
       question: "下列哪一個數的計算結果為「正數」？",

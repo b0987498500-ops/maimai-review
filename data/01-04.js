@@ -188,6 +188,58 @@ window.LESSONS["01-04"] = {
       ]
     }
   ],
+  interactives: [
+    {
+      type: "numberline",
+      mode: "inequality",
+      title: "一元一次不等式數線端點 (● 實心 / ○ 空心) 互動器",
+      tag: "拖曳數線",
+      min: -6, max: 6, initA: 2, initOp: ">="
+    },
+    {
+      type: "slider_sim",
+      mode: "math_sector",
+      title: "扇形半徑與圓心角實驗室（弧長・周長 +2r・面積）",
+      tag: "互動模擬",
+      sliders: [
+        { key: "r", label: "半徑 r", min: 2, max: 12, step: 1, init: 6 },
+        { key: "deg", label: "圓心角 θ", min: 30, max: 300, step: 30, init: 120, unit: "°" }
+      ]
+    },
+    {
+      type: "slider_sim",
+      mode: "math_pythagoras",
+      title: "畢氏定理直角三角形（斜邊與斜邊上的高）模擬器",
+      tag: "互動模擬",
+      sliders: [
+        { key: "a", label: "股 a", min: 3, max: 12, step: 1, init: 6 },
+        { key: "b", label: "股 b", min: 3, max: 12, step: 1, init: 8 }
+      ]
+    },
+    {
+      type: "classifier",
+      title: "幾何圖形「對稱軸數量」分類挑戰箱",
+      tag: "點擊分類",
+      buckets: ["0 條對稱軸", "1 條對稱軸", "2 條對稱軸", "4 條以上"],
+      items: [
+        { label: "一般平行四邊形", bucket: 0, note: "是點對稱，沒有線對稱軸！" },
+        { label: "等腰梯形", bucket: 1, note: "只有兩底中點連線 1 條" },
+        { label: "長方形（矩形）", bucket: 2, note: "兩組對邊中垂線（對角線不是！）" },
+        { label: "菱形", bucket: 2, note: "兩條對角線就是對稱軸" },
+        { label: "正方形 / 圓形", bucket: 3, note: "正方形 4 條；圓形無限多條" }
+      ]
+    },
+    {
+      type: "builder",
+      title: "正反比、平方根雙解與乘法公式快篩",
+      tag: "陷阱快篩",
+      prompts: [
+        { stem: "下列哪一個關係式代表 y 與 x 成「正比」？", choices: ["y = 2x + 3", "xy = 12", "y = 5x"], ans: 2, exp: "正比必須滿足 y = kx（通過原點），y = 2x + 3 不過原點，xy = 12 是反比。" },
+        { stem: "「√16 的平方根」是多少？", choices: ["4", "±4", "±2"], ans: 2, exp: "先算 √16 = 4，題目問的是「4 的平方根」，答案是 ±2！" },
+        { stem: "已知 x + y = 7, xy = 10，則 (x - y)² 等於多少？", choices: ["9", "29", "49"], ans: 0, exp: "(x - y)² = (x + y)² - 4xy = 49 - 40 = 9。" }
+      ]
+    }
+  ],
   quiz: [
     {
       question: "某班要買門票，個人票每張 100 元，若一次買 25 張（含）以上可打八五折。設該班共有 x 人（x < 25），則「直接買 25 張團體票反而比買 x 張個人票更省錢」的不等式該如何列式？",

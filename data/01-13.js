@@ -181,6 +181,61 @@ window.LESSONS["01-13"] = {
       ]
     }
   ],
+  interactives: [
+    {
+      type: "slider_sim",
+      mode: "phys_density",
+      title: "密度 D = M / V 浮沉實驗室（拖曳質量與體積）",
+      tag: "拖曳模擬",
+      sliders: [
+        { key: "m", label: "質量 M", min: 10, max: 100, step: 5, init: 40, unit: " g" },
+        { key: "v", label: "體積 V", min: 20, max: 80, step: 5, init: 50, unit: " cm³" }
+      ]
+    },
+    {
+      type: "slider_sim",
+      mode: "phys_solution",
+      title: "水溶液飽和溶解度與重量百分濃度 P% 模擬器",
+      tag: "拖曳濃度",
+      sliders: [
+        { key: "t", label: "水溫 T", min: 10, max: 80, step: 10, init: 20, unit: "°C" },
+        { key: "s", label: "加入溶質", min: 5, max: 70, step: 5, init: 35, unit: " g" }
+      ]
+    },
+    {
+      type: "slider_sim",
+      mode: "phys_wave",
+      title: "聲波「振幅 (響度) vs. 頻率 (音調)」即時波形模擬器",
+      tag: "波形模擬",
+      sliders: [
+        { key: "amp", label: "振幅", min: 10, max: 50, step: 5, init: 25 },
+        { key: "freq", label: "頻率(×100Hz)", min: 1, max: 8, step: 1, init: 3 }
+      ]
+    },
+    {
+      type: "slider_sim",
+      mode: "phys_lens",
+      title: "凸透鏡六大成像光路實驗室（焦距 f = 15 cm）",
+      tag: "光學模擬",
+      sliders: [
+        { key: "d", label: "物距 d", min: 5, max: 45, step: 5, init: 25, unit: " cm" }
+      ]
+    },
+    {
+      type: "classifier",
+      title: "物理變化 vs. 化學變化／純物質 vs. 混合物分類箱",
+      tag: "點擊分類",
+      buckets: ["物理變化", "化學變化"],
+      items: [
+        { label: "乾冰昇華產生白煙", bucket: 0, note: "狀態變化，分子仍為 CO₂" },
+        { label: "雙氧水加二氧化錳製氧", bucket: 1, note: "產生新物質 O₂ 與 H₂O" },
+        { label: "食鹽水過濾與蒸發結晶", bucket: 0, note: "僅分離混合物，無新物質" },
+        { label: "大理石加稀鹽酸冒泡", bucket: 1, note: "產生新物質 CO₂" },
+        { label: "糖溶於水變糖水", bucket: 0, note: "溶解是物理變化" },
+        { label: "鐵生鏽、食物腐敗", bucket: 1, note: "氧化與分解產生新物質" }
+      ]
+    }
+  ],
   quiz: [
     {
       question: "小敏用上皿天平測量一塊金屬質量，測量前發現指針向右偏，測量時將金屬放在「左盤」，右盤放 50 g 砝碼一個、10 g 砝碼一個，並將騎碼撥到第 15 格（每格 0.1 g）時天平恰平衡。關於此實驗，下列敘述何者正確？",

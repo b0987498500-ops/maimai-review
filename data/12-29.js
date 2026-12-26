@@ -193,6 +193,71 @@ window.LESSONS["12-29"] = {
       ]
     }
   ],
+  interactives: [
+    {
+      type: "classifier",
+      title: "時間介系詞 at / on / in / 免介系詞 分類挑戰",
+      tag: "點擊分類",
+      buckets: ["at (精確時刻)", "on (特定某天)", "in (較長時間)", "免介系詞 (X)"],
+      items: [
+        { label: "7:30", bucket: 0, note: "精確時刻用 at" },
+        { label: "Monday morning", bucket: 1, note: "特定某天早晚用 on" },
+        { label: "every Sunday", bucket: 3, note: "有 every 不可加介系詞" },
+        { label: "July", bucket: 2, note: "月份用 in" },
+        { label: "May 5th", bucket: 1, note: "幾月幾日用 on" },
+        { label: "the morning", bucket: 2, note: "泛指早上用 in" },
+        { label: "next week", bucket: 3, note: "有 next 不可加介系詞" },
+        { label: "noon", bucket: 0, note: "正午、夜晚用 at" }
+      ]
+    },
+    {
+      type: "classifier",
+      title: "可數名詞 vs. 不可數名詞（單複數陷阱）大分類",
+      tag: "點擊分類",
+      buckets: ["可數名詞（可加 a / s）", "不可數名詞（永不加 s，配單數動詞）"],
+      items: [
+        { label: "news (新聞)", bucket: 1, note: "雖有 s 卻是不可數單數名詞！" },
+        { label: "homework (功課)", bucket: 1, note: "永遠不可數" },
+        { label: "sheep (綿羊)", bucket: 0, note: "可數，且單複數同形！" },
+        { label: "bread (麵包)", bucket: 1, note: "需用 a piece/loaf of bread" },
+        { label: "hour (小時)", bucket: 0, note: "可數，一小時為 an hour" },
+        { label: "advice (建議)", bucket: 1, note: "抽象建議為不可數" }
+      ]
+    },
+    {
+      type: "builder",
+      title: "Here / There 倒裝句與 There be 就近原則建構器",
+      tag: "句型實戰",
+      prompts: [
+        { stem: "Look! Here ______! Let's get on it.", choices: ["comes the bus", "the bus comes", "comes it"], ans: 0, exp: "主詞為名詞 the bus，Here 放句首須完全倒裝為 comes the bus。" },
+        { stem: "Here ______. Thanks for waiting.", choices: ["are you", "you are", "is you"], ans: 1, exp: "主詞為代名詞 you，不可倒裝，寫成 Here you are." },
+        { stem: "There ______ a pen and two books on the desk.", choices: ["is", "are", "has"], ans: 0, exp: "There be 採就近原則，靠近 be 動詞的 a pen 為單數，故用 is。" }
+      ]
+    },
+    {
+      type: "builder",
+      title: "數量詞與不定代名詞 one / ones / it / them 辨析",
+      tag: "語意填空",
+      prompts: [
+        { stem: "I have ______ money, so I can still buy a drink.", choices: ["a little", "little", "a few"], ans: 0, exp: "money 不可數，且語氣肯定「還有一點夠買」，用 a little。" },
+        { stem: "My pen is broken. I need to buy a new ______.", choices: ["it", "one", "ones"], ans: 1, exp: "買「同類但不同支」的新筆，單數用 one。" },
+        { stem: "I lost my key, and I can't find ______ anywhere.", choices: ["one", "it", "them"], ans: 1, exp: "指代「原本弄丟的那一把特定鑰匙」，單數用 it。" }
+      ]
+    },
+    {
+      type: "sorter",
+      title: "頻率副詞強度由高 (100%) 到低 (0%) 排序",
+      tag: "順序排排看",
+      items: [
+        "always (100% 總是)",
+        "usually (80% 通常)",
+        "often (60% 常常)",
+        "sometimes (40% 有時)",
+        "seldom (20% 很少)",
+        "never (0% 從不)"
+      ]
+    }
+  ],
   quiz: [
     {
       question: "Look! Here ______. Let's get on it right away!",

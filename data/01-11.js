@@ -164,6 +164,66 @@ window.LESSONS["01-11"] = {
       ]
     }
   ],
+  interactives: [
+    {
+      type: "slider_sim",
+      mode: "math_quadratic",
+      title: "一元二次方程式判別式 D = b² - 4ac 與根的個數模擬器",
+      tag: "拖曳係數",
+      sliders: [
+        { key: "a", label: "a", min: 1, max: 5, step: 1, init: 1 },
+        { key: "b", label: "b", min: -8, max: 8, step: 1, init: -4 },
+        { key: "c", label: "c", min: -6, max: 8, step: 1, init: 4 }
+      ]
+    },
+    {
+      type: "classifier",
+      title: "四邊形對角線性質（等長／互相垂直／互相平分）分類",
+      tag: "點擊分類",
+      buckets: ["對角線「等長」", "對角線「互相垂直」", "兩者皆有 (正方形)"],
+      items: [
+        { label: "長方形（矩形）", bucket: 0, note: "等長且平分，但不垂直" },
+        { label: "等腰梯形", bucket: 0, note: "等長，但不平分也不垂直" },
+        { label: "菱形", bucket: 1, note: "互相垂直平分，面積=積÷2" },
+        { label: "箏形（鳶形）", bucket: 1, note: "互相垂直，面積=積÷2" },
+        { label: "正方形", bucket: 2, note: "等長＋垂直＋互相平分！" }
+      ]
+    },
+    {
+      type: "classifier",
+      title: "全等三角形五大性質 vs. 不能保證全等 (AAA / SSA)",
+      tag: "幾何判斷",
+      buckets: ["必定全等 (5 大性質)", "不能保證全等 (反例!)"],
+      items: [
+        { label: "SSS / SAS", bucket: 0, note: "三邊或兩邊夾一角必全等" },
+        { label: "ASA / AAS", bucket: 0, note: "兩角一邊必全等" },
+        { label: "RHS (直角三角形)", bucket: 0, note: "直角＋斜邊＋任一股" },
+        { label: "AAA (三角相等)", bucket: 1, note: "只能保證「相似」，大小可縮放！" },
+        { label: "SSA (兩邊與對角)", bucket: 1, note: "可能畫出銳角與鈍角兩種不同三角形" }
+      ]
+    },
+    {
+      type: "sorter",
+      title: "配方法解一元二次方程式四步驟排排看",
+      tag: "步驟排序",
+      items: [
+        "① 將 x² 項係數化為 1",
+        "② 把常數項移到等號右邊",
+        "③ 兩邊同時加上「(x 項係數一半)²」",
+        "④ 左邊寫成完全平方 (x + p)² = q，開平方求解"
+      ]
+    },
+    {
+      type: "builder",
+      title: "等差等比數列、函數判斷與三角形三邊關係快篩",
+      tag: "實戰快篩",
+      prompts: [
+        { stem: "2 與 8 的「等比中項」是多少？", choices: ["5", "4", "±4"], ans: 2, exp: "b² = 2 × 8 = 16 → b = ±4（別忘記負號！5 是等差中項）。" },
+        { stem: "下列哪一個對應關係「不是」函數？", choices: ["平年月份對應當月天數", "圓形圖形的 x 坐標對應 y 坐標", "學生學號對應身高"], ans: 1, exp: "圓形畫鉛垂線會交於兩點（一對多），因此不是函數！" },
+        { stem: "已知平行四邊形 ABCD，若 ∠A = 70°，則 ∠B 與 ∠C 分別為幾度？", choices: ["∠B=110°, ∠C=70°", "∠B=70°, ∠C=110°", "∠B=110°, ∠C=110°"], ans: 0, exp: "平行四邊形「鄰角互補、對角相等」，故 ∠B = 180-70 = 110°，∠C = ∠A = 70°。" }
+      ]
+    }
+  ],
   quiz: [
     {
       question: "若關於 x 的一元二次方程式 x² - 6x + (k - 1) = 0 「有實數解」，則 k 的最大整數值為多少？",
