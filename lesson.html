@@ -18,10 +18,15 @@
     <main id="lessonRoot"></main>
   </div>
 
-  <script src="./data-week1.js"></script>
-  <script src="./data-1230-bio.js"></script>
-  <script src="./data-week2.js"></script>
-  <script src="./data-week3.js"></script>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var day = params.get("day") || "12-28";
+      var valid = ["12-28","12-29","12-30","12-31","01-01","01-04","01-05","01-06","01-07","01-08","01-11","01-12","01-13","01-14","01-15"];
+      if (!valid.includes(day)) day = "12-28";
+      document.write('<script src="./data/' + day + '.js"><\/script>');
+    })();
+  </script>
   <script src="./lesson-engine.js"></script>
 </body>
 </html>
