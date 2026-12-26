@@ -63,6 +63,16 @@ window.LESSONS["12-28"] = {
           title: "科學記號「小數點搬家」卡通插圖",
           caption: "記憶口訣：a 必須卡在 1 到 10 之間；左移（變大數）指數加、右移（變小數）指數減，整數位數看「n + 1」。",
           img: "./assets/math-sci.jpg"
+        },
+        {
+          title: "相反數與絕對值的距離意義卡通插圖",
+          caption: "|a| 永遠 ≥ 0，代表點到原點的距離；當 a < 0 時，|a| = -a（負數加負號變正數）。",
+          img: "./assets/math-1228-abs.jpg"
+        },
+        {
+          title: "指數律與負底數括號陷阱卡通插圖",
+          caption: "括號就是保護傘！(-2)⁴ = +16（負號一起乘方），但 -2⁴ = -16（負號留在外面）。",
+          img: "./assets/math-1228-exp.jpg"
         }
       ],
       tables: [
@@ -117,6 +127,16 @@ window.LESSONS["12-28"] = {
           title: "最大公因數（平分切塊）vs. 最小公倍數（拼大正方形）卡通插圖",
           caption: "記憶口訣：往內切小塊（平分、最寬間隔）用 GCD；往外拼大塊（同時相遇、重疊）用 LCM！",
           img: "./assets/math-gcdlcm.jpg"
+        },
+        {
+          title: "質因數分解與標準分解式卡通插圖",
+          caption: "1 不是質數也不是合數；2 是最小的質數，也是唯一一個偶數質數。",
+          img: "./assets/math-1228-prime.jpg"
+        },
+        {
+          title: "帶分數負號拆解與倒數不變號陷阱卡通插圖",
+          caption: "-2 又 3/4 = -(2 + 3/4) = -2 - 3/4，整數與分數都要帶負號；倒數不變號（-3/4 的倒數為 -4/3）。",
+          img: "./assets/math-1228-frac.jpg"
         }
       ],
       tables: [
@@ -170,6 +190,11 @@ window.LESSONS["12-28"] = {
           title: "化簡一次式（只能通分）vs. 解方程式（同乘消分母）卡通插圖",
           caption: "最高頻失分點：沒有等號只能「通分」，有等號才能「同乘最小公倍數消分母」，而且常數項千萬不能漏乘！",
           img: "./assets/math-linear.jpg"
+        },
+        {
+          title: "一元一次方程式生活應用：打折利潤與帳篷過剩不足卡通插圖",
+          caption: "打折先設成本 x；過剩與不足問題抓住「總人數不變」列等式！",
+          img: "./assets/math-1228-word.jpg"
         }
       ],
       tables: [
@@ -215,6 +240,18 @@ window.LESSONS["12-28"] = {
             "<strong>濃度與混合問題</strong>：溶質重 ＝ 溶液總重 × 百分濃度。例如 10% 食鹽水 x 克與 25% 食鹽水 y 克混合成 15% 食鹽水 300 克 → { x + y = 300, 0.1x + 0.25y = 300 × 0.15 = 45 }，第二式同乘 100 得 10x + 25y = 4500，解出 x = 200, y = 100。",
             "<strong>看錯係數問題（常考！）</strong>：甲看錯 a，表示他算出來的解「依然滿足沒看錯的那一式」！乙看錯 b，則乙的解「依然滿足沒看錯的另一式」。分別將甲、乙的解代回各自沒看錯的方程式，就能求出正確的未知係數。"
           ]
+        }
+      ],
+      diagrams: [
+        {
+          title: "二元一次聯立方程式天平概念卡通插圖",
+          caption: "兩個未知數需要兩條獨立條件（兩座平衡天平）才能唯一解出蘋果 x 與橘子 y 的數值！",
+          img: "./assets/math-sys-eq.jpg"
+        },
+        {
+          title: "係數對稱型聯立方程組速解法卡通插圖",
+          caption: "看到係數交叉對調的大數字，先「兩式相加」再「兩式相減」，兩步瞬間秒殺！",
+          img: "./assets/math-1228-sym.jpg"
         }
       ],
       tables: [
@@ -284,6 +321,16 @@ window.LESSONS["12-28"] = {
             <text x="115" y="114" font-size="11" font-weight="bold" fill="#be123c">(-0.5, 0)</text>
             <text x="215" y="38" font-size="12" font-weight="bold" fill="#be123c">y = 2x + 1</text>
           </svg>`
+        },
+        {
+          title: "直角坐標象限與點到兩軸距離卡通插圖",
+          caption: "點 P(-3, 5) 到 x 軸距離看 |y| = 5，到 y 軸距離看 |x| = 3，距離永遠加絕對值！",
+          img: "./assets/math-1228-quad.jpg"
+        },
+        {
+          title: "鉛垂線、水平線與過原點直線卡通插圖",
+          caption: "x = 3 為鉛垂線；y = 2 為水平線；常數項 c = 0（如 y = 2x）必通過原點 O(0, 0)！",
+          img: "./assets/math-1228-hvline.jpg"
         }
       ],
       tables: [
