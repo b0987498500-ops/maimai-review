@@ -50,6 +50,11 @@ window.LESSONS["12-28"] = {
       ],
       diagrams: [
         {
+          title: "數線距離、中點與負號陷阱卡通插圖",
+          caption: "記憶口訣：兩點距離永遠是 |a - b|；(-2)⁴ = +16 但 -2⁴ = -16！",
+          img: "./assets/math-numline.jpg"
+        },
+        {
           title: "數線距離、中點與四象限正負號圖解",
           caption: "記憶口訣：兩點距離永遠是大減小（或取絕對值）；點 (x, y) 到 x 軸看 |y|，到 y 軸看 |x|。",
           svg: `<svg viewBox="0 0 640 175" width="620" height="175" xmlns="http://www.w3.org/2000/svg">
@@ -115,6 +120,13 @@ window.LESSONS["12-28"] = {
             "<strong>應用題必考公式</strong>：① 打 x 折＝×0.x；加兩成＝×1.2；② 順流船速＝船＋水，逆流＝船－水；③ 工程問題設總工程＝1，每日工作量＝1/天數；④ 追及問題：同向追及看 <span class='cloze' onclick='reveal(this)'>速度差</span>，相向相遇看 <span class='cloze' onclick='reveal(this)'>速度和</span>。"
           ]
         }
+      ],
+      diagrams: [
+        {
+          title: "質因數分解、最大公因數與最小公倍數卡通插圖",
+          caption: "口訣：分東西/裁正方形用最大公因數（共有質因數取小次方）；找同時再相遇用最小公倍數（所有質因數取大次方）！",
+          img: "./assets/math-gcdlcm.jpg"
+        }
       ]
     },
     {
@@ -140,6 +152,13 @@ window.LESSONS["12-28"] = {
             "<strong>直線方程式求法</strong>：設直線為 y = ax + b（或垂直 x 軸的鉛直線 x = k、水平線 y = k）；已知兩點代入聯立即可求出 a, b。",
             "<strong>判斷直線不通過第幾象限</strong>：直接代 <span class='cloze' onclick='reveal(this)'>x = 0</span>（求 y 軸交點）與 <span class='cloze' onclick='reveal(this)'>y = 0</span>（求 x 軸交點），在坐標軸上點出兩點連起來，圍成的直角三角形面積 ＝ |x截距| × |y截距| ÷ 2！"
           ]
+        }
+      ],
+      diagrams: [
+        {
+          title: "天平解一元一次方程式 ＆ 二元一次聯立三種解圖形卡通插圖",
+          caption: "必考比較：交於一點（a₁/a₂ ≠ b₁/b₂）有一解；平行（a₁/a₂ = b₁/b₂ ≠ c₁/c₂）無解；重合（三比皆相等）無限多解！",
+          img: "./assets/math-linear.jpg"
         }
       ]
     }

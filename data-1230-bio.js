@@ -181,6 +181,11 @@ window.LESSONS["12-30"] = {
       ],
       diagrams: [
         {
+          title: "植物莖部維管束與蒸散作用拉力卡通插圖",
+          caption: "木質部由下往上單向運輸水分與礦物質（動力主要為蒸散作用）；韌皮部則可雙向運輸光合作用養分。",
+          img: "./assets/bio-xylem.jpg"
+        },
+        {
           title: "雙子葉 vs. 單子葉植物莖部維管束排列插圖",
           caption: "必考圖題：木質部永遠在內側（靠近中心），韌皮部永遠在外側（靠近表皮）；只有雙子葉中間有形成層能逐年加粗。",
           img: "./assets/bio-vascular.jpg"
@@ -247,47 +252,14 @@ window.LESSONS["12-30"] = {
       ],
       diagrams: [
         {
-          title: "人體中樞神經（大腦/小腦/腦幹/脊髓）與縮手反射路徑圖",
+          title: "人體中樞神經（大腦/小腦/腦幹/脊髓）與縮手反射路徑卡通插圖",
           caption: "必考路徑：手燙傷縮回＝「受器→感覺神經→脊髓→運動神經→肌肉」；感覺到痛＝訊息再由脊髓上傳至「大腦」。",
-          svg: `<svg viewBox="0 0 640 170" width="620" height="170" xmlns="http://www.w3.org/2000/svg">
-            <rect x="6" y="8" width="628" height="154" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
-            <rect x="20" y="24" width="175" height="122" rx="10" fill="#eef2ff" stroke="#4f46e5"/>
-            <text x="32" y="46" font-size="12" font-weight="bold" fill="#3730a3">中樞神經分工</text>
-            <text x="32" y="68" font-size="11" fill="#1e293b">• 大腦：意識、思考、痛覺</text>
-            <text x="32" y="88" font-size="11" fill="#1e293b">• 小腦：平衡、協調肌肉</text>
-            <text x="32" y="108" font-size="11" fill="#dc2626" font-weight="bold">• 腦幹：呼吸心跳(生命中樞)</text>
-            <text x="32" y="128" font-size="11" fill="#16a34a" font-weight="bold">• 脊髓：軀幹四肢反射</text>
-
-            <text x="215" y="38" font-size="12" font-weight="bold" fill="#1e293b">手碰熱茶壺「縮手反射」vs.「感覺痛」</text>
-            <rect x="215" y="58" width="82" height="36" rx="8" fill="#fee2e2" stroke="#dc2626"/><text x="225" y="80" font-size="11" font-weight="bold" fill="#991b1b">手受器(燙)</text>
-            <text x="303" y="80" font-size="13" fill="#475569">→</text>
-            <rect x="322" y="58" width="88" height="36" rx="8" fill="#fef3c7" stroke="#d97706"/><text x="331" y="80" font-size="11" font-weight="bold" fill="#92400e">感覺神經元</text>
-            <text x="415" y="80" font-size="13" fill="#475569">→</text>
-            <rect x="434" y="58" width="76" height="36" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="457" y="80" font-size="12" font-weight="bold" fill="#166534">脊髓</text>
-            <text x="515" y="80" font-size="13" fill="#475569">→</text>
-            <rect x="534" y="58" width="86" height="36" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="540" y="75" font-size="10" font-weight="bold" fill="#1e40af">運動神經元</text><text x="548" y="89" font-size="10" fill="#1e40af">→肌肉縮手</text>
-            <path d="M472,96 L472,126 L360,126" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="4 3"/>
-            <polygon points="360,126 368,122 368,130" fill="#7c3aed"/>
-            <text x="220" y="130" font-size="11" font-weight="bold" fill="#7c3aed">大腦（事後才感覺到痛！）</text>
-          </svg>`
+          img: "./assets/bio-nervous.jpg"
         },
         {
-          title: "植物向光性（生長素） vs. 含羞草觸發運動（膨壓）圖解",
+          title: "植物向光性（生長素） vs. 含羞草觸發運動（膨壓）卡通插圖",
           caption: "向光性是因為「照不到光的那一側生長素多、長得快」，所以才往有光那側彎；傾性則與水流進出改變膨壓有關。",
-          svg: `<svg viewBox="0 0 640 135" width="620" height="135" xmlns="http://www.w3.org/2000/svg">
-            <rect x="6" y="8" width="306" height="118" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
-            <text x="20" y="30" font-size="12" font-weight="bold" fill="#1e293b">向性（生長素不均・慢・不可逆）</text>
-            <circle cx="62" cy="56" r="14" fill="#fde047" stroke="#eab308"/><text x="51" y="60" font-size="10" font-weight="bold" fill="#854d0e">陽光</text>
-            <path d="M135,112 Q135,75 100,56" fill="none" stroke="#16a34a" stroke-width="6" stroke-linecap="round"/>
-            <text x="148" y="68" font-size="11" fill="#166534" font-weight="bold">背光側生長素多</text>
-            <text x="148" y="86" font-size="11" fill="#475569">細胞伸長較快 → 向光彎</text>
-
-            <rect x="324" y="8" width="310" height="118" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
-            <text x="338" y="30" font-size="12" font-weight="bold" fill="#1e293b">傾性（膨壓改變・快・可恢復）</text>
-            <text x="338" y="58" font-size="11" fill="#1e293b">• 含羞草觸發運動（水分流出膨壓變小→閉合）</text>
-            <text x="338" y="78" font-size="11" fill="#1e293b">• 酢漿草睡眠運動（夜晚下垂）</text>
-            <text x="338" y="98" font-size="11" fill="#1e293b">• 捕蠅草捕蟲、氣孔晝開夜閉</text>
-          </svg>`
+          img: "./assets/bio-tropism.jpg"
         }
       ],
       tables: [
@@ -337,38 +309,14 @@ window.LESSONS["12-30"] = {
       ],
       diagrams: [
         {
-          title: "人體吸氣 vs. 呼氣（肋骨・橫膈・胸腔壓力）圖解",
+          title: "人體吸氣 vs. 呼氣（肋骨・橫膈・胸腔壓力）卡通插圖",
           caption: "記憶口訣：「吸」氣時橫膈「下」降（想像吸東西往下拉）；「呼」氣時橫膈「上」升！",
-          svg: `<svg viewBox="0 0 640 135" width="620" height="135" xmlns="http://www.w3.org/2000/svg">
-            <rect x="6" y="8" width="306" height="118" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
-            <text x="20" y="30" font-size="12" font-weight="bold" fill="#2563eb">吸氣（胸腔變大、壓力變小）</text>
-            <text x="20" y="55" font-size="11" fill="#1e293b">1. 肋骨向上向外舉起 ↑</text>
-            <text x="20" y="75" font-size="11" fill="#2563eb" font-weight="bold">2. 橫膈收縮下降（變平坦）↓</text>
-            <text x="20" y="95" font-size="11" fill="#1e293b">3. 胸腔擴大 → 肺膨脹 → 空氣進入</text>
-
-            <rect x="324" y="8" width="310" height="118" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
-            <text x="338" y="30" font-size="12" font-weight="bold" fill="#dc2626">呼氣（胸腔變小、壓力變大）</text>
-            <text x="338" y="55" font-size="11" fill="#1e293b">1. 肋骨向下向內降落 ↓</text>
-            <text x="338" y="75" font-size="11" fill="#dc2626" font-weight="bold">2. 橫膈舒張上升（變拱起）↑</text>
-            <text x="338" y="95" font-size="11" fill="#1e293b">3. 胸腔縮小 → 肺回縮 → 空氣排出</text>
-          </svg>`
+          img: "./assets/bio-breathing.jpg"
         },
         {
-          title: "血糖恆定雙向調節 ＆ 含氮廢物排泄路徑圖解",
+          title: "血糖恆定雙向調節 ＆ 含氮廢物排泄路徑卡通插圖",
           caption: "注意：腎臟只負責「過濾尿素」，把有毒的氨轉成尿素的是「肝臟」！而尿素濃度最高的血管是「腎動脈」（剛進腎臟前）。",
-          svg: `<svg viewBox="0 0 640 135" width="620" height="135" xmlns="http://www.w3.org/2000/svg">
-            <rect x="6" y="8" width="306" height="118" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
-            <text x="20" y="28" font-size="12" font-weight="bold" fill="#1e293b">血糖恆定調節</text>
-            <text x="20" y="52" font-size="11" fill="#16a34a" font-weight="bold">飯後血糖高 → 胰島素 → 轉成肝糖儲存（降）</text>
-            <text x="20" y="74" font-size="11" fill="#dc2626" font-weight="bold">飢餓血糖低 → 升糖素 → 肝糖分解為糖（升）</text>
-            <text x="20" y="96" font-size="11" fill="#d97706" font-weight="bold">緊張運動   → 腎上腺素 → 肝糖分解（急升）</text>
-
-            <rect x="324" y="8" width="310" height="118" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
-            <text x="338" y="28" font-size="12" font-weight="bold" fill="#1e293b">動物含氮廢物毒性與排出方式</text>
-            <text x="338" y="52" font-size="11" fill="#1e293b">• 魚類：氨（毒性最高，需大量水稀釋）</text>
-            <text x="338" y="74" font-size="11" fill="#2563eb" font-weight="bold">• 人類：肝臟轉氨→尿素 → 腎臟過濾成尿液</text>
-            <text x="338" y="96" font-size="11" fill="#16a34a">• 鳥類/昆蟲：尿酸（毒性低，混糞排出最省水）</text>
-          </svg>`
+          img: "./assets/bio-homeostasis.jpg"
         }
       ],
       tables: [
