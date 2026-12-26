@@ -42,9 +42,34 @@ window.LESSONS["12-29"] = {
       ],
       diagrams: [
         {
+          title: "人稱代名詞格位與介系詞後用受格卡通插圖",
+          caption: "介系詞（between, for, to, with）後面一定要放受格：between you and me（不可寫 you and I）。",
+          img: "./assets/eng-1229-pronouns.jpg"
+        },
+        {
+          title: "be 動詞簡答禁縮寫＆共同／個別所有格卡通插圖",
+          caption: "肯定簡答句尾禁縮寫（Yes, I am.）；共同所有只加在最後一人（Tom and Mary's），各自所有兩人都加 's。",
+          img: "./assets/eng-1229-beposs.jpg"
+        },
+        {
           title: "冠詞 a/an 聽發音與樂器／球類加 the 規則卡通插圖",
           caption: "an hour / an honest boy（h 不發音看母音音標）；a uniform / a university（字首發子音 /j/）；樂器加 the、球類不加 the！",
           img: "./assets/eng-1229-articles.jpg"
+        },
+        {
+          title: "指示代名詞問答轉換與單複數同形名詞卡通插圖",
+          caption: "問句用 this/that，答句改 it；問句用 these/those，答句改 they；sheep, deer, fish 單複數同形！",
+          img: "./assets/eng-1229-thisthat.jpg"
+        },
+        {
+          title: "地方介系詞空間辨析：in vs. on 卡通插圖",
+          caption: "鳥在樹枝間用 in the tree；蘋果長在樹上用 on the tree；牆上的畫用 on，牆上的洞用 in！",
+          img: "./assets/eng-1229-prepositions.jpg"
+        },
+        {
+          title: "祈使句與否定祈使句 Don't be... 卡通插圖",
+          caption: "祈使句動詞永遠原形（不可加 s）；否定用 Don't（如 Don't be late!）；Let's 否定為 Let's not + 原形動詞。",
+          img: "./assets/eng-1229-imperative.jpg"
         }
       ],
       tables: [
@@ -90,6 +115,23 @@ window.LESSONS["12-29"] = {
             "<strong>There be 與 have 的本質區別</strong>：There is/are 強調「某個空間裡存在著某物」（沒有特定擁有者）；have/has 強調「某人或某物『擁有』某物」。例句：The house has three bedrooms. ＝ There are three bedrooms in the house.（這兩句意思相近，但主詞與動詞完全不能混用！）。",
             "<strong>序數變化規則與樓層表示</strong>：一二三要死背（first 1st, second 2nd, third 3rd）；五和十二要把 ve 改成 f 加 th（fifth, twelfth）；八去 t（eighth）、九去 e（ninth）；整十要把 y 改成 ie 加 th（twentieth, thirtieth）；兩位數以上只改個位數為序數（twenty-first 21st）。序數前面通常要加定冠詞 <span class='cloze' onclick='reveal(this)'>the</span>（除非前面已經有所有格如 my first love）。表示在幾樓用介系詞 <span class='cloze' onclick='reveal(this)'>on</span>（例如：on the third floor 在三樓）。"
           ]
+        }
+      ],
+      diagrams: [
+        {
+          title: "時間介系詞金字塔 at / on / in 與免介系詞卡通插圖",
+          caption: "at 精確時間點、on 特定某天、in 年月季節泛指早午晚；有 every / next / last / this / today 前面禁加介系詞！",
+          img: "./assets/eng-1229-timeprep.jpg"
+        },
+        {
+          title: "現在進行式 V-ing 拼字規則與狀態動詞禁忌卡通插圖",
+          caption: "make→making、run→running、die→dying；have(擁有)、know、like 等狀態動詞通常不用進行式！",
+          img: "./assets/eng-1229-presprog.jpg"
+        },
+        {
+          title: "There be 就近原則與序數樓層卡通插圖",
+          caption: "There be 採就近原則（看第一個主詞決定 is/are）；絕不可寫 There has；幾樓固定用 on the ... floor！",
+          img: "./assets/eng-1229-therebe.jpg"
         }
       ],
       tables: [
