@@ -40,6 +40,13 @@ window.LESSONS["12-29"] = {
           ]
         }
       ],
+      diagrams: [
+        {
+          title: "冠詞 a/an 聽發音與樂器／球類加 the 規則卡通插圖",
+          caption: "an hour / an honest boy（h 不發音看母音音標）；a uniform / a university（字首發子音 /j/）；樂器加 the、球類不加 the！",
+          img: "./assets/eng-1229-articles.jpg"
+        }
+      ],
       tables: [
         {
           title: "英文人稱代名詞四種格位完全對照表",

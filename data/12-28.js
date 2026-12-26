@@ -134,6 +134,11 @@ window.LESSONS["12-28"] = {
           img: "./assets/math-1228-prime.jpg"
         },
         {
+          title: "倍數判別法速記卡通插圖",
+          caption: "3/9 看各位數字和；4 看末兩位；11 看奇數位與偶數位數字和的差是否為 0 或 11 的倍數。",
+          img: "./assets/math-1228-div.jpg"
+        },
+        {
           title: "帶分數負號拆解與倒數不變號陷阱卡通插圖",
           caption: "-2 又 3/4 = -(2 + 3/4) = -2 - 3/4，整數與分數都要帶負號；倒數不變號（-3/4 的倒數為 -4/3）。",
           img: "./assets/math-1228-frac.jpg"
@@ -331,6 +336,11 @@ window.LESSONS["12-28"] = {
           title: "鉛垂線、水平線與過原點直線卡通插圖",
           caption: "x = 3 為鉛垂線；y = 2 為水平線；常數項 c = 0（如 y = 2x）必通過原點 O(0, 0)！",
           img: "./assets/math-1228-hvline.jpg"
+        },
+        {
+          title: "直線與兩坐標軸圍成三角形面積卡通插圖",
+          caption: "先令 x=0、y=0 找出兩軸交點，面積 = |p| × |q| ÷ 2，記得邊長要加絕對值！",
+          img: "./assets/math-1228-triarea.jpg"
         }
       ],
       tables: [
