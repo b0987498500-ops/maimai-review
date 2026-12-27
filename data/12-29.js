@@ -172,6 +172,23 @@ window.LESSONS["12-29"] = {
           ]
         }
       ],
+      diagrams: [
+        {
+          title: "頻率副詞位置（be 後、助後、一般前）與簡答句例外卡通插圖",
+          caption: "一般句型放「be 後、助後、一般前」；但肯定簡答句一定要放到 be/助動詞前面（Yes, he always is.）！",
+          img: "./assets/eng-1229-freqadv.jpg"
+        },
+        {
+          title: "Here / There 倒裝句：名詞 vs. 代名詞卡通插圖",
+          caption: "名詞主詞要完全倒裝（Here comes the bus.）；代名詞主詞絕對不可倒裝（Here it comes.）！",
+          img: "./assets/eng-1229-inversion.jpg"
+        },
+        {
+          title: "對等連接詞：祈使句 + and/or ＆ 連接詞禁忌卡通插圖",
+          caption: "祈使句後接 and＝「那麼就會」，接 or＝「否則就會」；because/so 與 although/but 絕不可同時出現！",
+          img: "./assets/eng-1229-conj.jpg"
+        }
+      ],
       tables: [
         {
           title: "Here / There 倒裝句：名詞主詞 vs. 代名詞主詞對照表",
@@ -206,6 +223,23 @@ window.LESSONS["12-29"] = {
             "<strong>a few / few vs. a little / little 的情感差異（必考！）</strong>：搭配可數複數名詞用 few 家族，搭配不可數名詞用 little 家族。有加 a（a few / a little）代表「<span class='cloze' onclick='reveal(this)'>有一點點、還算夠（肯定語氣）</span>」；沒加 a（few / little）代表「<span class='cloze' onclick='reveal(this)'>幾乎沒有（否定語氣）</span>」！例句：I have a little money, so I can buy the book.（我還有一點錢，所以買得起）；I have little money, so I can't buy it.（我幾乎沒錢，所以買不起）。",
             "<strong>不定代名詞 one / ones 與 it / they 的指代大不同（超級重點！）</strong>：當要避免重複前面提過的名詞時，若指的是「同類但不同個（非特定那一個）」，單數用 <span class='cloze' onclick='reveal(this)'>one</span>、複數用 <span class='cloze' onclick='reveal(this)'>ones</span>（例：I lost my pen, so I need to buy a new one. 買一支新的筆，不是原本弄丟那支）；若指的是「前面講過的那同一個特定物品」，單數用 <span class='cloze' onclick='reveal(this)'>it</span>、複數用 <span class='cloze' onclick='reveal(this)'>they / them</span>（例：I lost my pen, and I can't find it. 找不到原本那支筆）。"
           ]
+        }
+      ],
+      diagrams: [
+        {
+          title: "不可數名詞三大鐵律與單位量詞卡通插圖",
+          caption: "不可加 a/an、不可加 s、配單數動詞（News is...）；計數時複數 s 只能加在量詞上（two pieces of bread）！",
+          img: "./assets/eng-1229-whichcount.jpg"
+        },
+        {
+          title: "a few / few vs. a little / little 情感差異卡通插圖",
+          caption: "有 a（a few / a little）＝有一點點（肯定語氣）；沒 a（few / little）＝幾乎沒有（否定語氣）！",
+          img: "./assets/eng-1229-quantifiers.jpg"
+        },
+        {
+          title: "不定代名詞 one/ones vs. it/them 差異卡通插圖",
+          caption: "同類不同個用 one/ones；前面提過的同一個特定事物用 it/them！",
+          img: "./assets/eng-1229-oneit.jpg"
         }
       ],
       tables: [
