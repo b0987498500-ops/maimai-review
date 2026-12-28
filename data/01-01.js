@@ -105,6 +105,26 @@ window.LESSONS["01-01"] = {
           img: "./assets/chi-0101-liushu-pic.jpg"
         },
         {
+          title: "六書造字法：會意 vs 形聲卡通插圖",
+          caption: "會意與形聲皆為「合體為字」：會意意義相加無聲符（休、採、明）；形聲一半形符表意、一半聲符表音（江、花、問）。",
+          img: "./assets/chi-0101-liushu-mean.jpg"
+        },
+        {
+          title: "六書用字法：轉注 vs 假借卡通插圖",
+          caption: "轉注與假借屬於「用字法」，不造新字：轉注同部首互訓（考、老）；假借借用同音字表新義（來、然）。",
+          img: "./assets/chi-0101-liushu-use.jpg"
+        },
+        {
+          title: "漢字字體演變七階段卡通插圖",
+          caption: "商甲骨文 → 周金文 → 秦小篆 → 漢隸書（古今分水嶺）→ 草書 → 楷書 → 行書。",
+          img: "./assets/chi-0101-fonts.jpg"
+        },
+        {
+          title: "書法四體與名家鑑賞卡通插圖",
+          caption: "隸書《曹全碑》蠶頭燕尾；楷書四大家（歐、顏、柳、趙）；天下第一行書王羲之《蘭亭集序》；狂草懷素《自敘帖》。",
+          img: "./assets/chi-0101-calligraphy.jpg"
+        },
+        {
           title: "漢字演變七階段流程圖（甲骨文 → 金文 → 小篆 → 隸書 → 草/楷/行書）",
           caption: "記憶重點：秦代小篆統一全國文字；漢代「隸書」是古今文字分水嶺（蠶頭燕尾）；王羲之《蘭亭集序》為天下第一行書。",
           svg: `<svg viewBox="0 0 380 180" width="360" height="170" style="background:#fffbeb;border-radius:10px;border:1px solid #fcd34d;">
