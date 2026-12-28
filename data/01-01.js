@@ -32,6 +32,18 @@ window.LESSONS["01-01"] = {
           ]
         }
       ],
+      diagrams: [
+        {
+          title: "頓號、逗號與分號的層級差別卡通插圖",
+          caption: "層級由小到大：頓號（、）詞語並列（三五天不加頓號）＜ 逗號（，）句中停頓 ＜ 分號（；）並列長句分界！",
+          img: "./assets/chi-0101-punct-pause.jpg"
+        },
+        {
+          title: "冒號、破折號與括號差別卡通插圖",
+          caption: "冒號管到句號為止；破折號表補充或聲音延長（需讀出）；括號注釋年代出處（朗讀時可略過不讀）。",
+          img: "./assets/chi-0101-punct-colon.jpg"
+        }
+      ],
       tables: [
         {
           title: "易混淆標點符號與部首檢字重點對照表",
