@@ -176,7 +176,7 @@ window.LESSONS = window.LESSONS || {};
       const raw = localStorage.getItem(CUSTOM_NOTES_KEY);
       const list = raw ? JSON.parse(raw) : [];
       const safe = Array.isArray(list) ? list : [];
-      const isDupe = safe.some(n => n && n.title === newNote.title && JSON.stringify(n.coreConcepts) === JSON.stringify(newNote.coreConcepts));
+      const isDupe = safe.some(n => n && n.stage === newNote.stage && n.title === newNote.title && JSON.stringify(n.coreConcepts) === JSON.stringify(newNote.coreConcepts));
       if (!isDupe) {
         safe.push(newNote);
         localStorage.setItem(CUSTOM_NOTES_KEY, JSON.stringify(safe));
