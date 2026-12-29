@@ -816,6 +816,24 @@ body.toc-open .toc-top-btn {
   filter: brightness(1.08);
 }
 
+.toc-back-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 14px;
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 800;
+  font-size: 0.9rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  transition: background 0.15s ease;
+}
+
+.toc-back-link:hover {
+  background: var(--accent-soft);
+}
+
 .toc-header {
   display: flex;
   align-items: center;
