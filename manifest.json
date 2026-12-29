@@ -1,0 +1,25 @@
+{
+  "name": "麥麥三模複習｜1～5 冊互動複習",
+  "short_name": "麥麥三模",
+  "description": "國三第三次模擬考 1～5 冊複習進度總控台與互動課程",
+  "start_url": "./index.html?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7fb",
+  "theme_color": "#3b66f5",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

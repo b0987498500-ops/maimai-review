@@ -2,8 +2,42 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>麥麥三模複習｜1～5 冊複習進度總控台</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#3b66f5" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="麥麥三模" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+  <script>
+    (function () {
+      try {
+        var ua = (navigator.userAgent || '').toLowerCase();
+        if (ua.indexOf('line') > -1 && window.location.search.indexOf('openExternalBrowser=1') === -1) {
+          var sep = window.location.href.indexOf('?') > -1 ? '&' : '?';
+          window.location.href = window.location.href + sep + 'openExternalBrowser=1';
+        }
+        var isPWA = (window.matchMedia && (
+          window.matchMedia('(display-mode: standalone)').matches ||
+          window.matchMedia('(display-mode: fullscreen)').matches ||
+          window.matchMedia('(display-mode: minimal-ui)').matches
+        )) || window.navigator.standalone === true ||
+          window.location.search.indexOf('source=pwa') !== -1 ||
+          localStorage.getItem('maimai_review_pwa_installed') === 'true';
+        if (isPWA) document.documentElement.classList.add('is-pwa-standalone');
+      } catch (e) {}
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js?v=100').then(function (reg) {
+            if (typeof reg.update === 'function') reg.update();
+          }).catch(function () {});
+        });
+      }
+    })();
+  </script>
   <style>
     :root {
       --bg: #f6f7fb;
@@ -648,6 +682,57 @@
       cursor: pointer;
       flex-shrink: 0;
     }
+
+    /* 多裝置響應式排版（手機 / 平板 / 電腦）+ PWA 安裝導引樣式 */
+    html { font-size: 16px; }
+    @media (min-width: 768px) {
+      html { font-size: 17.5px; }
+      .container { max-width: 980px; }
+    }
+    @media (min-width: 1200px) {
+      html { font-size: 19.2px; }
+      .container { max-width: 1200px; }
+    }
+    @media (max-width: 767px) {
+      body { padding: calc(12px + env(safe-area-inset-top)) 10px calc(68px + env(safe-area-inset-bottom)); }
+      header { padding: 14px 14px; }
+      .header-actions { width: 100%; }
+      .header-actions .btn, .header-actions button.btn { min-height: 40px; font-size: 0.85rem; }
+      .tabs { gap: 6px; }
+      .tab-btn { flex: 1 1 auto; min-height: 40px; font-size: 0.84rem; padding: 7px 10px; }
+    }
+
+    .btn-install-app {
+      background: var(--accent) !important;
+      color: #ffffff !important;
+      border-color: var(--accent) !important;
+    }
+    html.is-pwa-standalone #btnInstallApp {
+      display: none !important;
+    }
+    .pwa-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 2000;
+    }
+    .pwa-modal-backdrop.hidden { display: none; }
+    .pwa-modal-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    }
+    .pwa-modal-card h3 { margin: 0 0 10px; font-size: 1.08rem; }
+    .pwa-modal-card ol { margin: 0 0 16px; padding-left: 20px; line-height: 1.65; font-size: 0.92rem; }
   </style>
 </head>
 <body>
@@ -658,6 +743,7 @@
           <h1>麥麥三模複習｜1～5 冊進度總控台</h1>
         </div>
         <div class="header-actions">
+          <button class="btn btn-install-app" id="btnInstallApp" type="button" onclick="triggerPWAInstall()">📲 安裝 App</button>
           <a class="btn" href="./lesson-civ-b5l5.html" style="text-decoration:none;color:var(--civ-link, #7c3aed);">📖 試讀：公民第五冊第5課</a>
           <button class="btn" id="themeToggle" type="button">切換深/淺色</button>
           <button class="btn" id="resetProgress" type="button">重置打勾紀錄</button>
@@ -1332,6 +1418,53 @@
 
     renderTables();
     renderNotes();
+
+    // PWA 一鍵安裝邏輯（支援 Android 原生、iOS Safari 引導、桌機安裝）
+    window.deferredPrompt = null;
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      window.deferredPrompt = e;
+    });
+
+    window.triggerPWAInstall = function () {
+      const ua = (navigator.userAgent || "").toLowerCase();
+      const isIOS = /ipad|iphone|ipod/.test(ua) && !window.MSStream;
+      if (window.deferredPrompt) {
+        window.deferredPrompt.prompt();
+        window.deferredPrompt.userChoice.then((choice) => {
+          if (choice && choice.outcome === "accepted") {
+            localStorage.setItem("maimai_review_pwa_installed", "true");
+            document.documentElement.classList.add("is-pwa-standalone");
+          }
+          window.deferredPrompt = null;
+        });
+        return;
+      }
+      if (isIOS) {
+        const modal = document.getElementById("iosInstallModal");
+        if (modal) modal.classList.remove("hidden");
+        return;
+      }
+      alert("📲 請點擊瀏覽器右上角「⋮」或網址列右側安裝圖示 ➜ 選擇「安裝應用程式 / 加到主畫面」即可安裝！");
+    };
+
+    window.addEventListener("appinstalled", () => {
+      localStorage.setItem("maimai_review_pwa_installed", "true");
+      document.documentElement.classList.add("is-pwa-standalone");
+      window.deferredPrompt = null;
+    });
   </script>
+
+  <div class="pwa-modal-backdrop hidden" id="iosInstallModal" onclick="if(event.target===this)this.classList.add('hidden')">
+    <div class="pwa-modal-card">
+      <h3>📲 安裝「麥麥三模」到 iPhone / iPad 主畫面</h3>
+      <ol>
+        <li>點擊 Safari 瀏覽器底部（或右上角）的 <strong>「分享」按鈕 ⬆️</strong>（帶箭頭的方框）。</li>
+        <li>往下滑動選單，點選 <strong>「加入主畫面 ⊞」</strong>。</li>
+        <li>點擊右上角 <strong>「新增」</strong>，就會像獨立 App 一樣出現在桌面囉！</li>
+      </ol>
+      <button class="btn btn-install-app" type="button" style="width:100%;" onclick="document.getElementById('iosInstallModal').classList.add('hidden')">我知道了</button>
+    </div>
+  </div>
 </body>
 </html>

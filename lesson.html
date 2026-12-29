@@ -2,9 +2,25 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>麥麥三模複習｜互動課程</title>
-  <link rel="stylesheet" href="./lesson-style.css" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#3b66f5" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="麥麥三模" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+  <link rel="stylesheet" href="./lesson-style.css?v=101" />
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js?v=100').then(function (reg) {
+          if (typeof reg.update === 'function') reg.update();
+        }).catch(function () {});
+      });
+    }
+  </script>
 </head>
 <body>
   <button class="toc-top-btn" id="tocToggleBtn" type="button" aria-expanded="false" aria-controls="lessonTocDrawer" title="開啟課程目錄與筆記傳送門">

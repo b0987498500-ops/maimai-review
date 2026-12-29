@@ -660,14 +660,60 @@ table.cmp-table th { color: var(--text-muted); font-size: 0.8rem; }
   height: auto;
 }
 
-/* 左側可收合課程目錄欄 */
+/* 左側可收合課程目錄欄 + 多裝置響應式排版（手機 / 平板 / 電腦） */
 html {
   scroll-behavior: smooth;
+  font-size: 16px;
 }
 
+/* 平板 (768px ~ 1199px) */
 @media (min-width: 768px) {
   html {
+    font-size: 17.5px;
+  }
+  .container {
+    max-width: 960px;
+  }
+  .key-grid {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+}
+
+/* 電腦桌機 (>= 1200px)：基準 1.2x 放大，125% 縮放即如 150% */
+@media (min-width: 1200px) {
+  html {
     font-size: 19.2px;
+  }
+  .container {
+    max-width: 1160px;
+  }
+  .key-grid {
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  }
+}
+
+/* 手機 (< 768px)：單欄好滑不擠壓，安全區域適配 */
+@media (max-width: 767px) {
+  body {
+    padding: calc(12px + env(safe-area-inset-top)) 10px calc(68px + env(safe-area-inset-bottom));
+  }
+  header.hero {
+    padding: 16px 14px;
+  }
+  section.card {
+    padding: 16px 14px;
+  }
+  .key-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .key-box {
+    padding: 13px 13px;
+  }
+  .opt-btn,
+  .iw-btn,
+  button.btn {
+    min-height: 42px;
   }
 }
 
