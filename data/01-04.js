@@ -31,6 +31,23 @@ window.LESSONS["01-04"] = {
           ]
         }
       ],
+      diagrams: [
+        {
+          title: "比例式內外項乘積與設 k 法卡通插圖",
+          caption: "看到 a:b = c:d 就用 ad = bc；看到 x:y = 3:5 立刻設 x = 3k, y = 5k；陷阱：3x = 5y ⇒ x:y = 5:3（別寫反！）。",
+          img: "./assets/math-0104-ratio.jpg"
+        },
+        {
+          title: "正比 vs 反比圖形與生活實例卡通插圖",
+          caption: "正比 y = kx 是通過原點 (0,0) 的斜直線；反比 xy = k 是第一象限平滑雙曲線；y = 2x + 3 不過原點，不是正比！",
+          img: "./assets/math-0104-prop.jpg"
+        },
+        {
+          title: "一元一次不等式同乘除負數必轉向卡通插圖",
+          caption: "兩邊同乘除「負數」不等號必轉向！數線標示：≥、≤ 畫實心 ●；>、< 畫空心 ○。",
+          img: "./assets/math-0104-ineq.jpg"
+        }
+      ],
       tables: [
         {
           title: "正比 vs. 反比與不等式關鍵字速查表",
@@ -76,6 +93,11 @@ window.LESSONS["01-04"] = {
           title: "扇形面積公式與半徑弧長快捷公式",
           caption: "面積 = πr² × (θ / 360)，也等於 (1/2) × 弧長 × r（類似三角形面積底×高÷2，超好用！）。",
           img: "./assets/math-sector-area.png"
+        },
+        {
+          title: "常見圖形對稱軸數量卡通插圖",
+          caption: "一般平行四邊形 0 條、等腰梯形 1 條、長方形 2 條（對角線不是！）、菱形 2 條（對角線就是）、正方形 4 條、圓形無限多條。",
+          img: "./assets/math-0104-sym.jpg"
         }
       ],
       tables: [
