@@ -66,7 +66,7 @@ body {
   padding: 20px 16px 70px;
 }
 
-.container { max-width: 940px; margin: 0 auto; }
+.container { max-width: 1160px; margin: 0 auto; }
 
 .topbar {
   display: flex;
@@ -188,16 +188,16 @@ section.card {
 
 .key-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 12px;
-  margin-bottom: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
 }
 
 .key-box {
   background: var(--surface-2);
   border-radius: 10px;
-  padding: 14px 16px;
-  font-size: 0.91rem;
+  padding: 16px 18px;
+  font-size: 0.94rem;
 }
 
 .key-box-head {
@@ -663,6 +663,12 @@ table.cmp-table th { color: var(--text-muted); font-size: 0.8rem; }
 /* 左側可收合課程目錄欄 */
 html {
   scroll-behavior: smooth;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 19.2px;
+  }
 }
 
 section.card,
