@@ -248,8 +248,9 @@ window.LESSONS = window.LESSONS || {};
     const sectionsHtml = activeLesson.sections.map(sec => {
       const boxesHtml = (sec.boxes || []).map((box, bIdx) => {
         const qKey = box.quizKey || box.title;
+        const boxId = `${sec.id}_box_${bIdx}`;
         return `
-          <div class="key-box">
+          <div class="key-box" id="${boxId}">
             <div class="key-box-head">
               <strong>${box.title}</strong>
               <button class="send-note-btn" type="button" onclick="sendBoxToNotes(this, '${box.title.replace(/'/g, "\\'")}', '${qKey.replace(/'/g, "\\'")}')">📝 傳送到麥麥筆記</button>
@@ -376,6 +377,132 @@ window.LESSONS = window.LESSONS || {};
 
     if (window.renderInteractives && activeLesson.interactives) {
       window.renderInteractives(activeLesson.interactives, document.getElementById("interactiveRoot"));
+    }
+
+    initLeftToc(activeLesson);
+  }
+
+  function initLeftToc(lesson) {
+    const drawer = document.getElementById("lessonTocDrawer");
+    const toggleBtn = document.getElementById("tocToggleBtn");
+    const closeBtn = document.getElementById("tocCloseBtn");
+    const handleIcon = document.getElementById("tocHandleIcon");
+    const tocList = document.getElementById("tocList");
+    const backdrop = document.getElementById("tocBackdrop");
+    if (!drawer || !tocList) return;
+
+    const TOC_KEY = "maimai_toc_open_v1";
+    const items = [];
+
+    (lesson.sections || []).forEach(sec => {
+      items.push(`<a class="toc-link" href="#${sec.id}" data-target="${sec.id}"><span>${sec.badge}</span><span>${sec.title}</span></a>`);
+      (sec.boxes || []).forEach((box, bIdx) => {
+        const boxId = `${sec.id}_box_${bIdx}`;
+        items.push(`<a class="toc-sublink" href="#${boxId}" data-target="${boxId}">${box.title}</a>`);
+      });
+    });
+
+    items.push(`<div class="toc-divider"></div>`);
+    if (lesson.interactives && lesson.interactives.length) {
+      items.push(`<a class="toc-link" href="#interactives" data-target="interactives">🎮 互動實驗室 (${lesson.interactives.length})</a>`);
+    }
+    items.push(`<a class="toc-link" href="#quiz" data-target="quiz">✅ 觀念檢測 (${(lesson.quiz || []).length} 題)</a>`);
+    items.push(`<a class="toc-link" href="#hanlin" data-target="hanlin">🎯 翰林雲端學院刷題</a>`);
+
+    tocList.innerHTML = items.join("");
+
+    function setTocOpen(open) {
+      drawer.classList.toggle("is-open", open);
+      document.body.classList.toggle("toc-open", open);
+      if (backdrop) backdrop.classList.toggle("is-visible", open);
+      if (toggleBtn) toggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (handleIcon) handleIcon.textContent = open ? "❮" : "❯";
+      try { localStorage.setItem(TOC_KEY, open ? "1" : "0"); } catch (e) {}
+    }
+
+    const saved = (() => { try { return localStorage.getItem(TOC_KEY); } catch (e) { return null; } })();
+    const defaultOpen = saved !== null ? saved === "1" : window.innerWidth >= 1280;
+    setTocOpen(defaultOpen);
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", () => {
+        if (drawer.dataset.justDragged === "1") {
+          drawer.dataset.justDragged = "0";
+          return;
+        }
+        setTocOpen(!drawer.classList.contains("is-open"));
+      });
+    }
+    if (closeBtn) closeBtn.addEventListener("click", () => setTocOpen(false));
+    if (backdrop) backdrop.addEventListener("click", () => setTocOpen(false));
+
+    // 支援往右拉出、往左推回的拖曳手勢
+    let startX = null;
+    let dragging = false;
+    let baseTranslate = 0;
+
+    function onPointerDown(e) {
+      startX = e.clientX;
+      dragging = true;
+      baseTranslate = drawer.classList.contains("is-open") ? 0 : -drawer.offsetWidth;
+      drawer.style.transition = "none";
+      if (toggleBtn.setPointerCapture) {
+        try { toggleBtn.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+    }
+
+    function onPointerMove(e) {
+      if (!dragging || startX === null) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 6) drawer.dataset.justDragged = "1";
+      const w = drawer.offsetWidth || 268;
+      const nextX = Math.max(-w, Math.min(0, baseTranslate + dx));
+      drawer.style.transform = `translateX(${nextX}px)`;
+    }
+
+    function onPointerUp(e) {
+      if (!dragging || startX === null) return;
+      const dx = e.clientX - startX;
+      dragging = false;
+      startX = null;
+      drawer.style.transition = "";
+      drawer.style.transform = "";
+      if (Math.abs(dx) > 36) {
+        setTocOpen(dx > 0);
+      } else {
+        setTocOpen(drawer.classList.contains("is-open"));
+      }
+      setTimeout(() => { drawer.dataset.justDragged = "0"; }, 50);
+    }
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener("pointerdown", onPointerDown);
+      toggleBtn.addEventListener("pointermove", onPointerMove);
+      toggleBtn.addEventListener("pointerup", onPointerUp);
+      toggleBtn.addEventListener("pointercancel", onPointerUp);
+    }
+
+    // 點擊目錄項目：滑到該章節，窄螢幕自動收合
+    tocList.addEventListener("click", (e) => {
+      const link = e.target.closest("a[data-target]");
+      if (!link) return;
+      if (window.innerWidth < 1280) {
+        setTocOpen(false);
+      }
+    });
+
+    // 捲動時自動高亮目前所在章節
+    const allLinks = Array.from(tocList.querySelectorAll("a[data-target]"));
+    const targets = allLinks.map(a => document.getElementById(a.dataset.target)).filter(Boolean);
+    if ("IntersectionObserver" in window && targets.length) {
+      const obs = new IntersectionObserver((entries) => {
+        const visible = entries.filter(en => en.isIntersecting);
+        if (!visible.length) return;
+        visible.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        const topId = visible[0].target.id;
+        allLinks.forEach(a => a.classList.toggle("is-active", a.dataset.target === topId));
+      }, { rootMargin: "-12% 0px -70% 0px", threshold: 0 });
+      targets.forEach(t => obs.observe(t));
     }
   }
 

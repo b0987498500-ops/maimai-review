@@ -7,6 +7,19 @@
   <link rel="stylesheet" href="./lesson-style.css" />
 </head>
 <body>
+  <aside class="toc-drawer" id="lessonTocDrawer" aria-label="課程章節目錄">
+    <button class="toc-handle" id="tocToggleBtn" type="button" aria-expanded="false" aria-controls="lessonTocDrawer" title="展開或收合課程目錄">
+      <span class="toc-handle-icon" id="tocHandleIcon">❯</span>
+      <span class="toc-handle-text">目錄</span>
+    </button>
+    <div class="toc-header">
+      <div class="toc-title">📑 課程目錄</div>
+      <button class="toc-close-btn" id="tocCloseBtn" type="button" title="往左收合">❮ 收合</button>
+    </div>
+    <nav class="toc-list" id="tocList"></nav>
+  </aside>
+  <div class="toc-backdrop" id="tocBackdrop"></div>
+
   <div class="container">
     <div class="topbar">
       <a class="back-link" href="./index.html">← 回到複習進度總控台</a>
