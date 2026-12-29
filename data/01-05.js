@@ -90,6 +90,28 @@ window.LESSONS["01-05"] = {
             "<strong>對等連接詞 both...and... 的動詞配合</strong>：both A and B（A 和 B 兩者都……）當主詞時，後面的動詞永遠使用「<span class='cloze' onclick='reveal(this)'>複數動詞</span>」（例：Both Tom and Mary <span class='cloze' onclick='reveal(this)'>like</span> English.）。"
           ]
         }
+      ],
+      diagrams: [
+        {
+          title: "天氣問答與三種主詞結構卡通插圖",
+          caption: "How's the weather? = What's the weather like?；rain 與 snow 作名詞皆不可數，不可寫 a rain 或 rains(名詞)！",
+          img: "./assets/eng-0105-weather.jpg"
+        },
+        {
+          title: "五大感官連綴動詞＋形容詞卡通插圖",
+          caption: "look / sound / smell / taste / feel 後面直接接形容詞（不可接副詞 -ly）；若接名詞一定要加 like！",
+          img: "./assets/eng-0105-linking.jpg"
+        },
+        {
+          title: "所有格代名詞與雙重所有格卡通插圖",
+          caption: "mine / yours 後面不可再加名詞；當名詞前已有 a/this/that 時，必須用雙重所有格 a friend of mine（不可寫 a my friend）。",
+          img: "./assets/eng-0105-posspro.jpg"
+        },
+        {
+          title: "when / before / after 未來代現在鐵則卡通插圖",
+          caption: "主要子句用未來式 will，但 when / before / after 引導的時間副詞子句一律用「現在簡單式」代替未來式！",
+          img: "./assets/eng-0105-whenfut.jpg"
+        }
       ]
     },
     {
@@ -120,6 +142,33 @@ window.LESSONS["01-05"] = {
             "<strong>授與動詞兩種句型轉換</strong>：句型一「主詞 ＋ 授與動詞 ＋ <span class='cloze' onclick='reveal(this)'>人（間接受詞）＋ 物（直接受詞）</span>」；句型二「主詞 ＋ 授與動詞 ＋ 物 ＋ <span class='cloze' onclick='reveal(this)'>介系詞（to / for / of）</span> ＋ 人」。",
             "<strong>三大介系詞分組必背</strong>：① 搭配 <span class='cloze' onclick='reveal(this)'>to</span>（表動作方向傳遞給對方）：give, send, show, tell, teach, lend, write, bring, pass；② 搭配 <span class='cloze' onclick='reveal(this)'>for</span>（表為某人付出勞力準備或購買）：buy, make, cook, get, find, choose, prepare；③ 搭配 <span class='cloze' onclick='reveal(this)'>of</span>：ask（ask a question of someone）。特別陷阱：當「物」是「人稱代名詞 it / them」時，只能使用「<span class='cloze' onclick='reveal(this)'>物 ＋ 介系詞 ＋ 人</span>」的句型（例：Give <span class='cloze' onclick='reveal(this)'>it to me</span>. 絕對不能寫成 Give me it.！）。"
           ]
+        }
+      ],
+      diagrams: [
+        {
+          title: "過去進行式：長動作被短動作打斷卡通插圖",
+          caption: "長動作持續進行（was/were + V-ing），突然被短動作（過去簡單式）打斷：I was taking a shower when the phone rang.",
+          img: "./assets/eng-0105-pastprog.jpg"
+        },
+        {
+          title: "只能接 to V vs 只能接 V-ing 動詞群卡通插圖",
+          caption: "want/decide/plan + to V；enjoy/practice/finish/mind + V-ing；特別注意 look forward to 的 to 是介系詞，後接 V-ing！",
+          img: "./assets/eng-0105-tovving.jpg"
+        },
+        {
+          title: "四大雙面動詞：接 to V vs V-ing 意思不同卡通插圖",
+          caption: "remember/forget + to V（還沒做、要去做）vs + V-ing（曾做過）；stop + to V（停下原本事去做另一事）vs + V-ing（戒掉）。",
+          img: "./assets/eng-0105-twoway.jpg"
+        },
+        {
+          title: "動名詞當主詞(單數)與虛受詞 it 句型卡通插圖",
+          caption: "V-ing 當主詞永遠視為單數（Playing basketball is fun.）；find / make / think + it + 形容詞 + to V（it 為虛受詞）。",
+          img: "./assets/eng-0105-itobj.jpg"
+        },
+        {
+          title: "授與動詞介系詞 to vs for 與代名詞位置卡通插圖",
+          caption: "give/send 配 to；buy/make/cook 配 for；受詞「物」是代名詞 it/them 時只能放中間：Give it to me.（不可寫 Give me it.）。",
+          img: "./assets/eng-0105-dative.jpg"
         }
       ],
       tables: [
@@ -155,6 +204,13 @@ window.LESSONS["01-05"] = {
             "<strong>來去動詞用進行式表未來</strong>：go, come, leave, arrive, fly 等移動性動詞，可用「現在進行式 ＋ 未來時間」表示已經安排好的近期未來計畫（例：We are leaving for Japan next week.）。",
             "<strong>搭配時間或距離的疑問詞 How long</strong>：詢問「花費多少時間」用 How long（如 How long did it take you to get here?）；詢問「距離多遠」用 How far；詢問「花多少錢」用 How much。"
           ]
+        }
+      ],
+      diagrams: [
+        {
+          title: "四大花費動詞與未來式 There will be 卡通插圖",
+          caption: "人 spend 時/錢 (V-ing / on N)、人 pay 錢 for 物、物 cost 人 錢、It takes 人 時 to V；未來存在句只能寫 There will be（禁寫 There will have）！",
+          img: "./assets/eng-0105-spendfuture.jpg"
         }
       ],
       tables: [
