@@ -84,15 +84,77 @@ window.LESSONS = window.LESSONS || {};
   };
 
   let activeLesson = null;
+  const NOTES_MODIFIED_KEY = "maimai_notes_local_modified_ts";
+  const NOTES_CLOUD_URL = "https://gkablmvucuvokkebmaeq.supabase.co";
+  const NOTES_CLOUD_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdrYWJsbXZ1Y3V2b2trZWJtYWVxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk5ODQzNzcsImV4cCI6MjEwNTU2MDM3N30.t9cqObH7T4m7s-N4yoApsPnlMxnAJe6V_12K6mXvMnw";
+  const NOTES_SYNC_DOC_ID = "miley_notes_primary_sync";
+
+  async function syncNoteToNotesCloud(newNote) {
+    try {
+      const res = await fetch(`${NOTES_CLOUD_URL}/rest/v1/user_sync_progress?id=eq.${NOTES_SYNC_DOC_ID}&select=progress_data`, {
+        method: "GET",
+        headers: {
+          "apikey": NOTES_CLOUD_KEY,
+          "Authorization": `Bearer ${NOTES_CLOUD_KEY}`
+        }
+      });
+      let cloudData = {};
+      if (res.ok) {
+        const rows = await res.json();
+        if (Array.isArray(rows) && rows.length > 0 && rows[0].progress_data) {
+          cloudData = rows[0].progress_data;
+        }
+      }
+      const deleted = Array.isArray(cloudData.deletedIds) ? cloudData.deletedIds : [];
+      const cloudCustom = Array.isArray(cloudData.customNotes) ? cloudData.customNotes : [];
+      let localCustom = [];
+      try {
+        const raw = localStorage.getItem(CUSTOM_NOTES_KEY);
+        localCustom = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(localCustom)) localCustom = [];
+      } catch (e) { localCustom = []; }
+
+      const map = new Map();
+      [...cloudCustom, ...localCustom, newNote].forEach(n => {
+        if (!n || !n.id || deleted.includes(n.id)) return;
+        if (!map.has(n.id)) map.set(n.id, n);
+      });
+      const mergedCustom = Array.from(map.values());
+      const nowTs = Date.now();
+      const nextPayload = {
+        ...cloudData,
+        timestamp: Math.max(nowTs, Number(cloudData.timestamp || 0)),
+        customNotes: mergedCustom
+      };
+
+      await fetch(`${NOTES_CLOUD_URL}/rest/v1/user_sync_progress`, {
+        method: "POST",
+        headers: {
+          "apikey": NOTES_CLOUD_KEY,
+          "Authorization": `Bearer ${NOTES_CLOUD_KEY}`,
+          "Content-Type": "application/json",
+          "Prefer": "resolution=merge-duplicates"
+        },
+        body: JSON.stringify({
+          id: NOTES_SYNC_DOC_ID,
+          device_name: /mobile|iphone|ipad|android/i.test(navigator.userAgent) ? "Mobile" : "Desktop",
+          last_updated: new Date().toISOString(),
+          progress_data: nextPayload
+        })
+      });
+    } catch (e) {
+      console.warn("Sync note to cloud failed:", e);
+    }
+  }
 
   function saveNotePayload(title, lines, quizArr, imageUrl, imageCaption) {
     if (!activeLesson) return;
     const meta = SUBJ_META[activeLesson.subj] || { notesSubj: "social", wrongSubj: "社會", icon: "fa-book" };
     const newNote = {
       id: "portal-" + Date.now() + "-" + Math.floor(Math.random() * 1000),
-      stage: "review",
-      volume: "第 1～4 冊",
-      stageName: "複習手帳",
+      stage: "review3",
+      volume: "第 1～5 冊",
+      stageName: "複習 · 三模筆記本",
       subject: meta.notesSubj,
       subjectName: activeLesson.subj,
       subjectIcon: meta.icon,
@@ -118,8 +180,10 @@ window.LESSONS = window.LESSONS || {};
       if (!isDupe) {
         safe.push(newNote);
         localStorage.setItem(CUSTOM_NOTES_KEY, JSON.stringify(safe));
+        localStorage.setItem(NOTES_MODIFIED_KEY, String(Date.now()));
+        syncNoteToNotesCloud(newNote);
       }
-      showToast(`✅ 已傳送到麥麥筆記（${activeLesson.subj}・複習手帳）！`);
+      showToast(`✅ 已傳送到麥麥筆記（三模筆記本 · ${activeLesson.subj}）！`);
     } catch (e) {
       showToast("⚠️ 傳送失敗，請確認瀏覽器儲存權限");
     }
