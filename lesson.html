@@ -7,14 +7,22 @@
   <link rel="stylesheet" href="./lesson-style.css" />
 </head>
 <body>
+  <button class="toc-top-btn" id="tocToggleBtn" type="button" aria-expanded="false" aria-controls="lessonTocDrawer" title="開啟課程目錄與筆記傳送門">
+    <span class="toc-hamburger" aria-hidden="true"><span></span><span></span><span></span></span>
+  </button>
+
   <aside class="toc-drawer" id="lessonTocDrawer" aria-label="課程章節目錄">
-    <button class="toc-handle" id="tocToggleBtn" type="button" aria-expanded="false" aria-controls="lessonTocDrawer" title="展開或收合課程目錄">
-      <span class="toc-handle-icon" id="tocHandleIcon">❯</span>
-      <span class="toc-handle-text">目錄</span>
-    </button>
     <div class="toc-header">
       <div class="toc-title">📑 課程目錄</div>
       <button class="toc-close-btn" id="tocCloseBtn" type="button" title="往左收合">❮ 收合</button>
+    </div>
+    <div class="toc-portal-box">
+      <div class="toc-portal-head">🚀 筆記傳送門（直傳三模筆記本）</div>
+      <textarea class="toc-portal-input" id="tocPortalInput" rows="2" placeholder="複製一句重點貼在這裡，直接傳送到三模複習筆記本..."></textarea>
+      <div class="toc-portal-actions">
+        <button class="toc-portal-paste" id="tocPortalPasteBtn" type="button" title="貼上剪貼簿文字">📋 貼上</button>
+        <button class="toc-portal-send" id="tocPortalSendBtn" type="button">📤 傳送到三模筆記本</button>
+      </div>
     </div>
     <nav class="toc-list" id="tocList"></nav>
   </aside>

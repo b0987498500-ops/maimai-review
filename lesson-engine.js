@@ -450,9 +450,11 @@ window.LESSONS = window.LESSONS || {};
     const drawer = document.getElementById("lessonTocDrawer");
     const toggleBtn = document.getElementById("tocToggleBtn");
     const closeBtn = document.getElementById("tocCloseBtn");
-    const handleIcon = document.getElementById("tocHandleIcon");
     const tocList = document.getElementById("tocList");
     const backdrop = document.getElementById("tocBackdrop");
+    const portalInput = document.getElementById("tocPortalInput");
+    const portalPasteBtn = document.getElementById("tocPortalPasteBtn");
+    const portalSendBtn = document.getElementById("tocPortalSendBtn");
     if (!drawer || !tocList) return;
 
     const TOC_KEY = "maimai_toc_open_v1";
@@ -480,7 +482,6 @@ window.LESSONS = window.LESSONS || {};
       document.body.classList.toggle("toc-open", open);
       if (backdrop) backdrop.classList.toggle("is-visible", open);
       if (toggleBtn) toggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
-      if (handleIcon) handleIcon.textContent = open ? "❮" : "❯";
       try { localStorage.setItem(TOC_KEY, open ? "1" : "0"); } catch (e) {}
     }
 
@@ -488,62 +489,54 @@ window.LESSONS = window.LESSONS || {};
     const defaultOpen = saved !== null ? saved === "1" : window.innerWidth >= 1280;
     setTocOpen(defaultOpen);
 
-    if (toggleBtn) {
-      toggleBtn.addEventListener("click", () => {
-        if (drawer.dataset.justDragged === "1") {
-          drawer.dataset.justDragged = "0";
-          return;
-        }
-        setTocOpen(!drawer.classList.contains("is-open"));
-      });
-    }
+    if (toggleBtn) toggleBtn.addEventListener("click", () => setTocOpen(true));
     if (closeBtn) closeBtn.addEventListener("click", () => setTocOpen(false));
     if (backdrop) backdrop.addEventListener("click", () => setTocOpen(false));
 
-    // 支援往右拉出、往左推回的拖曳手勢
-    let startX = null;
-    let dragging = false;
-    let baseTranslate = 0;
+    // 支援在目錄欄內往左滑動收合
+    let swipeStartX = null;
+    drawer.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("textarea, button, a, input")) return;
+      swipeStartX = e.clientX;
+    });
+    drawer.addEventListener("pointerup", (e) => {
+      if (swipeStartX === null) return;
+      if (e.clientX - swipeStartX < -45) setTocOpen(false);
+      swipeStartX = null;
+    });
 
-    function onPointerDown(e) {
-      startX = e.clientX;
-      dragging = true;
-      baseTranslate = drawer.classList.contains("is-open") ? 0 : -drawer.offsetWidth;
-      drawer.style.transition = "none";
-      if (toggleBtn.setPointerCapture) {
-        try { toggleBtn.setPointerCapture(e.pointerId); } catch (err) {}
-      }
+    // 筆記傳送門：貼上 & 傳送到三模複習筆記本
+    if (portalPasteBtn && portalInput) {
+      portalPasteBtn.addEventListener("click", async () => {
+        try {
+          const text = await navigator.clipboard.readText();
+          if (text) {
+            portalInput.value = text.trim();
+            portalInput.focus();
+          } else {
+            showToast("📋 剪貼簿目前沒有文字，請直接長按貼上");
+          }
+        } catch (err) {
+          portalInput.focus();
+          showToast("📋 請直接在輸入框內按貼上（Ctrl+V / 長按貼上）");
+        }
+      });
     }
 
-    function onPointerMove(e) {
-      if (!dragging || startX === null) return;
-      const dx = e.clientX - startX;
-      if (Math.abs(dx) > 6) drawer.dataset.justDragged = "1";
-      const w = drawer.offsetWidth || 268;
-      const nextX = Math.max(-w, Math.min(0, baseTranslate + dx));
-      drawer.style.transform = `translateX(${nextX}px)`;
-    }
-
-    function onPointerUp(e) {
-      if (!dragging || startX === null) return;
-      const dx = e.clientX - startX;
-      dragging = false;
-      startX = null;
-      drawer.style.transition = "";
-      drawer.style.transform = "";
-      if (Math.abs(dx) > 36) {
-        setTocOpen(dx > 0);
-      } else {
-        setTocOpen(drawer.classList.contains("is-open"));
-      }
-      setTimeout(() => { drawer.dataset.justDragged = "0"; }, 50);
-    }
-
-    if (toggleBtn) {
-      toggleBtn.addEventListener("pointerdown", onPointerDown);
-      toggleBtn.addEventListener("pointermove", onPointerMove);
-      toggleBtn.addEventListener("pointerup", onPointerUp);
-      toggleBtn.addEventListener("pointercancel", onPointerUp);
+    if (portalSendBtn && portalInput) {
+      portalSendBtn.addEventListener("click", () => {
+        const text = portalInput.value.trim();
+        if (!text) {
+          showToast("⚠️ 請先輸入或貼上要傳送的一句話");
+          portalInput.focus();
+          return;
+        }
+        const shortTitle = text.length > 22 ? text.slice(0, 22) + "…" : text;
+        const lines = text.split("\n").map(s => s.trim()).filter(Boolean);
+        const fallbackQuiz = (lesson.quiz && lesson.quiz.length) ? [lesson.quiz[0]] : [];
+        saveNotePayload(`隨手摘錄：${shortTitle}`, lines, fallbackQuiz);
+        portalInput.value = "";
+      });
     }
 
     // 點擊目錄項目：滑到該章節，窄螢幕自動收合
