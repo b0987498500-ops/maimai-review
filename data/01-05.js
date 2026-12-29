@@ -29,6 +29,33 @@ window.LESSONS["01-05"] = {
           ]
         }
       ],
+      diagrams: [
+        {
+          title: "過去簡單式助動詞 did 原形鎖定卡通插圖",
+          caption: "只要 did / didn't 出現，後方動詞一律回歸原形 V！三態同形動詞 read / put / cut / hurt / cost 也要記熟。",
+          img: "./assets/eng-0105-past.jpg"
+        },
+        {
+          title: "極易混淆動詞過去式三胞胎卡通插圖",
+          caption: "feel → felt（感覺）、fall → fell（掉落）、find → found（找到），而 found 當原形動詞「建立」時過去式為 founded！",
+          img: "./assets/eng-0105-twins.jpg"
+        },
+        {
+          title: "複合不定代名詞四大鐵律卡通插圖",
+          caption: "everyone / something 等永遠視為「單數」配單數動詞；形容詞必須放後面（something special）；代名詞與附加問句指物用 it。",
+          img: "./assets/eng-0105-indef.jpg"
+        },
+        {
+          title: "because (接句子) vs because of (接名詞/V-ing) 卡通插圖",
+          caption: "because 後接完整句子（S+V）；because of 後接名詞或 V-ing；英文中 because 與 so 絕不可同時出現！",
+          img: "./assets/eng-0105-because.jpg"
+        },
+        {
+          title: "交通工具動詞法 vs 介系詞法卡通插圖",
+          caption: "by + 交通工具不加 a/the；有冠詞時大空間用 on（on a bus）、小空間用 in（in a car）；走路用 walk 或 on foot（不可寫 by foot）。",
+          img: "./assets/eng-0105-transport.jpg"
+        }
+      ],
       tables: [
         {
           title: "交通工具「動詞法 vs. 介系詞法」完整轉換對照表",
