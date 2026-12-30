@@ -234,6 +234,16 @@ window.LESSONS["01-06"] = {
       ],
       diagrams: [
         {
+          title: "生物四大交互作用與能量/物質循環卡通插圖",
+          caption: "互利共生(+,+)、寄生(+,-)、競爭(-,-)、掠食(+,-)；能量金字塔逐級遞減約 10%（單向不循環），但碳氮物質可經分解者循環利用！",
+          img: "./assets/bio-0106-ecology.jpg"
+        },
+        {
+          title: "河口生態系與優養化／外來入侵種危機卡通插圖",
+          caption: "河口水筆仔具胎生苗、支持根與呼吸根；氮磷過量造成藻類暴增耗氧導致「優養化」；福壽螺、綠鬣蜥、小花蔓澤蘭為常見外來入侵種。",
+          img: "./assets/bio-0106-env.jpg"
+        },
+        {
           title: "能量金字塔（10% 遞減法則）與生物放大作用示意圖",
           caption: "能量單向流動且越往上層越少（1000 → 100 → 10 → 1）；但無法分解的重金屬／農藥毒素卻是越往上層濃度越高！",
           svg: `<svg viewBox="0 0 360 190" width="340" height="180" style="background:#f0fdf4;border-radius:10px;border:1px solid #86efac;">
