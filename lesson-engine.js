@@ -493,6 +493,21 @@ window.LESSONS = window.LESSONS || {};
     if (closeBtn) closeBtn.addEventListener("click", () => setTocOpen(false));
     if (backdrop) backdrop.addEventListener("click", () => setTocOpen(false));
 
+    // 確保放大/縮放或雙指縮放時，左上角三條橫線按鈕永遠固定在可視畫面左上角不消失
+    if (toggleBtn && window.visualViewport) {
+      const pinTopBtn = () => {
+        const vv = window.visualViewport;
+        const scale = vv.scale || 1;
+        toggleBtn.style.top = `${vv.offsetTop + 8 / scale}px`;
+        toggleBtn.style.left = `${vv.offsetLeft + 8 / scale}px`;
+        toggleBtn.style.transformOrigin = "top left";
+        toggleBtn.style.transform = scale !== 1 ? `scale(${1 / scale})` : "";
+      };
+      window.visualViewport.addEventListener("resize", pinTopBtn);
+      window.visualViewport.addEventListener("scroll", pinTopBtn);
+      pinTopBtn();
+    }
+
     // 支援在目錄欄內往左滑動收合
     let swipeStartX = null;
     drawer.addEventListener("pointerdown", (e) => {
