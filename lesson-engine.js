@@ -189,6 +189,71 @@ window.LESSONS = window.LESSONS || {};
     }
   }
 
+  function getSentReviewNoteTitles() {
+    const titles = new Set();
+    try {
+      const raw = localStorage.getItem(CUSTOM_NOTES_KEY);
+      const list = raw ? JSON.parse(raw) : [];
+      if (Array.isArray(list)) {
+        list.forEach(n => {
+          if (n && n.stage === "review3" && n.title) titles.add(n.title);
+        });
+      }
+    } catch (e) {}
+    return titles;
+  }
+
+  function markAlreadySentButtons() {
+    const sentTitles = getSentReviewNoteTitles();
+    document.querySelectorAll(".send-note-btn[data-note-title]").forEach(btn => {
+      const isSent = sentTitles.has(btn.dataset.noteTitle);
+      if (isSent) {
+        btn.textContent = "✅ 已傳送";
+        btn.disabled = true;
+        btn.classList.add("is-sent");
+      } else {
+        btn.textContent = "📝 傳送到麥麥筆記";
+        btn.disabled = false;
+        btn.classList.remove("is-sent");
+      }
+    });
+  }
+
+  async function syncSentNotesFromCloud() {
+    try {
+      const res = await fetch(`${NOTES_CLOUD_URL}/rest/v1/user_sync_progress?id=eq.${NOTES_SYNC_DOC_ID}&select=progress_data`, {
+        method: "GET",
+        headers: {
+          "apikey": NOTES_CLOUD_KEY,
+          "Authorization": `Bearer ${NOTES_CLOUD_KEY}`
+        }
+      });
+      if (!res.ok) return;
+      const rows = await res.json();
+      if (!Array.isArray(rows) || !rows.length || !rows[0].progress_data) return;
+      const cloudData = rows[0].progress_data;
+      const deleted = Array.isArray(cloudData.deletedIds) ? cloudData.deletedIds : [];
+      const cloudCustom = Array.isArray(cloudData.customNotes) ? cloudData.customNotes : [];
+
+      let localCustom = [];
+      try {
+        const raw = localStorage.getItem(CUSTOM_NOTES_KEY);
+        localCustom = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(localCustom)) localCustom = [];
+      } catch (e) { localCustom = []; }
+
+      const map = new Map();
+      [...cloudCustom, ...localCustom].forEach(n => {
+        if (!n || !n.id || deleted.includes(n.id)) return;
+        if (!map.has(n.id)) map.set(n.id, n);
+      });
+      localStorage.setItem(CUSTOM_NOTES_KEY, JSON.stringify(Array.from(map.values())));
+      markAlreadySentButtons();
+    } catch (e) {
+      console.warn("Fetch sent notes from cloud failed:", e);
+    }
+  }
+
   window.sendBoxToNotes = function (btn, title, quizKey) {
     const box = btn.closest(".key-box");
     if (!box) return;
@@ -198,9 +263,10 @@ window.LESSONS = window.LESSONS || {};
     saveNotePayload(title, lines, quizArr);
     btn.textContent = "✅ 已傳送";
     btn.disabled = true;
+    btn.classList.add("is-sent");
   };
 
-  window.sendTableToNotes = function (tableId, title, quizKey) {
+  window.sendTableToNotes = function (btn, tableId, title, quizKey) {
     const table = document.getElementById(tableId);
     if (!table) return;
     const headers = Array.from(table.querySelectorAll("thead th")).map(th => th.innerText.trim());
@@ -214,6 +280,11 @@ window.LESSONS = window.LESSONS || {};
     const fallbackQuiz = (activeLesson.quiz && activeLesson.quiz.length) ? [activeLesson.quiz[0]] : [];
     const quizArr = (activeLesson.noteQuizzes && activeLesson.noteQuizzes[quizKey]) || fallbackQuiz;
     saveNotePayload(title, lines, quizArr);
+    if (btn) {
+      btn.textContent = "✅ 已傳送";
+      btn.disabled = true;
+      btn.classList.add("is-sent");
+    }
   };
 
   window.sendDiagramToNotes = function (btn) {
@@ -235,6 +306,7 @@ window.LESSONS = window.LESSONS || {};
     saveNotePayload(title, lines, fallbackQuiz, imageUrl, caption || title);
     btn.textContent = "✅ 已傳送";
     btn.disabled = true;
+    btn.classList.add("is-sent");
   };
 
   window.checkQuiz = function (btn, choice) {
@@ -313,11 +385,12 @@ window.LESSONS = window.LESSONS || {};
       const boxesHtml = (sec.boxes || []).map((box, bIdx) => {
         const qKey = box.quizKey || box.title;
         const boxId = `${sec.id}_box_${bIdx}`;
+        const fullNoteTitle = `【${activeLesson.subj}】${box.title}`.replace(/"/g, "&quot;");
         return `
           <div class="key-box" id="${boxId}">
             <div class="key-box-head">
               <strong>${box.title}</strong>
-              <button class="send-note-btn" type="button" onclick="sendBoxToNotes(this, '${box.title.replace(/'/g, "\\'")}', '${qKey.replace(/'/g, "\\'")}')">📝 傳送到麥麥筆記</button>
+              <button class="send-note-btn" type="button" data-note-title="${fullNoteTitle}" onclick="sendBoxToNotes(this, '${box.title.replace(/'/g, "\\'")}', '${qKey.replace(/'/g, "\\'")}')">📝 傳送到麥麥筆記</button>
             </div>
             <ul class="key-list">
               ${box.lines.map(l => `<li>${l}</li>`).join("")}
@@ -329,12 +402,13 @@ window.LESSONS = window.LESSONS || {};
       const tablesHtml = (sec.tables || []).map((tbl, tIdx) => {
         const tid = `${sec.id}_tbl_${tIdx}`;
         const qKey = tbl.quizKey || tbl.title;
+        const fullTblTitle = `【${activeLesson.subj}】${tbl.title}`.replace(/"/g, "&quot;");
         return `
           <div class="widget">
             <div class="table-toolbar">
               <div class="widget-title">${tbl.title}</div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button class="send-note-btn" type="button" onclick="sendTableToNotes('${tid}', '${tbl.title.replace(/'/g, "\\'")}', '${qKey.replace(/'/g, "\\'")}')">📝 傳送到麥麥筆記</button>
+                <button class="send-note-btn" type="button" data-note-title="${fullTblTitle}" onclick="sendTableToNotes(this, '${tid}', '${tbl.title.replace(/'/g, "\\'")}', '${qKey.replace(/'/g, "\\'")}')">📝 傳送到麥麥筆記</button>
                 <button class="mask-mode-btn" id="btn-mask-${tid}" type="button" onclick="toggleMaskMode('${tid}')">🎓 進入翻牌背誦模式</button>
               </div>
             </div>
@@ -366,11 +440,12 @@ window.LESSONS = window.LESSONS || {};
           : (d.svg || "");
         const safeTitle = (d.title || "").replace(/"/g, "&quot;");
         const safeCap = (d.caption || "").replace(/"/g, "&quot;");
+        const fullDiagTitle = `【${activeLesson.subj}】${d.title || "圖解重點"}`.replace(/"/g, "&quot;");
         return `
           <div class="diagram-box" data-title="${safeTitle}" data-caption="${safeCap}">
             <div class="diagram-head">
               <span>🖼️ 圖解輔助｜${d.title}</span>
-              <button class="send-note-btn" type="button" onclick="sendDiagramToNotes(this)">📝 傳送到麥麥筆記</button>
+              <button class="send-note-btn" type="button" data-note-title="${fullDiagTitle}" onclick="sendDiagramToNotes(this)">📝 傳送到麥麥筆記</button>
             </div>
             <div class="diagram-svg-wrap">${visual}</div>
             <div class="diagram-zoom-hint">🔍 點擊圖片可放大檢視原圖細節（維持原始高解析度）</div>
@@ -445,6 +520,8 @@ window.LESSONS = window.LESSONS || {};
     }
 
     initLeftToc(activeLesson);
+    markAlreadySentButtons();
+    syncSentNotesFromCloud();
   }
 
   function initLeftToc(lesson) {
@@ -706,5 +783,11 @@ window.LESSONS = window.LESSONS || {};
   document.addEventListener("DOMContentLoaded", () => {
     renderLesson();
     initImageLightbox();
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && activeLesson) syncSentNotesFromCloud();
+  });
+  window.addEventListener("focus", () => {
+    if (activeLesson) syncSentNotesFromCloud();
   });
 })();

@@ -349,6 +349,7 @@ table.cmp-table th { color: var(--text-muted); font-size: 0.8rem; }
   color: var(--accent);
 }
 
+.send-note-btn.is-sent,
 .send-wrong-btn.is-sent {
   background: var(--success-soft);
   border-color: var(--success);
