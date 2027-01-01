@@ -11,11 +11,11 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="麥麥三模" />
   <link rel="apple-touch-icon" href="./assets/icon-192.png" />
-  <link rel="stylesheet" href="./lesson-style.css?v=101" />
+  <link rel="stylesheet" href="./lesson-style.css?v=102" />
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
-        navigator.serviceWorker.register('./sw.js?v=103').then(function (reg) {
+        navigator.serviceWorker.register('./sw.js?v=104').then(function (reg) {
           if (typeof reg.update === 'function') reg.update();
         }).catch(function () {});
       });
@@ -66,6 +66,6 @@
     })();
   </script>
   <script src="./interactive-widgets.js"></script>
-  <script src="./lesson-engine.js"></script>
+  <script src="./lesson-engine.js?v=102"></script>
 </body>
 </html>

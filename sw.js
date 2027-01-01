@@ -1,4 +1,4 @@
-const CACHE_NAME = 'maimai-review-pwa-v1.03';
+const CACHE_NAME = 'maimai-review-pwa-v1.04';
 
 const ASSETS_TO_CACHE = [
   './',

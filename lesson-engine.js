@@ -362,7 +362,7 @@ window.LESSONS = window.LESSONS || {};
 
       const diagramsHtml = (sec.diagrams || []).map(d => {
         const visual = d.img
-          ? `<img class="illust-img" src="${d.img}" alt="${d.title}" loading="lazy" />`
+          ? `<img class="illust-img" src="${d.img}" alt="${d.title}" loading="lazy" decoding="async" title="點擊放大檢視高解析度圖片" />`
           : (d.svg || "");
         const safeTitle = (d.title || "").replace(/"/g, "&quot;");
         const safeCap = (d.caption || "").replace(/"/g, "&quot;");
@@ -373,6 +373,7 @@ window.LESSONS = window.LESSONS || {};
               <button class="send-note-btn" type="button" onclick="sendDiagramToNotes(this)">📝 傳送到麥麥筆記</button>
             </div>
             <div class="diagram-svg-wrap">${visual}</div>
+            ${d.img ? `<div class="diagram-zoom-hint">🔍 點擊圖片可放大檢視原圖細節</div>` : ""}
             ${d.caption ? `<div class="diagram-caption">💡 ${d.caption}</div>` : ""}
           </div>
         `;
@@ -578,5 +579,80 @@ window.LESSONS = window.LESSONS || {};
     }
   }
 
-  document.addEventListener("DOMContentLoaded", renderLesson);
+  function initImageLightbox() {
+    if (document.getElementById("imgLightbox")) return;
+    const modal = document.createElement("div");
+    modal.id = "imgLightbox";
+    modal.className = "img-lightbox";
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.innerHTML = `
+      <div class="img-lightbox-bar">
+        <div class="img-lightbox-title" id="imgLightboxTitle">圖片檢視</div>
+        <div class="img-lightbox-controls">
+          <button class="img-lightbox-btn is-active" type="button" data-zoom="1">1x</button>
+          <button class="img-lightbox-btn" type="button" data-zoom="1.5">1.5x</button>
+          <button class="img-lightbox-btn" type="button" data-zoom="2">2x</button>
+          <button class="img-lightbox-btn" type="button" id="imgLightboxClose">✕ 關閉</button>
+        </div>
+      </div>
+      <div class="img-lightbox-stage" id="imgLightboxStage">
+        <img id="imgLightboxImg" src="" alt="" />
+      </div>
+    `;
+    document.body.appendChild(modal);
+
+    const imgEl = document.getElementById("imgLightboxImg");
+    const titleEl = document.getElementById("imgLightboxTitle");
+    const stageEl = document.getElementById("imgLightboxStage");
+    const zoomBtns = Array.from(modal.querySelectorAll("[data-zoom]"));
+
+    function setZoom(scale) {
+      zoomBtns.forEach(b => b.classList.toggle("is-active", Number(b.dataset.zoom) === scale));
+      if (scale === 1) {
+        imgEl.style.maxWidth = "100%";
+        imgEl.style.maxHeight = "100%";
+        imgEl.style.width = "auto";
+        stageEl.style.alignItems = "center";
+        stageEl.style.justifyContent = "center";
+      } else {
+        imgEl.style.maxWidth = "none";
+        imgEl.style.maxHeight = "none";
+        imgEl.style.width = `${Math.round(scale * 100)}%`;
+        stageEl.style.alignItems = "flex-start";
+        stageEl.style.justifyContent = "flex-start";
+      }
+    }
+
+    function closeLightbox() {
+      modal.classList.remove("is-open");
+      setZoom(1);
+    }
+
+    zoomBtns.forEach(btn => {
+      btn.addEventListener("click", () => setZoom(Number(btn.dataset.zoom)));
+    });
+    document.getElementById("imgLightboxClose").addEventListener("click", closeLightbox);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal || e.target === stageEl) closeLightbox();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("is-open")) closeLightbox();
+    });
+
+    document.addEventListener("click", (e) => {
+      const target = e.target.closest("img.illust-img");
+      if (!target) return;
+      imgEl.src = target.currentSrc || target.src;
+      imgEl.alt = target.alt || "";
+      titleEl.textContent = target.alt || "高解析度圖片檢視";
+      setZoom(1);
+      modal.classList.add("is-open");
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    renderLesson();
+    initImageLightbox();
+  });
 })();

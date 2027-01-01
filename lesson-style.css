@@ -452,13 +452,23 @@ table.cmp-table th { color: var(--text-muted); font-size: 0.8rem; }
 }
 
 .diagram-svg-wrap img.illust-img {
-  max-width: 100%;
-  max-height: 440px;
-  width: auto;
+  width: 100%;
+  max-width: 960px;
+  max-height: 78vh;
   height: auto;
+  object-fit: contain;
   border-radius: 8px;
   display: block;
   margin: 0 auto;
+  cursor: zoom-in;
+  image-rendering: -webkit-optimize-contrast;
+}
+
+.diagram-zoom-hint {
+  margin-top: 6px;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  text-align: right;
 }
 
 .diagram-svg-wrap svg {
@@ -1007,4 +1017,74 @@ body.toc-open .toc-top-btn {
     opacity: 0;
     pointer-events: none;
   }
+}
+
+/* 圖片高解析度放大燈箱 */
+.img-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  background: rgba(15, 23, 42, 0.92);
+  display: none;
+  flex-direction: column;
+  padding: env(safe-area-inset-top) 12px env(safe-area-inset-bottom);
+}
+.img-lightbox.is-open {
+  display: flex;
+}
+.img-lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 6px;
+  color: #f8fafc;
+  flex-shrink: 0;
+}
+.img-lightbox-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.img-lightbox-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.img-lightbox-btn {
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.img-lightbox-btn.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.img-lightbox-stage {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  -webkit-overflow-scrolling: touch;
+}
+.img-lightbox-stage img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+  transition: transform 0.18s ease;
+  transform-origin: center center;
 }
