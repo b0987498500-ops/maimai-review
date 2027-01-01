@@ -373,7 +373,7 @@ window.LESSONS = window.LESSONS || {};
               <button class="send-note-btn" type="button" onclick="sendDiagramToNotes(this)">📝 傳送到麥麥筆記</button>
             </div>
             <div class="diagram-svg-wrap">${visual}</div>
-            ${d.img ? `<div class="diagram-zoom-hint">🔍 點擊圖片可放大檢視原圖細節</div>` : ""}
+            <div class="diagram-zoom-hint">🔍 點擊圖片可放大檢視原圖細節（維持原始高解析度）</div>
             ${d.caption ? `<div class="diagram-caption">💡 ${d.caption}</div>` : ""}
           </div>
         `;
@@ -588,37 +588,52 @@ window.LESSONS = window.LESSONS || {};
     modal.setAttribute("aria-modal", "true");
     modal.innerHTML = `
       <div class="img-lightbox-bar">
-        <div class="img-lightbox-title" id="imgLightboxTitle">圖片檢視</div>
+        <div class="img-lightbox-title">
+          <span id="imgLightboxTitle">圖片檢視</span>
+          <span class="img-lightbox-res" id="imgLightboxRes"></span>
+        </div>
         <div class="img-lightbox-controls">
-          <button class="img-lightbox-btn is-active" type="button" data-zoom="1">1x</button>
-          <button class="img-lightbox-btn" type="button" data-zoom="1.5">1.5x</button>
-          <button class="img-lightbox-btn" type="button" data-zoom="2">2x</button>
+          <button class="img-lightbox-btn is-active" type="button" data-mode="fit">符合螢幕</button>
+          <button class="img-lightbox-btn" type="button" data-mode="native">原圖 1:1</button>
+          <button class="img-lightbox-btn" type="button" data-mode="1.5">1.5x</button>
           <button class="img-lightbox-btn" type="button" id="imgLightboxClose">✕ 關閉</button>
         </div>
       </div>
-      <div class="img-lightbox-stage" id="imgLightboxStage">
-        <img id="imgLightboxImg" src="" alt="" />
-      </div>
+      <div class="img-lightbox-stage" id="imgLightboxStage"></div>
     `;
     document.body.appendChild(modal);
 
-    const imgEl = document.getElementById("imgLightboxImg");
     const titleEl = document.getElementById("imgLightboxTitle");
+    const resEl = document.getElementById("imgLightboxRes");
     const stageEl = document.getElementById("imgLightboxStage");
-    const zoomBtns = Array.from(modal.querySelectorAll("[data-zoom]"));
+    const modeBtns = Array.from(modal.querySelectorAll("[data-mode]"));
+    let activeEl = null;
+    let activeIsSvg = false;
+    let currentMode = "fit";
 
-    function setZoom(scale) {
-      zoomBtns.forEach(b => b.classList.toggle("is-active", Number(b.dataset.zoom) === scale));
-      if (scale === 1) {
-        imgEl.style.maxWidth = "100%";
-        imgEl.style.maxHeight = "100%";
-        imgEl.style.width = "auto";
+    function applyMode(mode) {
+      currentMode = mode;
+      modeBtns.forEach(b => b.classList.toggle("is-active", b.dataset.mode === mode));
+      if (!activeEl) return;
+
+      if (mode === "fit") {
+        activeEl.classList.remove("is-zoomed");
+        activeEl.style.maxWidth = "100%";
+        activeEl.style.maxHeight = "100%";
+        activeEl.style.width = activeIsSvg ? "min(960px, 100%)" : "auto";
+        activeEl.style.height = "auto";
         stageEl.style.alignItems = "center";
         stageEl.style.justifyContent = "center";
       } else {
-        imgEl.style.maxWidth = "none";
-        imgEl.style.maxHeight = "none";
-        imgEl.style.width = `${Math.round(scale * 100)}%`;
+        activeEl.classList.add("is-zoomed");
+        activeEl.style.maxWidth = "none";
+        activeEl.style.maxHeight = "none";
+        const baseW = activeIsSvg
+          ? 1100
+          : (activeEl.naturalWidth || 1152);
+        const factor = mode === "1.5" ? 1.5 : 1;
+        activeEl.style.width = `${Math.round(baseW * factor)}px`;
+        activeEl.style.height = "auto";
         stageEl.style.alignItems = "flex-start";
         stageEl.style.justifyContent = "flex-start";
       }
@@ -626,11 +641,12 @@ window.LESSONS = window.LESSONS || {};
 
     function closeLightbox() {
       modal.classList.remove("is-open");
-      setZoom(1);
+      stageEl.innerHTML = "";
+      activeEl = null;
     }
 
-    zoomBtns.forEach(btn => {
-      btn.addEventListener("click", () => setZoom(Number(btn.dataset.zoom)));
+    modeBtns.forEach(btn => {
+      btn.addEventListener("click", () => applyMode(btn.dataset.mode));
     });
     document.getElementById("imgLightboxClose").addEventListener("click", closeLightbox);
     modal.addEventListener("click", (e) => {
@@ -641,12 +657,48 @@ window.LESSONS = window.LESSONS || {};
     });
 
     document.addEventListener("click", (e) => {
-      const target = e.target.closest("img.illust-img");
-      if (!target) return;
-      imgEl.src = target.currentSrc || target.src;
-      imgEl.alt = target.alt || "";
-      titleEl.textContent = target.alt || "高解析度圖片檢視";
-      setZoom(1);
+      const imgTarget = e.target.closest(".diagram-svg-wrap img.illust-img");
+      const svgTarget = !imgTarget ? e.target.closest(".diagram-svg-wrap svg") : null;
+      if (!imgTarget && !svgTarget) return;
+
+      const box = (imgTarget || svgTarget).closest(".diagram-box");
+      const boxTitle = box ? (box.dataset.title || "") : "";
+
+      stageEl.innerHTML = "";
+      if (imgTarget) {
+        activeIsSvg = false;
+        const img = document.createElement("img");
+        img.src = imgTarget.currentSrc || imgTarget.src;
+        img.alt = imgTarget.alt || boxTitle || "";
+        const updateRes = () => {
+          if (img.naturalWidth && img.naturalHeight) {
+            resEl.textContent = `(${img.naturalWidth}×${img.naturalHeight} 原圖)`;
+          }
+        };
+        img.addEventListener("load", updateRes);
+        img.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          applyMode(currentMode === "fit" ? "native" : "fit");
+        });
+        stageEl.appendChild(img);
+        activeEl = img;
+        titleEl.textContent = img.alt || "高解析度圖片檢視";
+        resEl.textContent = "";
+        if (img.complete) updateRes();
+      } else {
+        activeIsSvg = true;
+        const svgClone = svgTarget.cloneNode(true);
+        svgClone.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          applyMode(currentMode === "fit" ? "native" : "fit");
+        });
+        stageEl.appendChild(svgClone);
+        activeEl = svgClone;
+        titleEl.textContent = boxTitle || "向量圖解檢視";
+        resEl.textContent = "(向量原圖 · 無限清晰)";
+      }
+
+      applyMode("fit");
       modal.classList.add("is-open");
     });
   }
