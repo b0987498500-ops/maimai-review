@@ -104,7 +104,8 @@
     }
 
     .container {
-      max-width: 1080px;
+      width: 100%;
+      max-width: 100%;
       margin: 0 auto;
     }
 
@@ -686,12 +687,12 @@
     /* 多裝置響應式排版（手機 / 平板 / 電腦）+ PWA 安裝導引樣式 */
     html { font-size: 16px; }
     @media (min-width: 768px) {
-      html { font-size: 17.5px; }
-      .container { max-width: 980px; }
+      html { font-size: 18.5px; }
+      .container { max-width: 100%; }
     }
     @media (min-width: 1200px) {
-      html { font-size: 19.2px; }
-      .container { max-width: 1200px; }
+      html { font-size: 20.5px; }
+      .container { max-width: 100%; }
     }
     @media (max-width: 767px) {
       body { padding: calc(12px + env(safe-area-inset-top)) 10px calc(68px + env(safe-area-inset-bottom)); }

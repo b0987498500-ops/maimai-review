@@ -63,10 +63,10 @@ body {
   background: var(--bg);
   color: var(--text);
   line-height: 1.65;
-  padding: 20px 16px 70px;
+  padding: 18px 14px 70px;
 }
 
-.container { max-width: 1160px; margin: 0 auto; }
+.container { width: 100%; max-width: 100%; margin: 0 auto; }
 
 .topbar {
   display: flex;
@@ -75,6 +75,7 @@ body {
   flex-wrap: wrap;
   gap: 10px;
   margin-bottom: 16px;
+  padding-left: 44px;
 }
 
 .back-link {
@@ -671,26 +672,26 @@ html {
 /* 平板 (768px ~ 1199px) */
 @media (min-width: 768px) {
   html {
-    font-size: 17.5px;
+    font-size: 18.5px;
   }
   .container {
-    max-width: 960px;
+    max-width: 100%;
   }
   .key-grid {
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   }
 }
 
-/* 電腦桌機 (>= 1200px)：基準 1.2x 放大，125% 縮放即如 150% */
+/* 電腦桌機 (>= 1200px)：全寬滿版＋放大比例，消除兩側留白 */
 @media (min-width: 1200px) {
   html {
-    font-size: 19.2px;
+    font-size: 20.5px;
   }
   .container {
-    max-width: 1160px;
+    max-width: 100%;
   }
   .key-grid {
-    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
   }
 }
 
@@ -791,11 +792,7 @@ body.toc-open .toc-top-btn {
   background: currentColor;
 }
 
-@media (max-width: 1100px) {
-  .topbar {
-    padding-left: 42px;
-  }
-}
+/* .topbar padding-left handled globally to keep clear of fixed toc-top-btn */
 
 .toc-portal-box {
   padding: 10px 12px;
