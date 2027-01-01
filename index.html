@@ -23,15 +23,13 @@
           window.matchMedia('(display-mode: standalone)').matches ||
           window.matchMedia('(display-mode: fullscreen)').matches ||
           window.matchMedia('(display-mode: minimal-ui)').matches
-        )) || window.navigator.standalone === true ||
-          window.location.search.indexOf('source=pwa') !== -1 ||
-          localStorage.getItem('maimai_review_pwa_installed') === 'true';
+        )) || window.navigator.standalone === true;
         if (isPWA) document.documentElement.classList.add('is-pwa-standalone');
       } catch (e) {}
 
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {
-          navigator.serviceWorker.register('./sw.js?v=100').then(function (reg) {
+          navigator.serviceWorker.register('./sw.js?v=103').then(function (reg) {
             if (typeof reg.update === 'function') reg.update();
           }).catch(function () {});
         });
@@ -708,8 +706,72 @@
       color: #ffffff !important;
       border-color: var(--accent) !important;
     }
-    html.is-pwa-standalone #btnInstallApp {
+    html.is-pwa-standalone #btnInstallApp,
+    html.is-pwa-standalone #mobileInstallBar {
       display: none !important;
+    }
+    .mobile-install-bar {
+      display: none;
+    }
+    @media (max-width: 767px) {
+      .mobile-install-bar {
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        bottom: calc(10px + env(safe-area-inset-bottom));
+        z-index: 1500;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+      }
+      .mobile-install-bar.hidden {
+        display: none !important;
+      }
+      .mobile-install-text {
+        font-size: 0.84rem;
+        font-weight: 700;
+        color: var(--text);
+        line-height: 1.3;
+      }
+      .mobile-install-sub {
+        display: block;
+        font-size: 0.74rem;
+        font-weight: 500;
+        color: var(--text-muted);
+      }
+      .mobile-install-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+      .mobile-install-close {
+        background: transparent;
+        border: none;
+        color: var(--text-muted);
+        font-size: 1rem;
+        padding: 4px 6px;
+        cursor: pointer;
+      }
+    }
+    .btn-sync-status {
+      font-size: 0.82rem;
+    }
+    .btn-sync-status.is-synced {
+      color: var(--success);
+      border-color: rgba(22, 163, 74, 0.35);
+      background: var(--success-soft);
+    }
+    .btn-sync-status.is-error {
+      color: var(--warn);
+      border-color: rgba(217, 119, 6, 0.35);
+      background: var(--warn-soft);
     }
     .pwa-modal-backdrop {
       position: fixed;
@@ -745,6 +807,7 @@
         </div>
         <div class="header-actions">
           <button class="btn btn-install-app" id="btnInstallApp" type="button" onclick="triggerPWAInstall()">📲 安裝 App</button>
+          <button class="btn btn-sync-status" id="syncStatusBtn" type="button" title="點擊立即與雲端同步進度">☁️ 同步中...</button>
           <a class="btn" href="https://b0987498500-ops.github.io/Miley-notes/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:#d97706;">📒 麥麥筆記</a>
           <a class="btn" href="https://b0987498500-ops.github.io/Miley-wrong-book/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:#16a34a;">🎯 麥麥錯題本</a>
           <a class="btn" href="./lesson-civ-b5l5.html" style="text-decoration:none;color:var(--civ-link, #7c3aed);">📖 試讀：公民第五冊第5課</a>
@@ -995,6 +1058,10 @@
     const THEME_KEY = "maimai_theme_v1";
     const SCHED_KEY = "maimai_schedule_items_v1";
     const SUBCHECK_KEY = "maimai_subcheck_v1";
+    const SYNC_TS_KEY = "maimai_review_sync_ts_v1";
+    const CLOUD_URL = "https://gkablmvucuvokkebmaeq.supabase.co";
+    const CLOUD_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdrYWJsbXZ1Y3V2b2trZWJtYWVxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk5ODQzNzcsImV4cCI6MjEwNTU2MDM3N30.t9cqObH7T4m7s-N4yoApsPnlMxnAJe6V_12K6mXvMnw";
+    const SYNC_DOC_ID = "miley_review_primary_sync";
 
     const DEFAULT_ITEMS = Object.fromEntries([...PHASE_1, ...PHASE_2].map(d => [d.id, JSON.parse(JSON.stringify(d.items))]));
 
@@ -1012,6 +1079,7 @@
     function saveScheduleOverrides() {
       const map = Object.fromEntries([...PHASE_1, ...PHASE_2].map(d => [d.id, d.items]));
       localStorage.setItem(SCHED_KEY, JSON.stringify(map));
+      markLocalModifiedAndPush();
     }
 
     loadScheduleOverrides();
@@ -1024,10 +1092,179 @@
     let editMode = false;
     let swapSourceId = null;
     let dragSourceId = null;
+    let pushDebounceTimer = null;
+    let isSyncingNow = false;
+
+    function setSyncStatus(state, text) {
+      const btn = document.getElementById("syncStatusBtn");
+      if (!btn) return;
+      btn.textContent = text;
+      btn.classList.remove("is-synced", "is-error");
+      if (state === "synced") btn.classList.add("is-synced");
+      if (state === "error") btn.classList.add("is-error");
+    }
+
+    function hasLocalProgressData() {
+      const hasDone = Object.values(doneMap).some(Boolean);
+      const hasSub = Object.values(subCheckMap).some(Boolean);
+      const hasNotes = Array.isArray(notes) && notes.length > 0;
+      const hasSched = localStorage.getItem(SCHED_KEY) !== null;
+      return hasDone || hasSub || hasNotes || hasSched;
+    }
+
+    function getScheduleOverridesObj() {
+      try {
+        return JSON.parse(localStorage.getItem(SCHED_KEY) || "null");
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function applyCloudData(data, ts) {
+      doneMap = data.doneMap && typeof data.doneMap === "object" ? data.doneMap : {};
+      subCheckMap = data.subCheckMap && typeof data.subCheckMap === "object" ? data.subCheckMap : {};
+      notes = Array.isArray(data.notes) ? data.notes : [];
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(doneMap));
+      localStorage.setItem(SUBCHECK_KEY, JSON.stringify(subCheckMap));
+      localStorage.setItem(NOTE_KEY, JSON.stringify(notes));
+
+      if (data.scheduleOverrides && typeof data.scheduleOverrides === "object") {
+        localStorage.setItem(SCHED_KEY, JSON.stringify(data.scheduleOverrides));
+        [...PHASE_1, ...PHASE_2].forEach(d => {
+          if (Array.isArray(data.scheduleOverrides[d.id])) d.items = data.scheduleOverrides[d.id];
+        });
+      } else {
+        localStorage.removeItem(SCHED_KEY);
+        ALL_DAYS.forEach(d => {
+          d.items = JSON.parse(JSON.stringify(DEFAULT_ITEMS[d.id]));
+        });
+      }
+
+      localStorage.setItem(SYNC_TS_KEY, String(ts));
+      renderTables();
+      renderNotes();
+    }
+
+    async function pushProgressToCloud() {
+      const localTs = Number(localStorage.getItem(SYNC_TS_KEY) || Date.now());
+      localStorage.setItem(SYNC_TS_KEY, String(localTs));
+      setSyncStatus("syncing", "🔄 上傳同步中...");
+      try {
+        const payload = {
+          timestamp: localTs,
+          doneMap,
+          subCheckMap,
+          notes,
+          scheduleOverrides: getScheduleOverridesObj()
+        };
+        const res = await fetch(`${CLOUD_URL}/rest/v1/user_sync_progress`, {
+          method: "POST",
+          headers: {
+            "apikey": CLOUD_KEY,
+            "Authorization": `Bearer ${CLOUD_KEY}`,
+            "Content-Type": "application/json",
+            "Prefer": "resolution=merge-duplicates"
+          },
+          body: JSON.stringify({
+            id: SYNC_DOC_ID,
+            device_name: /mobile|iphone|ipad|android/i.test(navigator.userAgent || "") ? "Mobile" : "Desktop",
+            last_updated: new Date().toISOString(),
+            progress_data: payload
+          })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        setSyncStatus("synced", "☁️ 已雲端同步");
+      } catch (e) {
+        console.warn("Cloud push failed:", e);
+        setSyncStatus("error", "⚠️ 離線暫存");
+      }
+    }
+
+    function markLocalModifiedAndPush(immediate = false) {
+      localStorage.setItem(SYNC_TS_KEY, String(Date.now()));
+      if (pushDebounceTimer) clearTimeout(pushDebounceTimer);
+      if (immediate) {
+        pushProgressToCloud();
+      } else {
+        pushDebounceTimer = setTimeout(pushProgressToCloud, 350);
+      }
+    }
+
+    async function syncFromCloud() {
+      if (isSyncingNow) return;
+      isSyncingNow = true;
+      setSyncStatus("syncing", "🔄 同步中...");
+      try {
+        const res = await fetch(`${CLOUD_URL}/rest/v1/user_sync_progress?id=eq.${SYNC_DOC_ID}&select=progress_data`, {
+          method: "GET",
+          headers: {
+            "apikey": CLOUD_KEY,
+            "Authorization": `Bearer ${CLOUD_KEY}`
+          }
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const rows = await res.json();
+        const cloudData = Array.isArray(rows) && rows.length > 0 ? rows[0].progress_data : null;
+        const localTs = Number(localStorage.getItem(SYNC_TS_KEY) || 0);
+
+        if (!cloudData) {
+          if (hasLocalProgressData()) {
+            localStorage.setItem(SYNC_TS_KEY, String(Date.now()));
+            await pushProgressToCloud();
+          } else {
+            setSyncStatus("synced", "☁️ 已雲端同步");
+          }
+          return;
+        }
+
+        const cloudTs = Number(cloudData.timestamp || 0);
+
+        if (localTs === 0 && hasLocalProgressData()) {
+          // 首次啟用同步且本地已有紀錄：雙向合併，確保原本電腦/手機讀過的進度不遺失
+          const mergedDone = { ...(cloudData.doneMap || {}) };
+          Object.keys(doneMap).forEach(k => { if (doneMap[k]) mergedDone[k] = true; });
+
+          const mergedSub = { ...(cloudData.subCheckMap || {}) };
+          Object.keys(subCheckMap).forEach(k => { if (subCheckMap[k]) mergedSub[k] = true; });
+
+          const noteMap = new Map();
+          [...(Array.isArray(cloudData.notes) ? cloudData.notes : []), ...notes].forEach(n => {
+            if (n && n.text) noteMap.set(`${n.subj}::${n.text}`, n);
+          });
+          const mergedNotes = Array.from(noteMap.values());
+          const mergedSched = getScheduleOverridesObj() || cloudData.scheduleOverrides || null;
+          const mergedTs = Math.max(Date.now(), cloudTs + 1);
+
+          applyCloudData({
+            doneMap: mergedDone,
+            subCheckMap: mergedSub,
+            notes: mergedNotes,
+            scheduleOverrides: mergedSched
+          }, mergedTs);
+          await pushProgressToCloud();
+          return;
+        }
+
+        if (cloudTs > localTs) {
+          applyCloudData(cloudData, cloudTs);
+          setSyncStatus("synced", "☁️ 已雲端同步");
+        } else if (localTs > cloudTs) {
+          await pushProgressToCloud();
+        } else {
+          setSyncStatus("synced", "☁️ 已雲端同步");
+        }
+      } catch (e) {
+        console.warn("Cloud sync failed:", e);
+        setSyncStatus("error", "⚠️ 離線暫存");
+      } finally {
+        isSyncingNow = false;
+      }
+    }
 
     function saveDone() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(doneMap));
       localStorage.setItem(SUBCHECK_KEY, JSON.stringify(subCheckMap));
+      markLocalModifiedAndPush();
     }
 
     function getTodayOnlyInfo() {
@@ -1349,6 +1586,7 @@
           d.items = JSON.parse(JSON.stringify(DEFAULT_ITEMS[d.id]));
         });
         swapSourceId = null;
+        markLocalModifiedAndPush(true);
         renderTables();
       }
     });
@@ -1388,6 +1626,7 @@
       if (!text) return;
       notes.unshift({ subj, text });
       localStorage.setItem(NOTE_KEY, JSON.stringify(notes));
+      markLocalModifiedAndPush();
       input.value = "";
       renderNotes();
     });
@@ -1396,6 +1635,7 @@
       if (e.target.classList.contains("note-del")) {
         notes.splice(Number(e.target.dataset.idx), 1);
         localStorage.setItem(NOTE_KEY, JSON.stringify(notes));
+        markLocalModifiedAndPush();
         renderNotes();
       }
     });
@@ -1421,6 +1661,19 @@
 
     renderTables();
     renderNotes();
+    syncFromCloud();
+
+    document.getElementById("syncStatusBtn").addEventListener("click", () => {
+      syncFromCloud();
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") syncFromCloud();
+    });
+    window.addEventListener("focus", () => syncFromCloud());
+    window.addEventListener("online", () => syncFromCloud());
+    setInterval(() => {
+      if (document.visibilityState === "visible") syncFromCloud();
+    }, 30000);
 
     // PWA 一鍵安裝邏輯（支援 Android 原生、iOS Safari 引導、桌機安裝）
     window.deferredPrompt = null;
@@ -1458,11 +1711,22 @@
     });
   </script>
 
+  <div class="mobile-install-bar" id="mobileInstallBar">
+    <div class="mobile-install-text">
+      📲 安裝「麥麥三模」成手機 App
+      <span class="mobile-install-sub">一鍵開啟、進度自動與電腦同步</span>
+    </div>
+    <div class="mobile-install-actions">
+      <button class="btn btn-install-app" type="button" onclick="triggerPWAInstall()" style="padding:7px 12px;font-size:0.82rem;">立即安裝</button>
+      <button class="mobile-install-close" type="button" aria-label="關閉安裝提示" onclick="document.getElementById('mobileInstallBar').classList.add('hidden')">✕</button>
+    </div>
+  </div>
+
   <div class="pwa-modal-backdrop hidden" id="iosInstallModal" onclick="if(event.target===this)this.classList.add('hidden')">
     <div class="pwa-modal-card">
       <h3>📲 安裝「麥麥三模」到 iPhone / iPad 主畫面</h3>
       <ol>
-        <li>點擊 Safari 瀏覽器底部（或右上角）的 <strong>「分享」按鈕 ⬆️</strong>（帶箭頭的方框）。</li>
+        <li>請確認使用 <strong>Safari</strong> 或 <strong>Chrome</strong> 開啟本頁，點擊瀏覽器的 <strong>「分享」按鈕 ⬆️</strong>（帶箭頭的方框，Safari 在底部、Chrome 在右上角）。</li>
         <li>往下滑動選單，點選 <strong>「加入主畫面 ⊞」</strong>。</li>
         <li>點擊右上角 <strong>「新增」</strong>，就會像獨立 App 一樣出現在桌面囉！</li>
       </ol>

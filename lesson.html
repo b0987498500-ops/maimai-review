@@ -15,7 +15,7 @@
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
-        navigator.serviceWorker.register('./sw.js?v=100').then(function (reg) {
+        navigator.serviceWorker.register('./sw.js?v=103').then(function (reg) {
           if (typeof reg.update === 'function') reg.update();
         }).catch(function () {});
       });
